@@ -1,1 +1,1 @@
-* [Initial chat message](2024-04-16-creating-a-simple-terminal-game-with-xterm.js.md) 
+* [Initial chat message](2024-04-16-creating-a-simple-terminal-game-with-xterm.js) 
