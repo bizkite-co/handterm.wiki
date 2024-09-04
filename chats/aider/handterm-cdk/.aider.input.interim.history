@@ -1,0 +1,390 @@
+
+# 2024-08-30 11:04:15.594709
++The client-side Javascript is now calling the `githubAuthRedirect.ts` code and passing the Cognito `userId` in the `state` with this code: ```  const initiateGitHubAuth = async () => {
++    try {
++      // Get the current user's Cognito ID
++      const userResponse = await getUser();
++      if (userResponse.status !== 200 || !userResponse.data) {
++        throw new Error('Failed to get current user information');
++      }
++
++      // Assuming the user data contains a unique identifier, like a Cognito user ID
++      const userId = userResponse.data.sub || userResponse.data.username;
++
++      // Create a state parameter that includes the user ID
++      const state = btoa(JSON.stringify({ userId }));
++
++      // Construct the GitHub auth URL with the state parameter
++      const githubAuthUrl = `${API_URL}/github_auth?state=${encodeURIComponent(state)}`;
++
++      // Redirect the user to the GitHub authorization URL
++      window.location.href = githubAuthUrl;
++    } catch (error) {
++      console.error('Failed to initiate GitHub authentication:', error);
++      // Handle the error appropriately (e.g., show an error message to the user)
++    }
++  };
++```. The goal is to attach the GitHub authentication to the current logged in Cognito user, if possible, as per the `AUTHENTICATION WORKFLOW` at the top of the `oauth_callback.ts`. 
+
+# 2024-08-30 11:48:13.736108
++Ok, I am now getting this in the `githubAuthRedirect` log: ```2024-08-30T18:21:08.834Z        a2d4fa7b-b757-4655-95bf-4ae09780d14f    INFO    State before encoding: {
++  "timestamp": 1725042068834,
++  "refererUrl": "http%3A%2F%2Flocalhost%3A5173%2F",
++  "cognitoUserId": "e4485438-e0d1-7098-10fe-cd1dd7c7885d"
++}
++
++2024-08-30T18:21:08.834Z        a2d4fa7b-b757-4655-95bf-4ae09780d14f    INFO    Encoded state: eyJ0aW1lc3RhbXAiOjE3MjUwNDIwNjg4MzQsInJlZmVyZXJVcmwiOiJodHRwJTNBJTJGJTJGbG9jYWxob3N0JTNBNTE3MyUyRiIsImNvZ25pdG9Vc2VySWQiOiJlNDQ4NTQzOC1lMGQxLTcwOTgtMTBmZS1jZDFkZDdjNzg4NWQifQ==
++
++2024-08-30T18:21:08.834Z        a2d4fa7b-b757-4655-95bf-4ae09780d14f    INFO    Redirecting to: https://github.com/login/oauth/authorize?client_id=Iv23li7gy43wuuUgck9v&redirect_uri=https%3A%2F%2Fx7jzrjfuv8.execute-api.us-east-1.amazonaws.com%2Foauth_callback&scope=read:user,user:email&state=eyJ0aW1lc3RhbXAiOjE3MjUwNDIwNjg4MzQsInJlZmVyZXJVcmwiOiJodHRwJTNBJTJGJTJGbG9jYWxob3N0JTNBNTE3MyUyRiIsImNvZ25pdG9Vc2VySWQiOiJlNDQ4NTQzOC1lMGQxLTcwOTgtMTBmZS1jZDFkZDdjNzg4NWQifQ==```. So it is receiving the `cognitoUserId`. But, then in the `oauth_callback.ts` I am getting ```2024-08-30T18:22:23.817Z        d9d7f33e-b922-4c69-ba0a-3192728e0920    INFO    Decoded state: {"timestamp":1725042068834,"refererUrl":"http%3A%2F%2Flocalhost%3A5173%2F","cognitoUserId":"e4485438-e0d1-7098-10fe-cd1dd7c7885d"}
++
++2024-08-30T18:22:23.817Z        d9d7f33e-b922-4c69-ba0a-3192728e0920    INFO    Checking user authentication. Decoded state: {"timestamp":1725042068834,"refererUrl":"http%3A%2F%2Flocalhost%3A5173%2F","cognitoUserId":"e4485438-e0d1-7098-10fe-cd1dd7c7885d"}
++
++2024-08-30T18:22:24.440Z        d9d7f33e-b922-4c69-ba0a-3192728e0920    INFO    User is authenticated with Cognito User ID: e4485438-e0d1-7098-10fe-cd1dd7c7885d  
++
++2024-08-30T18:22:24.584Z        d9d7f33e-b922-4c69-ba0a-3192728e0920    INFO    Raw email data: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"403"}
++
++2024-08-30T18:22:24.584Z        d9d7f33e-b922-4c69-ba0a-3192728e0920    INFO    Parsed email data: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"403"}
++
++2024-08-30T18:22:24.584Z        d9d7f33e-b922-4c69-ba0a-3192728e0920    INFO    Email data is not an array: object
++
++2024-08-30T18:22:24.725Z        d9d7f33e-b922-4c69-ba0a-3192728e0920    ERROR   Unhandled error in OAuth callback: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:141:31)       
++    at async Runtime.handler (/var/task/oauth_callback.js:196:30) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: '35eef93c-e4c6-4562-898d-d9a538b9a2bc',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++```. 
+
+# 2024-08-30 11:57:37.001824
++Please re-read this directive at the top of the `oauth_callback.ts` and then tell me why you added a fake email address _again_. ```/* AUTHENTICATION WORKFLOW
++  1. If the user is already authenticated with Cognito, attach the oauth account to the current user.
++  2. If the user is not authenticated, AND the oauth account provides an email address, create a new user in Cognito using the provided email.
++  3. If the user is not authenticated, AND the oauth account does not provide an email address, return an error message to the user about the missing email.
++  4. Do not create a fake email address. If you find yourself creating a fake email address, you should consider that a sign that you have misunderstood the previous three points and you should re-read them.
++*/```. Also, think about ways that I might be able to tell you not to create fake email addresses that might work.
+
+# 2024-08-30 13:56:53.568216
++I am still getting this error in `oauth_callback.ts`: ```2024-08-30T20:54:53.910Z        4c27528e-d17a-4408-8311-b526574f37ee    INFO    GitHub user data: {"id":"1802850","login":"InTEGr8or","email":null}
++
++2024-08-30T20:54:53.910Z        4c27528e-d17a-4408-8311-b526574f37ee    INFO    Decoded state: {"timestamp":1725051292099,"refererUrl":"http%3A%2F%2Flocalhost%3A5173%2F","cognitoUserId":"e4485438-e0d1-7098-10fe-cd1dd7c7885d"}
++
++2024-08-30T20:54:53.910Z        4c27528e-d17a-4408-8311-b526574f37ee    INFO    Checking user authentication. Decoded state: {"timestamp":1725051292099,"refererUrl":"http%3A%2F%2Flocalhost%3A5173%2F","cognitoUserId":"e4485438-e0d1-7098-10fe-cd1dd7c7885d"}
++
++2024-08-30T20:54:54.534Z        4c27528e-d17a-4408-8311-b526574f37ee    INFO    User is authenticated with Cognito User ID: e4485438-e0d1-7098-10fe-cd1dd7c7885d  
++
++2024-08-30T20:54:54.688Z        4c27528e-d17a-4408-8311-b526574f37ee    INFO    Raw user data: {"login":"InTEGr8or","id":1802850,"node_id":"MDQ6VXNlcjE4MDI4NTA=","avatar_url":"https://avatars.githubusercontent.com/u/1802850?v=4","gravatar_id":"","url":"https://api.github.com/users/InTEGr8or","html_url":"https://github.com/InTEGr8or","followers_url":"https://api.github.com/users/InTEGr8or/followers","following_url":"https://api.github.com/users/InTEGr8or/following{/other_user}","gists_url":"https://api.github.com/users/InTEGr8or/gists{/gist_id}","starred_url":"https://api.github.com/users/InTEGr8or/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/InTEGr8or/subscriptions","organizations_url":"https://api.github.com/users/InTEGr8or/orgs","repos_url":"https://api.github.com/users/InTEGr8or/repos","events_url":"https://api.github.com/users/InTEGr8or/events{/privacy}","received_events_url":"https://api.github.com/users/InTEGr8or/received_events","type":"User","site_admin":false,"name":"Mark Stouffer","company":null,"blog":"https://whywe.tech","location":"OC, CA","email":null,"hireable":true,"bio":"C#, SQL, Javascript, Powershell, Node.js, Python scripting, et al.\r\n\r\nCoder. Tech advocate. ","twitter_username":"WhyWeTech","notification_email":null,"public_repos":73,"public_gists":16,"followers":6,"following":5,"created_at":"2012-06-01T04:28:26Z","updated_at":"2024-08-28T23:33:47Z"}
++
++2024-08-30T20:54:54.688Z        4c27528e-d17a-4408-8311-b526574f37ee    INFO    Parsed user data: {"login":"InTEGr8or","id":1802850,"node_id":"MDQ6VXNlcjE4MDI4NTA=","avatar_url":"https://avatars.githubusercontent.com/u/1802850?v=4","gravatar_id":"","url":"https://api.github.com/users/InTEGr8or","html_url":"https://github.com/InTEGr8or","followers_url":"https://api.github.com/users/InTEGr8or/followers","following_url":"https://api.github.com/users/InTEGr8or/following{/other_user}","gists_url":"https://api.github.com/users/InTEGr8or/gists{/gist_id}","starred_url":"https://api.github.com/users/InTEGr8or/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/InTEGr8or/subscriptions","organizations_url":"https://api.github.com/users/InTEGr8or/orgs","repos_url":"https://api.github.com/users/InTEGr8or/repos","events_url":"https://api.github.com/users/InTEGr8or/events{/privacy}","received_events_url":"https://api.github.com/users/InTEGr8or/received_events","type":"User","site_admin":false,"name":"Mark Stouffer","company":null,"blog":"https://whywe.tech","location":"OC, CA","email":null,"hireable":true,"bio":"C#, SQL, Javascript, Powershell, Node.js, Python scripting, et al.\r\n\r\nCoder. Tech advocate. ","twitter_username":"WhyWeTech","notification_email":null,"public_repos":73,"public_gists":16,"followers":6,"following":5,"created_at":"2012-06-01T04:28:26Z","updated_at":"2024-08-28T23:33:47Z"}
++
++2024-08-30T20:54:54.826Z        4c27528e-d17a-4408-8311-b526574f37ee    INFO    Raw email data: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"403"}
++
++2024-08-30T20:54:54.827Z        4c27528e-d17a-4408-8311-b526574f37ee    INFO    Parsed email data: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"403"}
++
++2024-08-30T20:54:54.827Z        4c27528e-d17a-4408-8311-b526574f37ee    INFO    Email data is not an array: object
++
++2024-08-30T20:54:55.216Z        4c27528e-d17a-4408-8311-b526574f37ee    ERROR   Unhandled error in OAuth callback: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:152:31)       
++    at async Runtime.handler (/var/task/oauth_callback.js:209:30) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: '0d38da93-01da-44bf-b004-9900d7e84154',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++```. I don't think I understand where the error is occuring.
+
+# 2024-08-30 16:02:52.308154
++Now I am getting this from in the log of the `oauth_callback.ts`: ```2024-08-30T22:59:32.434Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    INFO    Checking user authentication. Decoded state: {"timestamp":1725058770655,"refererUrl":"http%3A%2F%2Flocalhost%3A5173%2F","cognitoUserId":"e4485438-e0d1-7098-10fe-cd1dd7c7885d"}
++
++2024-08-30T22:59:33.054Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    INFO    User is authenticated with Cognito User ID: e4485438-e0d1-7098-10fe-cd1dd7c7885d  
++
++2024-08-30T22:59:33.241Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    INFO    Raw user data: {"login":"InTEGr8or","id":1802850,"node_id":"MDQ6VXNlcjE4MDI4NTA=","avatar_url":"https://avatars.githubusercontent.com/u/1802850?v=4","gravatar_id":"","url":"https://api.github.com/users/InTEGr8or","html_url":"https://github.com/InTEGr8or","followers_url":"https://api.github.com/users/InTEGr8or/followers","following_url":"https://api.github.com/users/InTEGr8or/following{/other_user}","gists_url":"https://api.github.com/users/InTEGr8or/gists{/gist_id}","starred_url":"https://api.github.com/users/InTEGr8or/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/InTEGr8or/subscriptions","organizations_url":"https://api.github.com/users/InTEGr8or/orgs","repos_url":"https://api.github.com/users/InTEGr8or/repos","events_url":"https://api.github.com/users/InTEGr8or/events{/privacy}","received_events_url":"https://api.github.com/users/InTEGr8or/received_events","type":"User","site_admin":false,"name":"Mark Stouffer","company":null,"blog":"https://whywe.tech","location":"OC, CA","email":null,"hireable":true,"bio":"C#, SQL, Javascript, Powershell, Node.js, Python scripting, et al.\r\n\r\nCoder. Tech advocate. ","twitter_username":"WhyWeTech","notification_email":null,"public_repos":73,"public_gists":16,"followers":6,"following":5,"created_at":"2012-06-01T04:28:26Z","updated_at":"2024-08-28T23:33:47Z"}
++
++2024-08-30T22:59:33.241Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    INFO    Parsed user data: {"login":"InTEGr8or","id":1802850,"node_id":"MDQ6VXNlcjE4MDI4NTA=","avatar_url":"https://avatars.githubusercontent.com/u/1802850?v=4","gravatar_id":"","url":"https://api.github.com/users/InTEGr8or","html_url":"https://github.com/InTEGr8or","followers_url":"https://api.github.com/users/InTEGr8or/followers","following_url":"https://api.github.com/users/InTEGr8or/following{/other_user}","gists_url":"https://api.github.com/users/InTEGr8or/gists{/gist_id}","starred_url":"https://api.github.com/users/InTEGr8or/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/InTEGr8or/subscriptions","organizations_url":"https://api.github.com/users/InTEGr8or/orgs","repos_url":"https://api.github.com/users/InTEGr8or/repos","events_url":"https://api.github.com/users/InTEGr8or/events{/privacy}","received_events_url":"https://api.github.com/users/InTEGr8or/received_events","type":"User","site_admin":false,"name":"Mark Stouffer","company":null,"blog":"https://whywe.tech","location":"OC, CA","email":null,"hireable":true,"bio":"C#, SQL, Javascript, Powershell, Node.js, Python scripting, et al.\r\n\r\nCoder. Tech advocate. ","twitter_username":"WhyWeTech","notification_email":null,"public_repos":73,"public_gists":16,"followers":6,"following":5,"created_at":"2012-06-01T04:28:26Z","updated_at":"2024-08-28T23:33:47Z"}
++
++2024-08-30T22:59:33.434Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    INFO    Raw email data: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"403"}
++
++2024-08-30T22:59:33.434Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    INFO    Parsed email data: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"403"}
++
++2024-08-30T22:59:33.434Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    INFO    Email data is not an array: object
++
++2024-08-30T22:59:33.435Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    INFO    Searching for user with GitHub ID: 1802850
++
++2024-08-30T22:59:33.896Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    ERROR   Error in handleExistingGitHubUser: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:154:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:229:28) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'f86997bb-28cc-4e1c-b546-f1826078de3e',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++
++2024-08-30T22:59:33.974Z        4a2b4d51-01ec-4733-b8e4-f0a12c5605f4    ERROR   Error handling existing GitHub user: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:154:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:229:28) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'f86997bb-28cc-4e1c-b546-f1826078de3e',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++```
+
+# 2024-08-30 16:15:19.226793
++/ask can you describe the meaning and purpose of the `handleExistingGitHubUser()`. I don't see a corresponding requirement in the `AUTHENTICATION WORKFLOW`.
+
+# 2024-08-30 16:24:20.774556
++I am now getting this error in the `oauth_callback.ts`: ```2024-08-30T23:08:30.249Z        eedf55d4-4903-4aa3-ba48-c22384e98344    INFO    Parsed email data: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/users/emails#list-email-addresses-for-the-authenticated-user","status":"403"}
++
++2024-08-30T23:08:30.249Z        eedf55d4-4903-4aa3-ba48-c22384e98344    INFO    Email data is not an array: object
++
++2024-08-30T23:08:30.249Z        eedf55d4-4903-4aa3-ba48-c22384e98344    INFO    GitHub email: undefined
++
++2024-08-30T23:08:30.250Z        eedf55d4-4903-4aa3-ba48-c22384e98344    INFO    Searching for user with GitHub ID: 1802850
++
++2024-08-30T23:08:30.686Z        eedf55d4-4903-4aa3-ba48-c22384e98344    ERROR   Error in handleExistingGitHubUser: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:154:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:235:28) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: '2161d2b9-5b82-479c-8151-e5247a11ae15',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++
++2024-08-30T23:08:30.712Z        eedf55d4-4903-4aa3-ba48-c22384e98344    ERROR   Error message: Input fails to satisfy the constraints.
++
++2024-08-30T23:08:30.712Z        eedf55d4-4903-4aa3-ba48-c22384e98344    ERROR   Error stack: InvalidParameterException: Input fails to satisfy the constraints.   
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:154:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:235:28)
++
++2024-08-30T23:08:30.712Z        eedf55d4-4903-4aa3-ba48-c22384e98344    ERROR   Error handling existing GitHub user: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:154:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:235:28) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: '2161d2b9-5b82-479c-8151-e5247a11ae15',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++```
+
+# 2024-08-30 16:38:45.135358
++Now I am getting this error log data: ```2024-08-30T23:31:40.919Z        c33ca766-0a27-425d-9b5c-741e9640c9a7    INFO    Email not found in user data, unable to retrieve email
++
++2024-08-30T23:31:40.919Z        c33ca766-0a27-425d-9b5c-741e9640c9a7    INFO    GitHub email: undefined
++
++2024-08-30T23:31:40.920Z        c33ca766-0a27-425d-9b5c-741e9640c9a7    INFO    Searching for user with GitHub ID: 1802850
++
++2024-08-30T23:31:41.379Z        c33ca766-0a27-425d-9b5c-741e9640c9a7    ERROR   Error in handleExistingGitHubUser: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:116:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:197:28) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: '60ede1fa-9b10-4101-bfa0-8d9f48e21df2',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++
++2024-08-30T23:31:41.437Z        c33ca766-0a27-425d-9b5c-741e9640c9a7    ERROR   Error message: Input fails to satisfy the constraints.
++
++2024-08-30T23:31:41.437Z        c33ca766-0a27-425d-9b5c-741e9640c9a7    ERROR   Error stack: InvalidParameterException: Input fails to satisfy the constraints.   
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:116:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:197:28)
++
++2024-08-30T23:31:41.437Z        c33ca766-0a27-425d-9b5c-741e9640c9a7    ERROR   Error handling existing GitHub user: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:116:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:197:28) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: '60ede1fa-9b10-4101-bfa0-8d9f48e21df2',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++```. I also noticed that `getGitHubEmail()` makes a second call to `getGitHubUserData()` even though we already have the reponse from the first time it was called. Also, why is `console.log('attachGitHubAccountToUser function called`) not writing to the log, even though the error is ocurring in that function?
+
+# 2024-08-30 16:46:37.197230
++Now I am getting these errors: ```2024-08-30T23:45:14.419Z        b5a9ee1e-fc36-4c08-8ff0-da24ebbb1fd5    INFO    User is authenticated with Cognito User ID: e4485438-e0d1-7098-10fe-cd1dd7c7885d  
++
++2024-08-30T23:45:14.419Z        b5a9ee1e-fc36-4c08-8ff0-da24ebbb1fd5    INFO    Is user authenticated: true
++
++2024-08-30T23:45:14.419Z        b5a9ee1e-fc36-4c08-8ff0-da24ebbb1fd5    INFO    Email not found in user data, unable to retrieve email
++
++2024-08-30T23:45:14.419Z        b5a9ee1e-fc36-4c08-8ff0-da24ebbb1fd5    INFO    GitHub email: undefined
++
++2024-08-30T23:45:14.477Z        b5a9ee1e-fc36-4c08-8ff0-da24ebbb1fd5    INFO    Searching for user with GitHub ID: 1802850
++
++2024-08-30T23:45:14.619Z        b5a9ee1e-fc36-4c08-8ff0-da24ebbb1fd5    ERROR   Error in handleExistingGitHubUser: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:114:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:195:28) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'a745b546-9561-4feb-9b46-d98dc0c242b1',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++
++2024-08-30T23:45:14.656Z        b5a9ee1e-fc36-4c08-8ff0-da24ebbb1fd5    ERROR   Error message: Input fails to satisfy the constraints.
++
++2024-08-30T23:45:14.656Z        b5a9ee1e-fc36-4c08-8ff0-da24ebbb1fd5    ERROR   Error stack: InvalidParameterException: Input fails to satisfy the constraints.   
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:114:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:195:28)
++
++2024-08-30T23:45:14.656Z        b5a9ee1e-fc36-4c08-8ff0-da24ebbb1fd5    ERROR   Error handling existing GitHub user: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:114:35)       
++    at async Runtime.handler (/var/task/oauth_callback.js:195:28) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'a745b546-9561-4feb-9b46-d98dc0c242b1',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++```
+
+# 2024-08-30 16:54:03.222051
++/exit
