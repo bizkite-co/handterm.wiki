@@ -12040,3 +12040,3736 @@
 
 # 2024-09-04 10:32:46.995353
 +/run cdk deploy
+
+# 2024-09-04 10:36:10.102734
++You didn't tell me what the output of those commands were. `update_github_app.ts` is causing _way_ too many problems for the utility it is providing. I have removed the file and I would like you to remove anything that was using it.
+
+# 2024-09-04 10:36:33.362995
++/run del lib\utils\update_github_app.ts
+
+# 2024-09-04 10:36:33.414624
++/run del lib\utils\githubSecrets.ts
+
+# 2024-09-04 10:39:44.570833
++/clear
+
+# 2024-09-04 10:48:15.001232
++Why is `cdk deploy` failing and why is `yarn deploy` not running `cdk deploy`? ```[10:35:10] yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && dotenv -e .env ts-node --esm bin/cdk.ts deploy --profile mark --region us-east-1 --verbose --debug
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++[ '.env' ]
++{}
++Done in 18.53s.
++handterm-cdk on  octokit-WIP is  v1.0.0 via  v18.18.0 on   mark (us-east-1) took 18s 
++[10:37:34] cdk deploy
++Debugger listening on ws://127.0.0.1:54368/db1a52a1-6f43-4647-b2a8-0793483fe6ac
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\lib\cdk-stack.ts:2
++import { ENDPOINTS } from '../lambda/cdkshared/endpoints';
++^^^^^^
++
++SyntaxError: Cannot use import statement outside a module
++    at internalCompileFunction (node:internal/vm:73:18)
++    at wrapSafe (node:internal/modules/cjs/loader:1178:20)
++    at Module._compile (node:internal/modules/cjs/loader:1220:27)
++    at Module.m._compile (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:1618:23)
++    at Module._extensions..js (node:internal/modules/cjs/loader:1310:10)
++    at Object.require.extensions.<computed> [as .ts] (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:1621:12)
++    at Module.load (node:internal/modules/cjs/loader:1119:32)
++    at Function.Module._load (node:internal/modules/cjs/loader:960:12)
++    at Module.require (node:internal/modules/cjs/loader:1143:19)
++    at require (node:internal/modules/cjs/helpers:119:18)
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1```
+
+# 2024-09-04 10:53:33.312182
++`yarn deploy` does not seem to be deploying: ```[10:49:52] yarn install
++yarn install v1.22.22
++[1/4] Resolving packages...
++success Already up-to-date.
++Done in 0.60s.
++handterm-cdk on  octokit-WIP is  v1.0.0 via  v18.18.0 on   mark (us-east-1) 
++[10:51:57] yarn deploy 
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && dotenv -e .env node --loader ts-node/esm bin/cdk.ts deploy --profile mark --region us-east-1 --verbose --debug
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++[ '.env' ]
++{}
++Done in 18.63s.```. Can't we just add ` && cdk deploy` into the string?
+
+# 2024-09-04 10:55:23.634416
++ok, now how do we solve this? ``` yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && dotenv -e .env node --loader ts-node/esm bin/cdk.ts deploy --profile mark --region us-east-1 --verbose --debug && cdk deploy
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++[ '.env' ]
++{}
++Debugger listening on ws://127.0.0.1:57283/1ad65ade-c8ac-461f-aa9e-05af75e2b192
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:57288/b9099970-efa2-4c04-86fa-cc4b5dcaa659
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Starting CDK deployment...
++CDK App created
++HandTermCdkStack instantiated
++CDK app synthesized
++Failed to initialize stack: Error: GitHub client ID and secret must be provided as environment variables
++    at HandTermCdkStack.initializeStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:25:19)
++    at new HandTermCdkStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:15:14)
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:493:1
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Failed to initialize stack: Error: GitHub client ID and secret must be provided as environment variables
++    at HandTermCdkStack.initializeStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:25:19)
++    at new HandTermCdkStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:15:14)
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/bin/cdk.ts:7:1        
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Error: GitHub client ID and secret must be provided as environment variables
++    at HandTermCdkStack.initializeStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:25:19)
++    at new HandTermCdkStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:15:14)
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:493:1
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1
++error Command failed with exit code 1.```
+
+# 2024-09-04 11:05:41.106342
++Are you seeing any errors caused by `GITHUB_CLIENT_SECRET` not being set? I would like to constrain our updates to the actual errors that are blocking us, rather than speculating about some other error unrelated to our problem or anything near our problem. The GitHub credentials are set and working on the server. Meanwhile, we are having this problem blocking us from deploying: ``` yarn 
++yarn install v1.22.22
++[1/4] Resolving packages...
++success Already up-to-date.
++Done in 0.58s.
++handterm-cdk on  octokit-WIP is  v1.0.0 via  v18.18.0 on   mark (us-east-1) 
++[11:04:00] yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && dotenv -e .env node --loader ts-node/esm bin/cdk.ts deploy --profile mark --region us-east-1 --verbose --debug && cdk deploy
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++[ '.env' ]
++{}
++Debugger listening on ws://127.0.0.1:58684/dcf97f07-570c-4d84-92a2-c419c163691c
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:58688/657d2607-fe49-42f2-ac9c-c2498403c0d4
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Starting CDK deployment...
++CDK App created
++HandTermCdkStack instantiated
++CDK app synthesized
++Failed to initialize stack: Error: GitHub client ID and secret must be provided as environment variables
++    at HandTermCdkStack.initializeStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:25:19)
++    at new HandTermCdkStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:15:14)
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:493:1
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Failed to initialize stack: Error: GitHub client ID and secret must be provided as environment variables
++    at HandTermCdkStack.initializeStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:25:19)
++    at new HandTermCdkStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:15:14)
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/bin/cdk.ts:7:1        
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Error: GitHub client ID and secret must be provided as environment variables
++    at HandTermCdkStack.initializeStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:25:19)
++    at new HandTermCdkStack (file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:15:14)
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:493:1
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1```
+
+# 2024-09-04 11:11:23.134002
++Ok, I see. It's actually telling us that these values need to be provided by the `.env`, and these are in there now: ```GITHUB_CLIENT_SECRET=4
++GITHUB_CLIENT_ID=Iv23l```. I had to trim them in this chat for security reasons.
+
+# 2024-09-04 11:13:58.012147
++Ok, now I am getting this: ```yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++lib/cdk-stack.ts:568:1 - error TS2554: Expected 3 arguments, but got 2.
++
++568 new HandTermCdkStack(app, stackName);
++    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++  lib/cdk-stack.ts:36:45
++    36   constructor(scope: Construct, id: string, props: HandTermCdkStackProps) {
++                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++    An argument for 'props' was not provided.
++
++
++Found 1 error in lib/cdk-stack.ts:568
++
++error Command failed with exit code 2.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
++error Command failed with exit code 2.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.  ```
+
+# 2024-09-04 11:15:46.616266
++Now I am getting this: ```[11:13:14] yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && dotenv -e .env node --loader ts-node/esm bin/cdk.ts deploy --profile mark --region us-east-1 --verbose --debug && cdk deploy
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++[ '.env' ]
++{}
++Debugger listening on ws://127.0.0.1:60988/d32c857b-19ea-48d0-b370-169e21371818
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:60992/5c35ea75-add3-4647-844d-102c0ff7ae2d
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the .env file
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:492:11
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1
++error Command failed with exit code 1.```
+
+# 2024-09-04 11:19:05.737427
++/ask The `.env` is in the root of the app, where it is supposed to be. What is the purpose of the `bin/cdk.ts` file? Doesn't the `bin/` dir get overwritten? Do we need that file?
+
+# 2024-09-04 11:21:19.493661
++/ask Should the `.env` file be in the `bin/` then?
+
+# 2024-09-04 11:24:59.223913
++This is what I get: ``` yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && dotenv -e .env node --loader ts-node/esm bin/cdk.ts deploy --profile mark --region us-east-1 --verbose --debug && cdk deploy
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++[ '.env' ]
++{}
++Debugger listening on ws://127.0.0.1:60988/d32c857b-19ea-48d0-b370-169e21371818
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:60992/5c35ea75-add3-4647-844d-102c0ff7ae2d
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the .env file
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:492:11
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.        
++handterm-cdk on  octokit-WIP [!] is  v1.0.0 via  v18.18.0 on   mark (us-east-1) took 332s
++[11:14:51] yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && dotenv -e .env node --loader ts-node/esm bin/cdk.ts deploy --profile mark --region us-east-1 --verbose --debug && cdk deploy
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++[ '.env' ]
++{}
++Debugger listening on ws://127.0.0.1:63704/0e9d512e-b2d0-4567-9240-b29b5fd8e4ae
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:63709/64895acc-6c9f-4da2-876f-e36bc2df39dd
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the .env file
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:492:11
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1```. It doesn't seem to be running the logs in `bin/cdk.ts`, like 'Starting CDK deployment', unless I missed that.
+
+# 2024-09-04 11:34:50.019056
++Ok, deployment succeeded! Now I am getting this error: ```2024-09-04T18:29:28.738Z        16758b5e-1491-4fe3-bae1-3333e99263eb    INFO    GitHub Token (first 10 chars): ghu_Q9HbY2
++
++2024-09-04T18:29:30.218Z        16758b5e-1491-4fe3-bae1-3333e99263eb    INFO    Response status: 401
++
++2024-09-04T18:29:30.218Z        16758b5e-1491-4fe3-bae1-3333e99263eb    INFO    Response headers: HeadersList {
++  cookies: null,
++  [Symbol(headers map)]: Map(20) {
++    'date' => { name: 'Date', value: 'Wed, 04 Sep 2024 18:29:29 GMT' },
++    'content-type' => { name: 'Content-Type', value: 'application/json; charset=utf-8' },   
++    'content-length' => { name: 'Content-Length', value: '95' },
++    'x-github-media-type' => { name: 'X-GitHub-Media-Type', value: 'github.v3; format=json' },
++    'x-ratelimit-limit' => { name: 'X-RateLimit-Limit', value: '60' },
++    'x-ratelimit-remaining' => { name: 'X-RateLimit-Remaining', value: '59' },
++    'x-ratelimit-reset' => { name: 'X-RateLimit-Reset', value: '1725478169' },
++    'x-ratelimit-used' => { name: 'X-RateLimit-Used', value: '1' },
++    'x-ratelimit-resource' => { name: 'X-RateLimit-Resource', value: 'core' },
++    'access-control-expose-headers' => {
++      name: 'Access-Control-Expose-Headers',
++      value: 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset'
++    },
++    'access-control-allow-origin' => { name: 'Access-Control-Allow-Origin', value: '*' },   
++    'strict-transport-security' => {
++      name: 'Strict-Transport-Security',
++      value: 'max-age=31536000; includeSubdomains; preload'
++    },
++    'x-frame-options' => { name: 'X-Frame-Options', value: 'deny' },
++    'x-content-type-options' => { name: 'X-Content-Type-Options', value: 'nosniff' },       
++    'x-xss-protection' => { name: 'X-XSS-Protection', value: '0' },
++    'referrer-policy' => {
++      name: 'Referrer-Policy',
++      value: 'origin-when-cross-origin, strict-origin-when-cross-origin'
++    },
++    'content-security-policy' => { name: 'Content-Security-Policy', value: "default-src 'none'" },
++    'vary' => {
++      name: 'Vary',
++      value: 'Accept-Encoding, Accept, X-Requested-With'
++    },
++    'x-github-request-id' => {
++      name: 'X-GitHub-Request-Id',
++      value: 'AA22:2B772:10DB761A:2071DE8A:66D8A709'
++    },
++    'server' => { name: 'Server', value: 'github.com' }
++  },
++  [Symbol(headers map sorted)]: null
++}
++
++2024-09-04T18:29:30.220Z        16758b5e-1491-4fe3-bae1-3333e99263eb    INFO    Token expired, attempting to refresh...
++
++2024-09-04T18:29:30.220Z        16758b5e-1491-4fe3-bae1-3333e99263eb    INFO    Refreshing GitHub token for user: mark
++
++2024-09-04T18:29:31.021Z 16758b5e-1491-4fe3-bae1-3333e99263eb Task timed out after 3.08 seconds
++
++
++END RequestId: 16758b5e-1491-4fe3-bae1-3333e99263eb
++
++REPORT RequestId: 16758b5e-1491-4fe3-bae1-3333e99263eb  Duration: 3075.03 ms    Billed Duration: 3000 ms    Memory Size: 128 MB     Max Memory Used: 102 MB Init Duration: 359.27 ms  ```
+
+# 2024-09-04 11:42:47.911858
++Are we authenticating the refresh properly? ```2024-09-04T18:41:17.977Z        299914c1-9bfa-43ef-8fd3-d5397d825569    INFO    Response headers: HeadersList {
++  cookies: null,
++  [Symbol(headers map)]: Map(20) {
++    'date' => { name: 'Date', value: 'Wed, 04 Sep 2024 18:41:17 GMT' },
++    'content-type' => { name: 'Content-Type', value: 'application/json; charset=utf-8' },   
++    'content-length' => { name: 'Content-Length', value: '95' },
++    'x-github-media-type' => { name: 'X-GitHub-Media-Type', value: 'github.v3; format=json' },
++    'x-ratelimit-limit' => { name: 'X-RateLimit-Limit', value: '60' },
++    'x-ratelimit-remaining' => { name: 'X-RateLimit-Remaining', value: '59' },
++    'x-ratelimit-reset' => { name: 'X-RateLimit-Reset', value: '1725478877' },
++    'x-ratelimit-used' => { name: 'X-RateLimit-Used', value: '1' },
++    'x-ratelimit-resource' => { name: 'X-RateLimit-Resource', value: 'core' },
++    'access-control-expose-headers' => {
++      name: 'Access-Control-Expose-Headers',
++      value: 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset'
++    },
++    'access-control-allow-origin' => { name: 'Access-Control-Allow-Origin', value: '*' },   
++    'strict-transport-security' => {
++      name: 'Strict-Transport-Security',
++      value: 'max-age=31536000; includeSubdomains; preload'
++    },
++    'x-frame-options' => { name: 'X-Frame-Options', value: 'deny' },
++    'x-content-type-options' => { name: 'X-Content-Type-Options', value: 'nosniff' },       
++    'x-xss-protection' => { name: 'X-XSS-Protection', value: '0' },
++    'referrer-policy' => {
++      name: 'Referrer-Policy',
++      value: 'origin-when-cross-origin, strict-origin-when-cross-origin'
++    },
++    'content-security-policy' => { name: 'Content-Security-Policy', value: "default-src 'none'" },
++    'vary' => {
++      name: 'Vary',
++      value: 'Accept-Encoding, Accept, X-Requested-With'
++    },
++    'x-github-request-id' => {
++      name: 'X-GitHub-Request-Id',
++      value: '94AE:1F9921:1210672B:22ACEA0C:66D8A9CD'
++    },
++    'server' => { name: 'Server', value: 'github.com' }
++  },
++  [Symbol(headers map sorted)]: null
++}
++
++2024-09-04T18:41:18.075Z        299914c1-9bfa-43ef-8fd3-d5397d825569    INFO    Token expired, attempting to refresh...
++
++2024-09-04T18:41:18.075Z        299914c1-9bfa-43ef-8fd3-d5397d825569    INFO    Refreshing GitHub token for user: mark
++
++2024-09-04T18:41:18.758Z        299914c1-9bfa-43ef-8fd3-d5397d825569    INFO    Received new access token
++
++2024-09-04T18:41:18.835Z        299914c1-9bfa-43ef-8fd3-d5397d825569    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-04T18:41:18.835Z        299914c1-9bfa-43ef-8fd3-d5397d825569    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-04T18:41:18.836Z        299914c1-9bfa-43ef-8fd3-d5397d825569    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-04T18:41:18.836Z        299914c1-9bfa-43ef-8fd3-d5397d825569    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: 299914c1-9bfa-43ef-8fd3-d5397d825569
++
++REPORT RequestId: 299914c1-9bfa-43ef-8fd3-d5397d825569  Duration: 3131.69 ms    Billed Duration: 3132 ms    Memory Size: 128 MB     Max Memory Used: 102 MB Init Duration: 349.52 ms```
+
+# 2024-09-04 11:44:24.393294
++/web https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code
+
+# 2024-09-04 11:49:30.395626
++I am getting these errors: ```[{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "18046",
++"severity": 8,
++"message": "'data' is of type 'unknown'.",
++"source": "ts",
++"startLineNumber": 24,
++"startColumn": 9,
++"endLineNumber": 24,
++"endColumn": 13
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "18046",
++"severity": 8,
++"message": "'data' is of type 'unknown'.",
++"source": "ts",
++"startLineNumber": 26,
++"startColumn": 13,
++"endLineNumber": 26,
++"endColumn": 17
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "18046",
++"severity": 8,
++"message": "'data' is of type 'unknown'.",
++"source": "ts",
++"startLineNumber": 29,
++"startColumn": 53,
++"endLineNumber": 29,
++"endColumn": 57
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "18046",
++"severity": 8,
++"message": "'data' is of type 'unknown'.",
++"source": "ts",
++"startLineNumber": 32,
++"startColumn": 10,
++"endLineNumber": 32,
++"endColumn": 14
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "18046",
++"severity": 8,
++"message": "'data' is of type 'unknown'.",
++"source": "ts",
++"startLineNumber": 36,
++"startColumn": 12,
++"endLineNumber": 36,
++"endColumn": 16
++}]```
+
+# 2024-09-04 11:59:46.620133
++I am getting this now: ```2024-09-04T18:57:52.663Z        4c621fb4-047c-488a-9bb3-1d5a396b785d    INFO    Response headers: HeadersList {
++  cookies: null,
++  [Symbol(headers map)]: Map(20) {
++    'date' => { name: 'Date', value: 'Wed, 04 Sep 2024 18:57:52 GMT' },
++    'content-type' => { name: 'Content-Type', value: 'application/json; charset=utf-8' },   
++    'content-length' => { name: 'Content-Length', value: '95' },
++    'x-github-media-type' => { name: 'X-GitHub-Media-Type', value: 'github.v3; format=json' },
++    'x-ratelimit-limit' => { name: 'X-RateLimit-Limit', value: '60' },
++    'x-ratelimit-remaining' => { name: 'X-RateLimit-Remaining', value: '59' },
++    'x-ratelimit-reset' => { name: 'X-RateLimit-Reset', value: '1725479872' },
++    'x-ratelimit-used' => { name: 'X-RateLimit-Used', value: '1' },
++    'x-ratelimit-resource' => { name: 'X-RateLimit-Resource', value: 'core' },
++    'access-control-expose-headers' => {
++      name: 'Access-Control-Expose-Headers',
++      value: 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset'
++    },
++    'access-control-allow-origin' => { name: 'Access-Control-Allow-Origin', value: '*' },   
++    'strict-transport-security' => {
++      name: 'Strict-Transport-Security',
++      value: 'max-age=31536000; includeSubdomains; preload'
++    },
++    'x-frame-options' => { name: 'X-Frame-Options', value: 'deny' },
++    'x-content-type-options' => { name: 'X-Content-Type-Options', value: 'nosniff' },       
++    'x-xss-protection' => { name: 'X-XSS-Protection', value: '0' },
++    'referrer-policy' => {
++      name: 'Referrer-Policy',
++      value: 'origin-when-cross-origin, strict-origin-when-cross-origin'
++    },
++    'content-security-policy' => { name: 'Content-Security-Policy', value: "default-src 'none'" },
++    'vary' => {
++      name: 'Vary',
++      value: 'Accept-Encoding, Accept, X-Requested-With'
++    },
++    'x-github-request-id' => {
++      name: 'X-GitHub-Request-Id',
++      value: '89D6:1E3D5E:119D96BF:21DC784D:66D8ADB0'
++    },
++    'server' => { name: 'Server', value: 'github.com' }
++  },
++  [Symbol(headers map sorted)]: null
++}
++
++2024-09-04T18:57:52.665Z        4c621fb4-047c-488a-9bb3-1d5a396b785d    INFO    Token expired, attempting to refresh...
++
++2024-09-04T18:57:52.665Z        4c621fb4-047c-488a-9bb3-1d5a396b785d    INFO    Refreshing GitHub token for user: mark
++
++2024-09-04T18:57:53.325Z        4c621fb4-047c-488a-9bb3-1d5a396b785d    INFO    Received new access token
++
++2024-09-04T18:57:53.326Z        4c621fb4-047c-488a-9bb3-1d5a396b785d    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-04T18:57:53.326Z        4c621fb4-047c-488a-9bb3-1d5a396b785d    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-04T18:57:53.327Z        4c621fb4-047c-488a-9bb3-1d5a396b785d    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-04T18:57:53.327Z        4c621fb4-047c-488a-9bb3-1d5a396b785d    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: 4c621fb4-047c-488a-9bb3-1d5a396b785d```. Does this mean that the refresh token expired? How long do they last? I linked this account just a day or two ago.
+
+# 2024-09-04 12:02:14.077187
++/add lambda\authentication\checkGitHubAuth.ts lambda\authentication\githubAuthRedirect.ts
+
+# 2024-09-04 12:07:29.918791
++I am not sure how you are intenting to redirect the user in such cases: ```2024-09-04T19:04:42.580Z        ee57aae3-a006-41f7-a668-cfc6e53fe591    INFO    Token expired, attempting to refresh...
++
++2024-09-04T19:04:42.581Z        ee57aae3-a006-41f7-a668-cfc6e53fe591    INFO    Refreshing GitHub token for user: mark
++
++2024-09-04T19:04:43.401Z        ee57aae3-a006-41f7-a668-cfc6e53fe591    INFO    Received new access token
++
++2024-09-04T19:04:43.419Z        ee57aae3-a006-41f7-a668-cfc6e53fe591    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-04T19:04:43.419Z        ee57aae3-a006-41f7-a668-cfc6e53fe591    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-04T19:04:43.420Z        ee57aae3-a006-41f7-a668-cfc6e53fe591    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-04T19:04:43.420Z        ee57aae3-a006-41f7-a668-cfc6e53fe591    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: ee57aae3-a006-41f7-a668-cfc6e53fe591```, but we do already have some Lambda functions like `githubAuthRedirect.ts` and `checkGitHubAuth.ts` that might be helpful.
+
+# 2024-09-04 12:42:39.494573
++I've deployed and now I am getting this: ```2024-09-04T19:41:52.100Z        e9a4de28-f29f-40a5-8d6b-e518d60c7dff    INFO    Token expired, attempting to refresh...
++
++2024-09-04T19:41:52.101Z        e9a4de28-f29f-40a5-8d6b-e518d60c7dff    INFO    Refreshing GitHub token for user: mark
++
++2024-09-04T19:41:52.760Z        e9a4de28-f29f-40a5-8d6b-e518d60c7dff    INFO    Received new access token
++
++2024-09-04T19:41:52.760Z        e9a4de28-f29f-40a5-8d6b-e518d60c7dff    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-04T19:41:52.817Z        e9a4de28-f29f-40a5-8d6b-e518d60c7dff    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-04T19:41:52.818Z        e9a4de28-f29f-40a5-8d6b-e518d60c7dff    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-04T19:41:52.818Z        e9a4de28-f29f-40a5-8d6b-e518d60c7dff    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: e9a4de28-f29f-40a5-8d6b-e518d60c7dff
++```
+
+# 2024-09-04 12:46:21.283233
++In the case of an expired refresh token, can't we go ahead and redirect them to `githubAuthRedirect.ts`?
+
+# 2024-09-04 13:37:33.077283
++Ok, I deleted the Cognito account and created a new one just to verify that it could connect: ```2024-09-04T19:55:46.721Z        c921c5ee-08dd-4f61-ae77-b07fd16dd2c0    INFO    User ID: mark
++
++2024-09-04T19:55:46.721Z        c921c5ee-08dd-4f61-ae77-b07fd16dd2c0    INFO    Query parameters: { repo: undefined, path: 'handterm', sha: 'HEAD' }
++
++2024-09-04T19:55:46.722Z        c921c5ee-08dd-4f61-ae77-b07fd16dd2c0    INFO    Repo to use: undefined
++
++2024-09-04T19:55:46.919Z        c921c5ee-08dd-4f61-ae77-b07fd16dd2c0    ERROR   Missing or empty repo parameter { path: 'handterm' }
++
++END RequestId: c921c5ee-08dd-4f61-ae77-b07fd16dd2c0```, and it did. We still have the problem of when the refresh token has expired. I want to make it as automatic for the user as possible, and I think that would be redirecting from the server to the `githubAuthRedirect`. We also should probably make the `listRecentRepos.ts` connect to the GitHub API with the same library that the `getRepoTree.ts` uses.
+
+# 2024-09-04 13:51:10.925498
++We already have `@octokit/rest` and we just got it working in `getRepoTree`, right? And, we are using the built-in `fetch` in `NODEJS_18_X`, right? Let's not re-add them and add uneccessary dependancies.
+
+# 2024-09-04 20:54:05.708352
++/add lambda\authentication\getRepoTree.ts lib\cdk-stack.ts
+
+# 2024-09-04 20:56:38.731597
++I want to update the `getRepoTree` so that if the passed-in path matches a `blob`, then I want to return the text of the `blob`. How can I do that?
+
+# 2024-09-04 20:57:32.400996
++/run aws lambda invoke --function-name HandTermCdkStack-GetRepoTreeFunction --payload '{"queryStringParameters": {"repo": "owner/repo", "path": "path/to/file.txt"}}' response.json
+
+# 2024-09-04 21:00:26.022242
++/run aws lambda invoke --function-name HandTermCdkStack-GetRepoTreeFunction --payload '{"queryStringParameters": {"repo": "owner/repo", "path": "path/to/file.txt"}}' response.json
+
+# 2024-09-04 21:00:35.580266
++/run aws lambda invoke --function-name HandTermCdkStack-GetRepoTreeFunction --payload "{\"queryStringParameters\": {\"repo\": \"owner/repo\", \"path\": \"path/to/file.txt\"}}" response.json
+
+# 2024-09-04 21:01:50.367843
++/run aws lambda invoke --function-name HandTermCdkStack-GetRepoTreeFunction --payload '{"queryStringParameters": {"repo": "owner/repo", "path": "path/to/file.txt"}}' response.json
+
+# 2024-09-04 21:01:58.307623
++/run aws lambda invoke --function-name HandTermCdkStack-GetRepoTreeFunction --payload "{\"queryStringParameters\": {\"repo\": \"owner/repo\", \"path\": \"path/to/file.txt\"}}" response.json
+
+# 2024-09-04 21:02:13.554983
++/run aws cloudformation describe-stacks --stack-name HandTermCdkStack --query "Stacks[0].Outputs[?OutputKey=='CognitoAppClientId'].OutputValue" --output text
+
+# 2024-09-04 21:02:20.152373
++/run aws lambda get-function-configuration --function-name HandTermCdkStack-GetRepoTreeFunction --query "Environment.Variables.COGNITO_APP_CLIENT_ID"
+
+# 2024-09-04 21:02:57.723287
++I am getting these linting errors: ```[{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2345",
++"severity": 8,
++"message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'.",
++"source": "ts",
++"startLineNumber": 70,
++"startColumn": 69,
++"endLineNumber": 70,
++"endColumn": 88
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1472",
++"severity": 8,
++"message": "'catch' or 'finally' expected.",
++"source": "ts",
++"startLineNumber": 229,
++"startColumn": 2,
++"endLineNumber": 229,
++"endColumn": 3
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1005",
++"severity": 8,
++"message": "'}' expected.",
++"source": "ts",
++"startLineNumber": 229,
++"startColumn": 5,
++"endLineNumber": 229,
++"endColumn": 5,
++"relatedInformation": [
++{
++"startLineNumber": 105,
++"startColumn": 95,
++"endLineNumber": 105,
++"endColumn": 96,
++"message": "The parser expected to find a '}' to match the '{' token here.",
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts"
++}
++]
++}]```
+
+# 2024-09-04 21:10:35.345904
++I am getting these linting errors: ```[{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1472",
++"severity": 8,
++"message": "'catch' or 'finally' expected.",
++"source": "ts",
++"startLineNumber": 230,
++"startColumn": 2,
++"endLineNumber": 230,
++"endColumn": 3
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1005",
++"severity": 8,
++"message": "'}' expected.",
++"source": "ts",
++"startLineNumber": 230,
++"startColumn": 5,
++"endLineNumber": 230,
++"endColumn": 5,
++"relatedInformation": [
++{
++"startLineNumber": 105,
++"startColumn": 95,
++"endLineNumber": 105,
++"endColumn": 96,
++"message": "The parser expected to find a '}' to match the '{' token here.",
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts"
++}
++]
++}]```
+
+# 2024-09-04 21:12:42.902710
++I am still getting this: ```[{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1472",
++"severity": 8,
++"message": "'catch' or 'finally' expected.",
++"source": "ts",
++"startLineNumber": 231,
++"startColumn": 2,
++"endLineNumber": 231,
++"endColumn": 3
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1005",
++"severity": 8,
++"message": "'}' expected.",
++"source": "ts",
++"startLineNumber": 231,
++"startColumn": 5,
++"endLineNumber": 231,
++"endColumn": 5,
++"relatedInformation": [
++{
++"startLineNumber": 105,
++"startColumn": 95,
++"endLineNumber": 105,
++"endColumn": 96,
++"message": "The parser expected to find a '}' to match the '{' token here.",
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts"
++}
++]
++}]```
+
+# 2024-09-04 21:15:16.543814
++Now I'm getting 8 errors: ```[{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 232,
++"startColumn": 48,
++"endLineNumber": 232,
++"endColumn": 53,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 233,
++"startColumn": 13,
++"endLineNumber": 233,
++"endColumn": 18,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 234,
++"startColumn": 17,
++"endLineNumber": 234,
++"endColumn": 22,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 234,
++"startColumn": 62,
++"endLineNumber": 234,
++"endColumn": 67,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 247,
++"startColumn": 24,
++"endLineNumber": 247,
++"endColumn": 29,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 248,
++"startColumn": 63,
++"endLineNumber": 248,
++"endColumn": 68,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 259,
++"startColumn": 58,
++"endLineNumber": 259,
++"endColumn": 63,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1472",
++"severity": 8,
++"message": "'catch' or 'finally' expected.",
++"source": "ts",
++"startLineNumber": 269,
++"startColumn": 1,
++"endLineNumber": 269,
++"endColumn": 2
++}]```
+
+# 2024-09-04 21:17:57.699503
++The number of errors is growing quickly. Are you able to read the files before you edit them? ```[{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1472",
++"severity": 8,
++"message": "'catch' or 'finally' expected.",
++"source": "ts",
++"startLineNumber": 232,
++"startColumn": 2,
++"endLineNumber": 232,
++"endColumn": 3
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2695",
++"severity": 8,
++"message": "Left side of comma operator is unused and has no side effects.",
++"source": "ts",
++"startLineNumber": 233,
++"startColumn": 33,
++"endLineNumber": 233,
++"endColumn": 36,
++"tags": [
++1
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'headers'. Did you mean 'Headers'?",
++"source": "ts",
++"startLineNumber": 234,
++"startColumn": 21,
++"endLineNumber": 234,
++"endColumn": 28,
++"relatedInformation": [
++{
++"startLineNumber": 399,
++"startColumn": 9,
++"endLineNumber": 399,
++"endColumn": 16,
++"message": "'Headers' is declared here.",
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/node_modules/@types/node/globals.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1005",
++"severity": 8,
++"message": "';' expected.",
++"source": "ts",
++"startLineNumber": 234,
++"startColumn": 28,
++"endLineNumber": 234,
++"endColumn": 29
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2304",
++"severity": 8,
++"message": "Cannot find name 'githubAuthRedirectUrl'.",
++"source": "ts",
++"startLineNumber": 235,
++"startColumn": 35,
++"endLineNumber": 235,
++"endColumn": 56
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2695",
++"severity": 8,
++"message": "Left side of comma operator is unused and has no side effects.",
++"source": "ts",
++"startLineNumber": 235,
++"startColumn": 35,
++"endLineNumber": 235,
++"endColumn": 56,
++"tags": [
++1
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1109",
++"severity": 8,
++"message": "Expression expected.",
++"source": "ts",
++"startLineNumber": 236,
++"startColumn": 21,
++"endLineNumber": 236,
++"endColumn": 22
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1128",
++"severity": 8,
++"message": "Declaration or statement expected.",
++"source": "ts",
++"startLineNumber": 236,
++"startColumn": 22,
++"endLineNumber": 236,
++"endColumn": 23
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2304",
++"severity": 8,
++"message": "Cannot find name 'githubAuthRedirectUrl'.",
++"source": "ts",
++"startLineNumber": 240,
++"startColumn": 38,
++"endLineNumber": 240,
++"endColumn": 59
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1109",
++"severity": 8,
++"message": "Expression expected.",
++"source": "ts",
++"startLineNumber": 242,
++"startColumn": 17,
++"endLineNumber": 242,
++"endColumn": 18
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1128",
++"severity": 8,
++"message": "Declaration or statement expected.",
++"source": "ts",
++"startLineNumber": 243,
++"startColumn": 13,
++"endLineNumber": 243,
++"endColumn": 14
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1128",
++"severity": 8,
++"message": "Declaration or statement expected.",
++"source": "ts",
++"startLineNumber": 243,
++"startColumn": 15,
++"endLineNumber": 243,
++"endColumn": 19
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 243,
++"startColumn": 24,
++"endLineNumber": 243,
++"endColumn": 29,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 244,
++"startColumn": 63,
++"endLineNumber": 244,
++"endColumn": 68,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1128",
++"severity": 8,
++"message": "Declaration or statement expected.",
++"source": "ts",
++"startLineNumber": 254,
++"startColumn": 9,
++"endLineNumber": 254,
++"endColumn": 10
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "2552",
++"severity": 8,
++"message": "Cannot find name 'error'. Did you mean 'Error'?",
++"source": "ts",
++"startLineNumber": 255,
++"startColumn": 58,
++"endLineNumber": 255,
++"endColumn": 63,
++"relatedInformation": [
++{
++"startLineNumber": 1087,
++"startColumn": 13,
++"endLineNumber": 1087,
++"endColumn": 18,
++"message": "'Error' is declared here.",
++"resource": "/c:/Users/xgenx/.vscode-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20240903/node_modules/typescript/lib/lib.es5.d.ts"
++}
++]
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1128",
++"severity": 8,
++"message": "Declaration or statement expected.",
++"source": "ts",
++"startLineNumber": 264,
++"startColumn": 5,
++"endLineNumber": 264,
++"endColumn": 6
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "1128",
++"severity": 8,
++"message": "Declaration or statement expected.",
++"source": "ts",
++"startLineNumber": 265,
++"startColumn": 1,
++"endLineNumber": 265,
++"endColumn": 2
++}]```
+
+# 2024-09-04 21:22:57.590041
++What is going on with this first `try` in the `handler`? It doesn't have a `catch` or `finally`: ```    try {
++        const userId = event.requestContext.authorizer?.lambda?.userId;
++        if (!userId) {
++            return {
++                statusCode: 401,
++                body: JSON.stringify({ message: 'Unauthorized: User ID not found' }),
++            };
++        }
++
++        const { repo, path, sha } = event.queryStringParameters || {};
++        if (!repo) {
++            return {
++                statusCode: 400,
++                body: JSON.stringify({ message: 'Missing required parameter: repo' }),
++            };
++        }
++
++    try {
++        const command = new AdminGetUserCommand({
++            UserPoolId: process.env.COGNITO_USER_POOL_ID!,
++            Username: userId,
++        });```
+
+# 2024-09-04 21:25:40.164415
++Is there a way to write a `git alias` for a `git squash` that will accept a commit hash and `pick` the first commit after it and `squash` the rest?
+
+# 2024-09-04 21:28:38.464781
++What if I didn't want it to be interactive?
+
+# 2024-09-05 07:50:00.401242
++I still want any GitHub-related Lambdas to autorefresh the token and autoredirect if the refresh token is expired, so I cancelled your last change. Please check the current text of `getRepoTrees.ts` before making any changes to it. I am now getting these errors: ```2024-09-05T14:39:28.678Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Fetching repo tree for: handterm
++
++2024-09-05T14:39:28.698Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Fetching repo tree from URL: https://api.github.com/repos/InTEGr8or/handterm/git/trees/HEAD
++
++2024-09-05T14:39:28.698Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    GitHub Token (first 10 chars): ghu_HTAvYR
++
++2024-09-05T14:39:29.980Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Response status: 401
++
++2024-09-05T14:39:29.980Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Response headers: HeadersList {
++  cookies: null,
++  [Symbol(headers map)]: Map(20) {
++    'date' => { name: 'Date', value: 'Thu, 05 Sep 2024 14:39:29 GMT' },
++    'content-type' => { name: 'Content-Type', value: 'application/json; charset=utf-8' },   
++    'content-length' => { name: 'Content-Length', value: '95' },
++    'x-github-media-type' => { name: 'X-GitHub-Media-Type', value: 'github.v3; format=json' },
++    'x-ratelimit-limit' => { name: 'X-RateLimit-Limit', value: '60' },
++    'x-ratelimit-remaining' => { name: 'X-RateLimit-Remaining', value: '59' },
++    'x-ratelimit-reset' => { name: 'X-RateLimit-Reset', value: '1725550769' },
++    'x-ratelimit-used' => { name: 'X-RateLimit-Used', value: '1' },
++    'x-ratelimit-resource' => { name: 'X-RateLimit-Resource', value: 'core' },
++    'access-control-expose-headers' => {
++      name: 'Access-Control-Expose-Headers',
++      value: 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset'
++    },
++    'access-control-allow-origin' => { name: 'Access-Control-Allow-Origin', value: '*' },   
++    'strict-transport-security' => {
++      name: 'Strict-Transport-Security',
++      value: 'max-age=31536000; includeSubdomains; preload'
++    },
++    'x-frame-options' => { name: 'X-Frame-Options', value: 'deny' },
++    'x-content-type-options' => { name: 'X-Content-Type-Options', value: 'nosniff' },       
++    'x-xss-protection' => { name: 'X-XSS-Protection', value: '0' },
++    'referrer-policy' => {
++      name: 'Referrer-Policy',
++      value: 'origin-when-cross-origin, strict-origin-when-cross-origin'
++    },
++    'content-security-policy' => { name: 'Content-Security-Policy', value: "default-src 'none'" },
++    'vary' => {
++      name: 'Vary',
++      value: 'Accept-Encoding, Accept, X-Requested-With'
++    },
++    'x-github-request-id' => {
++      name: 'X-GitHub-Request-Id',
++      value: 'C0E8:2DA379:14C17F1:28A0B33:66D9C2A1'
++    },
++    'server' => { name: 'Server', value: 'github.com' }
++  },
++  [Symbol(headers map sorted)]: null
++}
++
++2024-09-05T14:39:30.059Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Token expired, attempting to refresh...
++
++2024-09-05T14:39:30.158Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Refreshing GitHub token for user: mark
++
++2024-09-05T14:39:30.859Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Received new access token
++
++2024-09-05T14:39:30.860Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T14:39:30.937Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:30.938Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:31.018Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: f5286604-6345-4234-885b-2a713e97f3c7
++```. 
+
+# 2024-09-05 07:55:58.144507
++Are there alternatives to HTTP 500 that we could return? 'INTERNAL_SERVER_ERROR' sounds like something outside the bounds of what I can resolve.
+
+# 2024-09-05 08:12:32.094336
++It looks like the token refresh might not be working? ```2024-09-05T14:39:30.059Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Token expired, attempting to refresh...
++
++2024-09-05T14:39:30.158Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Refreshing GitHub token for user: mark
++
++2024-09-05T14:39:30.859Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Received new access token
++
++2024-09-05T14:39:30.860Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T14:39:30.937Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:30.938Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:31.018Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: f5286604-6345-4234-885b-2a713e97f3c7
++```
+
+# 2024-09-05 08:15:37.458362
++/ls
+
+# 2024-09-05 08:17:48.560661
++/add lambda\authentication\githubAuthRedirect.ts
+
+# 2024-09-05 08:23:43.032443
++/ask You have recently removed `githubAuthRedirectUrl` and the redirect process. Is that process bad? I would like to autoredirect users to refresh their GitHub refresh token if their refresh token is expired. I don't wan't to just notify them they they have to do something. I want to help them do it too. We have a `githubAuthRedirect.ts` that could help.
+
+# 2024-09-05 08:28:41.664195
++/ask The `githubAuthRedirect.ts` is already working for the initial GitHub authentication. Don't make any changes to it until you read all of it's code. It is currently working. Look at the `cdk-stack.ts` for the path to the redirect endpoint.
+
+# 2024-09-05 08:38:26.460155
++Yes, let's do that.
+
+# 2024-09-05 08:50:49.288912
++You seem to have added this at the top of `oauth_callback.ts` but I don't see it being used. Is that library available on AWS Lambda, or will I have to add it to the Layer?
+
+# 2024-09-05 09:23:08.847674
++Ok, now I am getting these logs: ```2024-09-05T14:39:28.698Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    GitHub Token (first 10 chars): ghu_HTAvYR
++
++2024-09-05T14:39:29.980Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Response status: 401
++
++2024-09-05T14:39:29.980Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Response headers: HeadersList {
++  cookies: null,
++  [Symbol(headers map)]: Map(20) {
++    'date' => { name: 'Date', value: 'Thu, 05 Sep 2024 14:39:29 GMT' },
++    'content-type' => { name: 'Content-Type', value: 'application/json; charset=utf-8' },
++    'content-length' => { name: 'Content-Length', value: '95' },
++    'x-github-media-type' => { name: 'X-GitHub-Media-Type', value: 'github.v3; format=json' },
++    'x-ratelimit-limit' => { name: 'X-RateLimit-Limit', value: '60' },
++    'x-ratelimit-remaining' => { name: 'X-RateLimit-Remaining', value: '59' },
++    'x-ratelimit-reset' => { name: 'X-RateLimit-Reset', value: '1725550769' },
++    'x-ratelimit-used' => { name: 'X-RateLimit-Used', value: '1' },
++    'x-ratelimit-resource' => { name: 'X-RateLimit-Resource', value: 'core' },
++    'access-control-expose-headers' => {
++      name: 'Access-Control-Expose-Headers',
++      value: 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset'
++    },
++    'access-control-allow-origin' => { name: 'Access-Control-Allow-Origin', value: '*' },
++    'strict-transport-security' => {
++      name: 'Strict-Transport-Security',
++      value: 'max-age=31536000; includeSubdomains; preload'
++    },
++    'x-frame-options' => { name: 'X-Frame-Options', value: 'deny' },
++    'x-content-type-options' => { name: 'X-Content-Type-Options', value: 'nosniff' },
++    'x-xss-protection' => { name: 'X-XSS-Protection', value: '0' },
++    'referrer-policy' => {
++      name: 'Referrer-Policy',
++      value: 'origin-when-cross-origin, strict-origin-when-cross-origin'
++    },
++    'content-security-policy' => { name: 'Content-Security-Policy', value: "default-src 'none'" },
++    'vary' => {
++      name: 'Vary',
++      value: 'Accept-Encoding, Accept, X-Requested-With'
++    },
++    'x-github-request-id' => {
++      name: 'X-GitHub-Request-Id',
++      value: 'C0E8:2DA379:14C17F1:28A0B33:66D9C2A1'
++    },
++    'server' => { name: 'Server', value: 'github.com' }
++  },
++  [Symbol(headers map sorted)]: null
++}
++
++2024-09-05T14:39:30.059Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Token expired, attempting to refresh...
++
++2024-09-05T14:39:30.158Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Refreshing GitHub token for user: mark
++
++2024-09-05T14:39:30.859Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Received new access token
++
++2024-09-05T14:39:30.860Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T14:39:30.937Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:30.938Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:31.018Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token 
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: f5286604-6345-4234-885b-2a713e97f3c7```
+
+# 2024-09-05 09:43:15.281960
++/run aws lambda update-function-code --function-name YourFunctionName --zip-file fileb://path/to/your/zipped/code.zip
+
+# 2024-09-05 09:47:39.268835
++/ask Is the token refresh even working? It looks like it receives a new token but then does not include the new token in the next request? Isn't `Octokit` supposed to simplify this process? We are using `Octokit`. ```2024-09-05T14:39:28.698Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    GitHub Token (first 10 chars): ghu_HTAvYR
++
++2024-09-05T14:39:29.980Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Response status: 401
++
++2024-09-05T14:39:29.980Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Response headers: HeadersList {
++  cookies: null,
++  [Symbol(headers map)]: Map(20) {
++    'date' => { name: 'Date', value: 'Thu, 05 Sep 2024 14:39:29 GMT' },
++    'content-type' => { name: 'Content-Type', value: 'application/json; charset=utf-8' },
++    'content-length' => { name: 'Content-Length', value: '95' },
++    'x-github-media-type' => { name: 'X-GitHub-Media-Type', value: 'github.v3; format=json' },
++    'x-ratelimit-limit' => { name: 'X-RateLimit-Limit', value: '60' },
++    'x-ratelimit-remaining' => { name: 'X-RateLimit-Remaining', value: '59' },
++    'x-ratelimit-reset' => { name: 'X-RateLimit-Reset', value: '1725550769' },
++    'x-ratelimit-used' => { name: 'X-RateLimit-Used', value: '1' },
++    'x-ratelimit-resource' => { name: 'X-RateLimit-Resource', value: 'core' },
++    'access-control-expose-headers' => {
++      name: 'Access-Control-Expose-Headers',
++      value: 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset'
++    },
++    'access-control-allow-origin' => { name: 'Access-Control-Allow-Origin', value: '*' },
++    'strict-transport-security' => {
++      name: 'Strict-Transport-Security',
++      value: 'max-age=31536000; includeSubdomains; preload'
++    },
++    'x-frame-options' => { name: 'X-Frame-Options', value: 'deny' },
++    'x-content-type-options' => { name: 'X-Content-Type-Options', value: 'nosniff' },
++    'x-xss-protection' => { name: 'X-XSS-Protection', value: '0' },
++    'referrer-policy' => {
++      name: 'Referrer-Policy',
++      value: 'origin-when-cross-origin, strict-origin-when-cross-origin'
++    },
++    'content-security-policy' => { name: 'Content-Security-Policy', value: "default-src 'none'" },
++    'vary' => {
++      name: 'Vary',
++      value: 'Accept-Encoding, Accept, X-Requested-With'
++    },
++    'x-github-request-id' => {
++      name: 'X-GitHub-Request-Id',
++      value: 'C0E8:2DA379:14C17F1:28A0B33:66D9C2A1'
++    },
++    'server' => { name: 'Server', value: 'github.com' }
++  },
++  [Symbol(headers map sorted)]: null
++}
++
++2024-09-05T14:39:30.059Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Token expired, attempting to refresh...
++
++2024-09-05T14:39:30.158Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Refreshing GitHub token for user: mark
++
++2024-09-05T14:39:30.859Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Received new access token
++
++2024-09-05T14:39:30.860Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T14:39:30.937Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:30.938Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:31.018Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token 
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: f5286604-6345-4234-885b-2a713e97f3c7```. Are we using `Octokit` to it's full potential? What else can we do to make this work? Please describe your plan. 
+
+# 2024-09-05 09:53:40.361595
++Ok, let's do that.
+
+# 2024-09-05 10:04:50.879517
++/run yarn install
+
+# 2024-09-05 10:06:51.508078
++I am getting these linting errors. ```[{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "7031",
++"severity": 8,
++"message": "Binding element 'accessToken' implicitly has an 'any' type.",
++"source": "ts",
++"startLineNumber": 23,
++"startColumn": 38,
++"endLineNumber": 23,
++"endColumn": 49
++},{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/getRepoTree.ts",
++"owner": "typescript",
++"code": "7031",
++"severity": 8,
++"message": "Binding element 'refreshToken' implicitly has an 'any' type.",
++"source": "ts",
++"startLineNumber": 23,
++"startColumn": 51,
++"endLineNumber": 23,
++"endColumn": 63
++}]```. Please read the file before editing it.
+
+# 2024-09-05 10:55:52.159274
++/ask I am still getting these errors: ```2024-09-05T14:39:30.059Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Token expired, attempting to refresh...
++
++2024-09-05T14:39:30.158Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Refreshing GitHub token for user: mark
++
++2024-09-05T14:39:30.859Z        f5286604-6345-4234-885b-2a713e97f3c7    INFO    Received new access token
++
++2024-09-05T14:39:30.860Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T14:39:30.937Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:30.938Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T14:39:31.018Z        f5286604-6345-4234-885b-2a713e97f3c7    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token 
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: f5286604-6345-4234-885b-2a713e97f3c7```. Can you tell me what appears to be happening and how we can fix it?
+
+# 2024-09-05 11:06:52.067060
++/ask Are we storiing the `expires_in` and `refresh_token_expires_in` values from GitHub when we process the `oauth_callback`? We probably should be storing those values in the Cognito custom attributes.
+
+# 2024-09-05 11:08:13.814615
++Yes, let's do that. I think that will help us troubleshoot this issue we are having so much trouble with.
+
+# 2024-09-05 11:37:53.990115
++I am getting this linting error: ```[{
++"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/oauth_callback.ts",
++"owner": "typescript",
++"code": "2554",
++"severity": 8,
++"message": "Expected 6 arguments, but got 3.",
++"source": "ts",
++"startLineNumber": 288,
++"startColumn": 15,
++"endLineNumber": 288,
++"endColumn": 40,
++"relatedInformation": [
++{
++"startLineNumber": 99,
++"startColumn": 110,
++"endLineNumber": 99,
++"endColumn": 130,
++"message": "An argument for 'refreshToken' was not provided.",
++"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/oauth_callback.ts"
++}
++]
++}]```
+
+# 2024-09-05 11:40:37.601615
++I am still getting this error: ```[{
++"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/oauth_callback.ts",
++"owner": "typescript",
++"code": "2554",
++"severity": 8,
++"message": "Expected 6 arguments, but got 3.",
++"source": "ts",
++"startLineNumber": 291,
++"startColumn": 15,
++"endLineNumber": 291,
++"endColumn": 40,
++"relatedInformation": [
++{
++"startLineNumber": 102,
++"startColumn": 110,
++"endLineNumber": 102,
++"endColumn": 130,
++"message": "An argument for 'refreshToken' was not provided.",
++"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/oauth_callback.ts"
++}
++]
++}]```
+
+# 2024-09-05 11:44:23.339193
++I am still getting this error: ```[{
++"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/oauth_callback.ts",
++"owner": "typescript",
++"code": "2554",
++"severity": 8,
++"message": "Expected 6 arguments, but got 3.",
++"source": "ts",
++"startLineNumber": 291,
++"startColumn": 15,
++"endLineNumber": 291,
++"endColumn": 40,
++"relatedInformation": [
++{
++"startLineNumber": 102,
++"startColumn": 110,
++"endLineNumber": 102,
++"endColumn": 130,
++"message": "An argument for 'refreshToken' was not provided.",
++"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/oauth_callback.ts"
++}
++]
++}]```. The `attachGitHubAccountToUser` that you created requires these parameters: ```[{
++"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/oauth_callback.ts",
++"owner": "typescript",
++"code": "2554",
++"severity": 8,
++"message": "Expected 6 arguments, but got 3.",
++"source": "ts",
++"startLineNumber": 291,
++"startColumn": 15,
++"endLineNumber": 291,
++"endColumn": 40,
++"relatedInformation": [
++{
++"startLineNumber": 102,
++"startColumn": 110,
++"endLineNumber": 102,
++"endColumn": 130,
++"message": "An argument for 'refreshToken' was not provided.",
++"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/oauth_callback.ts"
++}
++]
++}]```. These parameters: ```function attachGitHubAccountToUser(cognitoUserId: string, githubUser: GitHubUser, accessToken: string, refreshToken: string, expiresIn: number, refreshTokenExpiresIn: number): Promise<void>```
+
+# 2024-09-05 12:01:32.435922
++/ask I don't understand why we don't seem to be able to store the appropriate GitHub authentication data. How hard can it be? Isn't this a common use case? Why does `oauth_callback.ts` have an unused `url` import? Should it be using `Octokit` to interact with the GitHub API? Can you please plan out how we will refresh the token and the refresh token and both of their expiration data and store them in Cognito in a consistent and unified process? We are still getting this: ```2024-09-05T18:53:07.264Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Token expired, attempting to refresh...
++
++2024-09-05T18:53:07.265Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Refreshing GitHub token for user: mark
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Received new access token
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: d8fecdfb-1c30-4ded-bf46-448e366fedbe
++```
+
+# 2024-09-05 12:03:36.399995
++Ok, let's do that.
+
+# 2024-09-05 12:17:52.965593
++I am getting these errors: ```[{
++"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/githubUtils.ts",
++"owner": "typescript",
++"code": "2339",
++"severity": 8,
++"message": "Property 'token' does not exist on type 'unknown'.",
++"source": "ts",
++"startLineNumber": 36,
++"startColumn": 13,
++"endLineNumber": 36,
++"endColumn": 18
++},{
++"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lambda/authentication/oauth_callback.ts",
++"owner": "typescript",
++"code": "2339",
++"severity": 8,
++"message": "Property 'token' does not exist on type 'unknown'.",
++"source": "ts",
++"startLineNumber": 25,
++"startColumn": 13,
++"endLineNumber": 25,
++"endColumn": 18
++}]```
+
+# 2024-09-05 12:27:31.378740
++I am _still_ getting these errors ```2024-09-05T18:53:05.746Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    User attributes: [
++  {
++    "Name": "email",
++    "Value": "mark@whywe.tech"
++  },
++  {
++    "Name": "email_verified",
++    "Value": "false"
++  },
++  {
++    "Name": "name",
++    "Value": "Mark Stouffer"
++  },
++  {
++    "Name": "custom:github_username",
++    "Value": "InTEGr8or"
++  },
++  {
++    "Name": "custom:github_token",
++    "Value": "ghu_HTAvYRIbrjlQ6LMGhXMoAKU3ucPwbG2KBHFi"
++  },
++  {
++    "Name": "custom:github_id",
++    "Value": "1802850"
++  },
++  {
++    "Name": "sub",
++    "Value": "9468c4e8-9001-70a1-3325-bc84965ef930"
++  }
++]
++
++2024-09-05T18:53:05.746Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    GitHub credentials found for user: mark
++
++2024-09-05T18:53:05.746Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Fetching repo tree for: handterm
++
++2024-09-05T18:53:05.747Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Fetching repo tree from URL: https://api.github.com/repos/InTEGr8or/handterm/git/trees/HEAD
++
++2024-09-05T18:53:05.803Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    GitHub Token (first 10 chars): ghu_HTAvYR
++
++2024-09-05T18:53:07.223Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Response status: 401
++
++2024-09-05T18:53:07.263Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Response headers: HeadersList {
++  cookies: null,
++  [Symbol(headers map)]: Map(20) {
++    'date' => { name: 'Date', value: 'Thu, 05 Sep 2024 18:53:07 GMT' },
++    'content-type' => { name: 'Content-Type', value: 'application/json; charset=utf-8' },
++    'content-length' => { name: 'Content-Length', value: '95' },
++    'x-github-media-type' => { name: 'X-GitHub-Media-Type', value: 'github.v3; format=json' },
++    'x-ratelimit-limit' => { name: 'X-RateLimit-Limit', value: '60' },
++    'x-ratelimit-remaining' => { name: 'X-RateLimit-Remaining', value: '59' },
++    'x-ratelimit-reset' => { name: 'X-RateLimit-Reset', value: '1725565987' },
++    'x-ratelimit-used' => { name: 'X-RateLimit-Used', value: '1' },
++    'x-ratelimit-resource' => { name: 'X-RateLimit-Resource', value: 'core' },
++    'access-control-expose-headers' => {
++      name: 'Access-Control-Expose-Headers',
++      value: 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset'
++    },
++    'access-control-allow-origin' => { name: 'Access-Control-Allow-Origin', value: '*' },
++    'strict-transport-security' => {
++      name: 'Strict-Transport-Security',
++      value: 'max-age=31536000; includeSubdomains; preload'
++    },
++    'x-frame-options' => { name: 'X-Frame-Options', value: 'deny' },
++    'x-content-type-options' => { name: 'X-Content-Type-Options', value: 'nosniff' },
++    'x-xss-protection' => { name: 'X-XSS-Protection', value: '0' },
++    'referrer-policy' => {
++      name: 'Referrer-Policy',
++      value: 'origin-when-cross-origin, strict-origin-when-cross-origin'
++    },
++    'content-security-policy' => { name: 'Content-Security-Policy', value: "default-src 'none'" },
++    'vary' => {
++      name: 'Vary',
++      value: 'Accept-Encoding, Accept, X-Requested-With'
++    },
++    'x-github-request-id' => {
++      name: 'X-GitHub-Request-Id',
++      value: 'D5FC:293BD5:7BCFD5:EE7423:66D9FE12'
++    },
++    'server' => { name: 'Server', value: 'github.com' }
++  },
++  [Symbol(headers map sorted)]: null
++}
++
++2024-09-05T18:53:07.264Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Token expired, attempting to refresh...
++
++2024-09-05T18:53:07.265Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Refreshing GitHub token for user: mark
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Received new access token
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token 
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: d8fecdfb-1c30-4ded-bf46-448e366fedbe```. I still don't see the `expires_in` and `refresh_token_expires_in` values being stored in the Cognito account. Can you see the problem? How can we solve this?
+
+# 2024-09-05 13:44:02.661778
++We don't seem to have made any progress on storing the GitHub token expirations: ```2024-09-05T18:53:05.746Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    User attributes: [
++  {
++    "Name": "email",
++    "Value": "mark@whywe.tech"
++  },
++  {
++    "Name": "email_verified",
++    "Value": "false"
++  },
++  {
++    "Name": "name",
++    "Value": "Mark Stouffer"
++  },
++  {
++    "Name": "custom:github_username",
++    "Value": "InTEGr8or"
++  },
++  {
++    "Name": "custom:github_token",
++    "Value": "ghu_HTAvYRIbrjlQ6LMGhXMoAKU3ucPwbG2KBHFi"
++  },
++  {
++    "Name": "custom:github_id",
++    "Value": "1802850"
++  },
++  {
++    "Name": "sub",
++    "Value": "9468c4e8-9001-70a1-3325-bc84965ef930"
++  }
++]
++
++2024-09-05T18:53:05.746Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    GitHub credentials found for user: mark  
++
++2024-09-05T18:53:05.746Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Fetching repo tree for: handterm
++
++2024-09-05T18:53:05.747Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Fetching repo tree from URL: https://api.github.com/repos/InTEGr8or/handterm/git/trees/HEAD
++
++2024-09-05T18:53:05.803Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    GitHub Token (first 10 chars): ghu_HTAvYR
++
++2024-09-05T18:53:07.223Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Response status: 401
++
++2024-09-05T18:53:07.263Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Response headers: HeadersList {
++  cookies: null,
++  [Symbol(headers map)]: Map(20) {
++    'date' => { name: 'Date', value: 'Thu, 05 Sep 2024 18:53:07 GMT' },
++    'content-type' => { name: 'Content-Type', value: 'application/json; charset=utf-8' },
++    'content-length' => { name: 'Content-Length', value: '95' },
++    'x-github-media-type' => { name: 'X-GitHub-Media-Type', value: 'github.v3; format=json' },
++    'x-ratelimit-limit' => { name: 'X-RateLimit-Limit', value: '60' },
++    'x-ratelimit-remaining' => { name: 'X-RateLimit-Remaining', value: '59' },
++    'x-ratelimit-reset' => { name: 'X-RateLimit-Reset', value: '1725565987' },
++    'x-ratelimit-used' => { name: 'X-RateLimit-Used', value: '1' },
++    'x-ratelimit-resource' => { name: 'X-RateLimit-Resource', value: 'core' },
++    'access-control-expose-headers' => {
++      name: 'Access-Control-Expose-Headers',
++      value: 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset'
++    },
++    'access-control-allow-origin' => { name: 'Access-Control-Allow-Origin', value: '*' },
++    'strict-transport-security' => {
++      name: 'Strict-Transport-Security',
++      value: 'max-age=31536000; includeSubdomains; preload'
++    },
++    'x-frame-options' => { name: 'X-Frame-Options', value: 'deny' },
++    'x-content-type-options' => { name: 'X-Content-Type-Options', value: 'nosniff' },
++    'x-xss-protection' => { name: 'X-XSS-Protection', value: '0' },
++    'referrer-policy' => {
++      name: 'Referrer-Policy',
++      value: 'origin-when-cross-origin, strict-origin-when-cross-origin'
++    },
++    'content-security-policy' => { name: 'Content-Security-Policy', value: "default-src 'none'" },
++    'vary' => {
++      name: 'Vary',
++      value: 'Accept-Encoding, Accept, X-Requested-With'
++    },
++    'x-github-request-id' => {
++      name: 'X-GitHub-Request-Id',
++      value: 'D5FC:293BD5:7BCFD5:EE7423:66D9FE12'
++    },
++    'server' => { name: 'Server', value: 'github.com' }
++  },
++  [Symbol(headers map sorted)]: null
++}
++
++2024-09-05T18:53:07.264Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Token expired, attempting to refresh...  
++
++2024-09-05T18:53:07.265Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Refreshing GitHub token for user: mark   
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Received new access token
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: d8fecdfb-1c30-4ded-bf46-448e366fedbe```. Do I have to disconnect my GitHub authenticatoin and then reconnect? Can we log out all data returned from GitHub? Where does `githubUtils.ts` log output?
+
+# 2024-09-05 14:01:56.179011
++Can you explain why this is still happening?: ```024-09-05T18:53:07.264Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Token expired, attempting to refresh...  
++
++2024-09-05T18:53:07.265Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Refreshing GitHub token for user: mark
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Received new access token
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: d8fecdfb-1c30-4ded-bf46-448e366fedbe```. Where in the code are we getting the tokens and their expiration? Is that code even being triggered?
+
+# 2024-09-05 14:13:28.753307
++/ask Do you have any idea what is going wrong here, or would I be better troubleshooting this myself?: ```2024-09-05T18:53:05.746Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    User attributes: [
++  {
++    "Name": "email",
++    "Value": "mark@whywe.tech"
++  },
++  {
++    "Name": "email_verified",
++    "Value": "false"
++  },
++  {
++    "Name": "name",
++    "Value": "Mark Stouffer"
++  },
++  {
++    "Name": "custom:github_username",
++    "Value": "InTEGr8or"
++  },
++  {
++    "Name": "custom:github_token",
++    "Value": "ghu_HTAvYRIbrjlQ6LMGhXMoAKU3ucPwbG2KBHFi"
++  },
++  {
++    "Name": "custom:github_id",
++    "Value": "1802850"
++  },
++  {
++    "Name": "sub",
++    "Value": "9468c4e8-9001-70a1-3325-bc84965ef930"
++  }
++]
++
++2024-09-05T18:53:05.746Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    GitHub credentials found for user: mark  
++
++2024-09-05T18:53:05.746Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Fetching repo tree for: handterm
++
++2024-09-05T18:53:05.747Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Fetching repo tree from URL: https://api.github.com/repos/InTEGr8or/handterm/git/trees/HEAD
++
++2024-09-05T18:53:05.803Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    GitHub Token (first 10 chars): ghu_HTAvYR
++
++2024-09-05T18:53:07.223Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Response status: 401
++
++2024-09-05T18:53:07.263Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Response headers: HeadersList {
++  cookies: null,
++  [Symbol(headers map)]: Map(20) {
++    'date' => { name: 'Date', value: 'Thu, 05 Sep 2024 18:53:07 GMT' },
++    'content-type' => { name: 'Content-Type', value: 'application/json; charset=utf-8' },
++    'content-length' => { name: 'Content-Length', value: '95' },
++    'x-github-media-type' => { name: 'X-GitHub-Media-Type', value: 'github.v3; format=json' },
++    'x-ratelimit-limit' => { name: 'X-RateLimit-Limit', value: '60' },
++    'x-ratelimit-remaining' => { name: 'X-RateLimit-Remaining', value: '59' },
++    'x-ratelimit-reset' => { name: 'X-RateLimit-Reset', value: '1725565987' },
++    'x-ratelimit-used' => { name: 'X-RateLimit-Used', value: '1' },
++    'x-ratelimit-resource' => { name: 'X-RateLimit-Resource', value: 'core' },
++    'access-control-expose-headers' => {
++      name: 'Access-Control-Expose-Headers',
++      value: 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset'
++    },
++    'access-control-allow-origin' => { name: 'Access-Control-Allow-Origin', value: '*' },
++    'strict-transport-security' => {
++      name: 'Strict-Transport-Security',
++      value: 'max-age=31536000; includeSubdomains; preload'
++    },
++    'x-frame-options' => { name: 'X-Frame-Options', value: 'deny' },
++    'x-content-type-options' => { name: 'X-Content-Type-Options', value: 'nosniff' },
++    'x-xss-protection' => { name: 'X-XSS-Protection', value: '0' },
++    'referrer-policy' => {
++      name: 'Referrer-Policy',
++      value: 'origin-when-cross-origin, strict-origin-when-cross-origin'
++    },
++    'content-security-policy' => { name: 'Content-Security-Policy', value: "default-src 'none'" },
++    'vary' => {
++      name: 'Vary',
++      value: 'Accept-Encoding, Accept, X-Requested-With'
++    },
++    'x-github-request-id' => {
++      name: 'X-GitHub-Request-Id',
++      value: 'D5FC:293BD5:7BCFD5:EE7423:66D9FE12'
++    },
++    'server' => { name: 'Server', value: 'github.com' }
++  },
++  [Symbol(headers map sorted)]: null
++}
++
++2024-09-05T18:53:07.264Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Token expired, attempting to refresh...  
++
++2024-09-05T18:53:07.265Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Refreshing GitHub token for user: mark   
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    INFO    Received new access token
++
++2024-09-05T18:53:08.104Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   No access token in response: {
++  error: 'bad_refresh_token',
++  error_description: 'The refresh token passed is incorrect or expired.',
++  error_uri: 'https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code'
++}
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error refreshing GitHub token: Error: No access token in refresh response
++    at refreshGitHubToken (/var/task/getRepoTree.js:32:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async fetchRepoTree (/var/task/getRepoTree.js:152:30)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in fetchRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++2024-09-05T18:53:08.105Z        d8fecdfb-1c30-4ded-bf46-448e366fedbe    ERROR   Error in getRepoTree: Error: Failed to refresh GitHub token
++    at fetchRepoTree (/var/task/getRepoTree.js:158:23)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async Runtime.handler (/var/task/getRepoTree.js:88:26)
++
++END RequestId: d8fecdfb-1c30-4ded-bf46-448e366fedbe```. Do you need extra information from me? 
+
+# 2024-09-05 14:15:51.503523
++/ask Wait a second, it looks here like you are trying to get the token expiration and refresh token expiration from Cognito. Is that what you're trying to do?
+
+# 2024-09-05 14:22:26.908704
++/ask No, my concern is that you are trying to get the token expiration values from Cognito, but we haven't even stored them there yet. We can only store the token expiration values in Cognito _after_ we have fetched those values from GitHub. I REPEAT: Cognito will not have the proper token, refresh token and expiration dates, all of which we should be storing in Cognito, until _after_ we fetch those values from GitHub. Can you show me where we are fetching those values from GitHub? is it in the `githubUtils`?
+
+# 2024-09-05 14:28:17.081399
++/ask Ok, I am getting a series of notifications from the `oauth_callback` log, the last of which is this: ```2024-09-05T18:43:36.163Z        74500cf6-45de-4b9a-af92-b7c8d6b33163    INFO    OAuth callback received: {
++  "version": "2.0",
++  "routeKey": "POST /oauth_callback",
++  "rawPath": "/oauth_callback",
++  "rawQueryString": "",
++  "headers": {
++    "accept": "*/*",
++    "content-length": "1598",
++    "content-type": "application/json",
++    "host": "9y7a7tfqy2.execute-api.us-east-1.amazonaws.com",
++    "user-agent": "GitHub-Hookshot/1830fac",
++    "x-amzn-trace-id": "Root=1-66d9fbd8-07c5bded5c9c75b228b3d68e",
++    "x-forwarded-for": "140.82.115.152",
++    "x-forwarded-port": "443",
++    "x-forwarded-proto": "https",
++    "x-github-delivery": "35834530-6bb6-11ef-9058-48c6ce7d82f1",
++    "x-github-event": "security_advisory",
++    "x-github-hook-id": "490116829",
++    "x-github-hook-installation-target-id": "944975",
++    "x-github-hook-installation-target-type": "integration"
++  },
++  "requestContext": {
++    "accountId": "318364255844",
++    "apiId": "9y7a7tfqy2",
++    "domainName": "9y7a7tfqy2.execute-api.us-east-1.amazonaws.com",
++    "domainPrefix": "9y7a7tfqy2",
++    "http": {
++      "method": "POST",
++      "path": "/oauth_callback",
++      "protocol": "HTTP/1.1",
++      "sourceIp": "140.82.115.152",
++      "userAgent": "GitHub-Hookshot/1830fac"
++    },
++    "requestId": "dpRJ0ge-IAMEaFQ=",
++    "routeKey": "POST /oauth_callback",
++    "stage": "$default",
++    "time": "05/Sep/2024:18:43:36 +0000",
++    "timeEpoch": 1725561816135
++  },
++  "body": "{\"action\":\"updated\",\"security_advisory\":{\"ghsa_id\":\"GHSA-fv4g-gwpj-74gr\",\"cve_id\":\"CVE-2024-45401\",\"summary\":\"Path traversal vulnerability in stripe-cli \",\"description\":\"### Impact\\nA vulnerability exists in stripe-cli versions 1.11.1 and higher where a plugin package containing a manifest with a malformed plugin shortname installed using the --archive-url or --archive-path flags can overwrite arbitrary files.\\n\\nThe update addresses the path traversal vulnerability by removing the ability to install plugins from an archive URL or path.\\n\\nThere has been no evidence of exploitation of this vulnerability.\\n\\n### Recommendation\\nUpgrade to stripe-cli v1.21.3.\\n\\n### For more information\\nEmail us at [security@stripe.com](mailto:security@stripe.com)\",\"severity\":\"high\",\"identifiers\":[{\"value\":\"GHSA-fv4g-gwpj-74gr\",\"type\":\"GHSA\"},{\"value\":\"CVE-2024-45401\",\"type\":\"CVE\"}],\"references\":[{\"url\":\"https://github.com/stripe/stripe-cli/security/advisories/GHSA-fv4g-gwpj-74gr\"},{\"url\":\"https://nvd.nist.gov/vuln/detail/CVE-2024-45401\"},{\"url\":\"https://github.com/advisories/GHSA-fv4g-gwpj-74gr\"}],\"published_at\":\"2024-09-05T16:40:41Z\",\"updated_at\":\"2024-09-05T18:39:39Z\",\"withdrawn_at\":null,\"vulnerabilities\":[{\"package\":{\"ecosystem\":\"go\",\"name\":\"github.com/stripe/stripe-cli\"},\"severity\":\"high\",\"vulnerable_version_range\":\">= 1.11.1, < 1.21.3\",\"first_patched_version\":{\"identifier\":\"1.21.3\"}}],\"cvss\":{\"vector_string\":\"CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H\",\"score\":7.6},\"cwes\":[{\"cwe_id\":\"CWE-22\",\"name\":\"Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')\"}]}}",
++  "isBase64Encoded": false
++}
++
++END RequestId: 74500cf6-45de-4b9a-af92-b7c8d6b33163```. I am going to post a couple more in this chat before we make any changes.
+
+# 2024-09-05 14:43:28.492216
++/ask I had the GitHub app set up with the callback URL in the callback URL parameter _and_ the webhook URL. I think that might have been causing the problem you were seeing. I have removed it from the webhook URL now. On the other hand, I just deleted my Cognito user and added him back in and connected him to GitHub and I don't see any token expriation information included in the Cognito user. I thought you said you were doing that. Can you explain why it is not happening? ```aws cognito-idp list-users --user-pool-id  us-east-1_tYqvTQiqt
++- Users:
++  - Attributes:
++    - Name: email
++      Value: mark@whywe.tech
++    - Name: email_verified
++      Value: 'false'
++    - Name: name
++      Value: Mark Stouffer
++    - Name: custom:github_username
++      Value: InTEGr8or
++    - Name: custom:github_token
++      Value: ghu_aFtdKYhVHZRgViw2a7bYlRwlJQO5Dy0m3VYr
++    - Name: custom:github_id
++      Value: '1802850'
++    - Name: sub
++      Value: 848874b8-5061-70f2-51e0-41a71b83f7bc
++    Enabled: true
++    UserCreateDate: '2024-09-05T14:37:44.612000-07:00'
++    UserLastModifiedDate: '2024-09-05T14:39:55.861000-07:00'
++    UserStatus: CONFIRMED
++    Username: mark```. 
+
+# 2024-09-05 14:47:03.779386
++/ask JSON.strinify() makes it harder to read. Can you do the console logs _without_ JSON.stringify()?
+
+# 2024-09-05 14:57:14.871341
++/ask Are you sure those are the right property names? A response from a recent `oauth_callback` log reports this: ```2024-09-05T21:39:54.188Z        efa5b17c-6a95-44ab-9769-081b7a0b6f0a    INFO    GitHub token response: {"access_token":"ghu_aFtdKYhVHZRgViw2a7bYlRwlJQO5Dy0m3VYr","expires_in":28800,"refresh_token":"ghr_dZv2W0VUKZzNt3fomLZBX2OlwrpVkm4HdqRJVT0bWG265ReUtrG1cjGZdMXEk1zt5vHCfQ1KyEhT","refresh_token_expires_in":15638400,"token_type":"bearer","scope":""}
++
++2024-09-05T21:39:54.398Z        efa5b17c-6a95-44ab-9769-081b7a0b6f0a    INFO    Raw user data: {"login":"InTEGr8or","id":1802850,"node_id":"MDQ6VXNlcjE4MDI4NTA=","avatar_url":"https://avatars.githubusercontent.com/u/1802850?v=4","gravatar_id":"","url":"https://api.github.com/users/InTEGr8or","html_url":"https://github.com/InTEGr8or","followers_url":"https://api.github.com/users/InTEGr8or/followers","following_url":"https://api.github.com/users/InTEGr8or/following{/other_user}","gists_url":"https://api.github.com/users/InTEGr8or/gists{/gist_id}","starred_url":"https://api.github.com/users/InTEGr8or/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/InTEGr8or/subscriptions","organizations_url":"https://api.github.com/users/InTEGr8or/orgs","repos_url":"https://api.github.com/users/InTEGr8or/repos","events_url":"https://api.github.com/users/InTEGr8or/events{/privacy}","received_events_url":"https://api.github.com/users/InTEGr8or/received_events","type":"User","site_admin":false,"name":"Mark Stouffer","company":null,"blog":"https://whywe.tech","location":"OC, CA","email":null,"hireable":true,"bio":"C#, SQL, Javascript, Powershell, Node.js, Python scripting, et al.\r\n\r\nCoder. Tech advocate. ","twitter_username":"WhyWeTech","notification_email":null,"public_repos":73,"public_gists":16,"followers":6,"following":5,"created_at":"2012-06-01T04:28:26Z","updated_at":"2024-08-28T23:33:47Z"}```
+
+# 2024-09-05 14:58:49.743851
++Ok, let's do that. Then I will deploy and inform you of the results.
+
+# 2024-09-05 16:36:37.165238
++Ok, the user pool does not have those attributes defined. Can you add them? It's in the `cdk-stack`.
+
+# 2024-09-05 16:39:55.718044
++Ok, now that those are defined, can we make sure they are set for any Cognito user that authenticates and has a `github_username`? I don't want to be ineficient, bit it seems like an if condition for any user that has a `github_username` value but a null `github_token_expires_at` would not create much of a performance hit.
+
+# 2024-09-05 16:55:52.042065
++/ask Ok, you added this: ```  if (githubUsername && (!accessToken || !refreshToken || !expiresAt || !refreshTokenExpiresAt)) {
++    console.log('User has GitHub username but missing token information. Requesting re-authentication.');
++    throw new Error('GitHub re-authentication required');
++  }
++```, but that doesn't actully do anything, does it? Does it trigger re-authentication to run? It's in the `githubUtils` where ```    const authResult = await octokit.auth({
++      type: 'refresh',
++      refreshToken: refreshToken,
++    }) as any;
++    console.log('GitHub token refresh result:', authResult);```. Does `oktokit.auth()` return GitHub user data? If it doesn't, can't we actually call an `octokit` function that does get userdata and populate those properties from that?
+
+# 2024-09-05 17:02:04.505029
++Yes, let's do that.
+
+# 2024-09-05 17:20:31.709801
++I am trying to `yarn deploy` and I get this: ```HandTermCdkStack |   1/103 | 5:18:21 PM | UPDATE_FAILED        | AWS::Cognito::UserPool                 | HandTermUserPool (HandTermUserPoolFEFBF83D) Resource handler returned message: "Invalid request provided: Existing schema attributes cannot be modified or deleted." (RequestToken: b86b2e32-4d3e-3c4e-176c-fdcc2df7784b, HandlerErrorCode: InvalidRequest) ```, but then when I try to `cdk destroy` I get this: ```[17:18:37] cdk destroy
++Debugger listening on ws://127.0.0.1:65207/6ec4a58a-c414-47bb-8531-f521fa984dd5
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:65210/c0284c0b-b555-41e0-ae75-59dfcfa6fd61
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the .env file
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:506:11
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...```
+
+# 2024-09-05 17:22:14.482957
++/ask Why are you suggesting that we remove the custom attributes? We just spent hours arranging to add them in. 
+
+# 2024-09-05 17:28:46.992260
++/ask We need those custom attributes to handle the issues we have been discussing all day long. I don't want to remove them just because we got one error. We don't want to just put everything in reverse gear just becase we got one error. I reverted your commit. I have read your notes above, after I reverted your commit, and I think I understand what you are saying. I just need to make sure that we are able to store the GitHub data, which we have spent an unusually long amount of time trying to do. Please check the current condition of the files and let's proceed from there.
+
+# 2024-09-05 17:29:38.311867
++Ok, let's do that. Then, should I `yarn deploy` or `cdk destroy`?
+
+# 2024-09-05 17:34:16.033360
++I am getting this error: ```HandTermCdkStack |   0/103 | 5:33:26 PM | UPDATE_FAILED        | AWS::Cognito::UserPool                 | HandTermUserPool (HandTermUserPoolFEFBF83D) Resource handler returned message: "Invalid request provided: Existing schema attributes cannot be modified or deleted." (RequestToken: ed6b69b5-2456-bcfb-7f77-11fd56d83889, HandlerErrorCode: InvalidRequest)```
+
+# 2024-09-05 17:39:49.696428
++I am getting this error: ```HandTermCdkStack |   0/103 | 5:38:58 PM | UPDATE_FAILED        | AWS::Cognito::UserPool                 | HandTermUserPool (HandTermUserPoolFEFBF83D) Resource handler returned message: "Invalid request provided: Existing schema attributes cannot be modified or deleted." (RequestToken: 785b6974-2262-97f4-d4d2-832af584368e, HandlerErrorCode: InvalidRequest)```
+
+# 2024-09-05 17:41:00.815167
++How can we fix this?: ```[17:39:14] cdk destroy
++Debugger listening on ws://127.0.0.1:53646/1d1b1f70-2b3b-4de2-a736-3030683bc003
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:53707/314dafcb-ab3f-44f8-9f29-2b8e1c8e24ac
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the .env file
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:498:11
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1```
+
+# 2024-09-05 17:43:14.553241
++/ls
+
+# 2024-09-05 17:48:43.801816
++/ask Why do you want me to run `yarn add dotenv`? You can see it's already in `package.json`: `    "dotenv": "^16.4.5",`. Do you have reason to believe that it's not actually installed? Why is `cdk destroy` failing?
+
+# 2024-09-05 17:50:13.433809
++/ask This is the error message. Same as last time: ```[17:39:14] cdk destroy
++Debugger listening on ws://127.0.0.1:53646/1d1b1f70-2b3b-4de2-a736-3030683bc003
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:53707/314dafcb-ab3f-44f8-9f29-2b8e1c8e24ac
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the .env file
++    at file:///C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/lib/cdk-stack.ts:498:11
++    at ModuleJob.run (node:internal/modules/esm/module_job:194:25)
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++```
+
+# 2024-09-05 19:18:15.593232
++GitHub authentication is not working at all now. I am getting this info: ```aws cognito-idp describe-user-pool --user-pool-id $userPoolId --output text 
++USERPOOL        arn:aws:cognito-idp:us-east-1:318364255844:userpool/us-east-1_7EH9V4yuA 2024-09-05T18:00:37.707000-07:00        INACTIVE        Hello {username}, Thanks for signing up to our app! Your verification code is {####}    Verify your email for our app!  1       us-east-1_7EH9V4yuA     2024-09-05T18:00:37.707000-07:00        OFF     HandTermUserPool        The verification code to your new account is {####}
++RECOVERYMECHANISMS      verified_phone_number   1
++RECOVERYMECHANISMS      verified_email  2
++ADMINCREATEUSERCONFIG   False   7
++ALIASATTRIBUTES email
++AUTOVERIFIEDATTRIBUTES  email
++EMAILCONFIGURATION      COGNITO_DEFAULT
++PASSWORDPOLICY  8       True    True    True    True    7
++SCHEMAATTRIBUTES        String  False   True    profile False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    address False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    birthdate       False
++STRINGATTRIBUTECONSTRAINTS      10      10
++SCHEMAATTRIBUTES        String  False   True    gender  False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    preferred_username      False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Number  False   True    updated_at      False
++NUMBERATTRIBUTECONSTRAINTS      0
++SCHEMAATTRIBUTES        String  False   True    website False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    picture False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    identities      False
++SCHEMAATTRIBUTES        String  False   False   sub     True
++STRINGATTRIBUTECONSTRAINTS      2048    1
++SCHEMAATTRIBUTES        String  False   True    phone_number    False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Boolean False   True    phone_number_verified   False
++SCHEMAATTRIBUTES        String  False   True    zoneinfo        False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    locale  False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    email   False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Boolean False   True    email_verified  False
++SCHEMAATTRIBUTES        String  False   True    given_name      False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    family_name     False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    middle_name     False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    name    False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    nickname        False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++USERNAMECONFIGURATION   False
++VERIFICATIONMESSAGETEMPLATE     CONFIRM_WITH_CODE       Hello {username}, Thanks for signing up to our app! Your verification code is {####}    Verify your email for our app!  The verification code to your new account is {####}''', and this log info: ```2024-09-06T02:04:51.811Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO    Query parameters: { repo: 'handterm', path: '', sha: 'HEAD' }
++
++2024-09-06T02:04:51.814Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO    Repo to use: handterm
++
++2024-09-06T02:04:51.814Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO    Fetching GitHub token and username for user: mark
++
++2024-09-06T02:04:51.852Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO    Retrieving GitHub credentials for user: mark
++
++2024-09-06T02:04:52.574Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO    User response: {
++  "$metadata": {
++    "httpStatusCode": 200,
++    "requestId": "7329c5a1-7e26-446c-9171-4cb160d3cb0a",
++    "attempts": 1,
++    "totalRetryDelay": 0
++  },
++  "Enabled": true,
++  "UserAttributes": [
++    {
++      "Name": "email",
++      "Value": "mark@whywe.tech"
++    },
++    {
++      "Name": "email_verified",
++      "Value": "false"
++    },
++    {
++      "Name": "sub",
++      "Value": "944894f8-3011-707a-3808-bce692acd062"
++    }
++  ],
++  "UserCreateDate": "2024-09-06T01:47:49.488Z",
++  "UserLastModifiedDate": "2024-09-06T01:48:30.587Z",
++  "UserStatus": "CONFIRMED",
++  "Username": "mark"
++}
++
++2024-09-06T02:04:52.574Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO    User attributes: [
++  {
++    "Name": "email",
++    "Value": "mark@whywe.tech"
++  },
++  {
++    "Name": "email_verified",
++    "Value": "false"
++  },
++  {
++    "Name": "sub",
++    "Value": "944894f8-3011-707a-3808-bce692acd062"
++  }
++]
++
++2024-09-06T02:04:52.575Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    ERROR   GitHub credentials not found for user: mark
++
++2024-09-06T02:04:52.575Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO    Available attributes: email, email_verified, sub
++
++END RequestId: fe10266d-b2c1-4b5c-aa5c-080a81bbe356```. Can you make a Mermaid flowchart called `docs/github/oauth_flowchart.mmd` that explains your understanding of how the GitHub authentication will work, including the data-elements that are passed and the refresh process?
+
+# 2024-09-05 19:25:47.267880
++Ok, can you make a grant-flow diagram in the same directory?
+
+# 2024-09-05 21:47:47.246923
++/ask Let's look at the `grant_flow.mmd`. Is that what the code is currently doing? This is what `getRepoTree` log is saying: ```2024-09-06T02:04:51.814Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO     Repo to use: handterm
++
++2024-09-06T02:04:51.814Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO     Fetching GitHub token and username for user: mark
++
++2024-09-06T02:04:51.852Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO     Retrieving GitHub credentials for user: mark
++
++2024-09-06T02:04:52.574Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO     User response: {
++  "$metadata": {
++    "httpStatusCode": 200,
++    "requestId": "7329c5a1-7e26-446c-9171-4cb160d3cb0a",
++    "attempts": 1,
++    "totalRetryDelay": 0
++  },
++  "Enabled": true,
++  "UserAttributes": [
++    {
++      "Name": "email",
++      "Value": "mark@whywe.tech"
++    },
++    {
++      "Name": "email_verified",
++      "Value": "false"
++    },
++    {
++      "Name": "sub",
++      "Value": "944894f8-3011-707a-3808-bce692acd062"
++    }
++  ],
++  "UserCreateDate": "2024-09-06T01:47:49.488Z",
++  "UserLastModifiedDate": "2024-09-06T01:48:30.587Z",
++  "UserStatus": "CONFIRMED",
++  "Username": "mark"
++}
++
++2024-09-06T02:04:52.574Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO     User attributes: [
++  {
++    "Name": "email",
++    "Value": "mark@whywe.tech"
++  },
++  {
++    "Name": "email_verified",
++    "Value": "false"
++  },
++  {
++    "Name": "sub",
++    "Value": "944894f8-3011-707a-3808-bce692acd062"
++  }
++]
++
++2024-09-06T02:04:52.575Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    ERROR    GitHub credentials not found for user: mark
++
++2024-09-06T02:04:52.575Z        fe10266d-b2c1-4b5c-aa5c-080a81bbe356    INFO     Available attributes: email, email_verified, sub
++
++END RequestId: fe10266d-b2c1-4b5c-aa5c-080a81bbe356```. But I think you might have removed the custom attributes to store the GitHub token information: ```aws cognito-idp describe-user-pool --user-pool-id $userPoolId --output text 
++USERPOOL        arn:aws:cognito-idp:us-east-1:318364255844:userpool/us-east-1_7EH9V4yuA 2024-09-05T18:00:37.707000-07:00        INACTIVE        Hello {username}, Thanks for signing up to our app! Your verification code is {####}    Verify your email for our app!  1       us-east-1_7EH9V4yuA     2024-09-05T18:00:37.707000-07:00        OFF     HandTermUserPool        The verification code to your new account is {####}
++RECOVERYMECHANISMS      verified_phone_number   1
++RECOVERYMECHANISMS      verified_email  2
++ADMINCREATEUSERCONFIG   False   7
++ALIASATTRIBUTES email
++AUTOVERIFIEDATTRIBUTES  email
++EMAILCONFIGURATION      COGNITO_DEFAULT
++PASSWORDPOLICY  8       True    True    True    True    7
++SCHEMAATTRIBUTES        String  False   True    profile False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    address False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    birthdate       False    
++STRINGATTRIBUTECONSTRAINTS      10      10
++SCHEMAATTRIBUTES        String  False   True    gender  False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    preferred_username      False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Number  False   True    updated_at      False    
++NUMBERATTRIBUTECONSTRAINTS      0
++SCHEMAATTRIBUTES        String  False   True    website False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    picture False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    identities      False    
++SCHEMAATTRIBUTES        String  False   False   sub     True
++STRINGATTRIBUTECONSTRAINTS      2048    1
++SCHEMAATTRIBUTES        String  False   True    phone_number    False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Boolean False   True    phone_number_verified   False
++SCHEMAATTRIBUTES        String  False   True    zoneinfo        False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    locale  False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    email   False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Boolean False   True    email_verified  False    
++SCHEMAATTRIBUTES        String  False   True    given_name      False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    family_name     False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    middle_name     False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    name    False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    nickname        False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++USERNAMECONFIGURATION   False
++VERIFICATIONMESSAGETEMPLATE     CONFIRM_WITH_CODE       Hello {username}, Thanks for signing up to our app! Your verification code is {####}    Verify your email for our app!  The verification code to your new account is {####}```. 
+
+# 2024-09-05 22:28:26.351151
++I've deployed and now I'm getting this in the `ouath_callback` log: ```2024-09-06T05:20:52.020Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Parsed user data: {"login":"InTEGr8or","id":1802850,"node_id":"MDQ6VXNlcjE4MDI4NTA=","avatar_url":"https://avatars.githubusercontent.com/u/1802850?v=4","gravatar_id":"","url":"https://api.github.com/users/InTEGr8or","html_url":"https://github.com/InTEGr8or","followers_url":"https://api.github.com/users/InTEGr8or/followers","following_url":"https://api.github.com/users/InTEGr8or/following{/other_user}","gists_url":"https://api.github.com/users/InTEGr8or/gists{/gist_id}","starred_url":"https://api.github.com/users/InTEGr8or/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/InTEGr8or/subscriptions","organizations_url":"https://api.github.com/users/InTEGr8or/orgs","repos_url":"https://api.github.com/users/InTEGr8or/repos","events_url":"https://api.github.com/users/InTEGr8or/events{/privacy}","received_events_url":"https://api.github.com/users/InTEGr8or/received_events","type":"User","site_admin":false,"name":"Mark Stouffer","company":null,"blog":"https://whywe.tech","location":"OC, CA","email":null,"hireable":true,"bio":"C#, SQL, Javascript, Powershell, Node.js, Python scripting, et al.\r\n\r\nCoder. Tech advocate. ","twitter_username":"WhyWeTech","notification_email":null,"public_repos":73,"public_gists":16,"followers":6,"following":5,"created_at":"2012-06-01T04:28:26Z","updated_at":"2024-08-28T23:33:47Z"}```, then later I get: ```2024-09-06T05:20:52.854Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    ERROR    Error in handleExistingGitHubUser: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:131:35)
++    at async Runtime.handler (/var/task/oauth_callback.js:214:28) {      
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'c9c4357e-d16d-41ba-bf85-795be02d678f',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    ERROR    Error message: Input fails to satisfy the constraints.```. Then I get this, and _some_ GitHub data is stored: ```2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    ERROR    Error stack: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:131:35)
++    at async Runtime.handler (/var/task/oauth_callback.js:214:28)        
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Existing user: null
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     EXISTING COGNITO USER WORKFLOW. CognitoUserId: mark
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Attempting to attach GitHub account to user: mark
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     attachGitHubAccountToUser function called
++
++2024-09-06T05:20:52.857Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Attaching GitHub user ID: 1802850 to Cognito user ID: mark       
++
++2024-09-06T05:20:52.857Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Updating user attributes: {
++  "UserPoolId": "us-east-1_7EH9V4yuA",
++  "Username": "mark",
++  "UserAttributes": [
++    {
++      "Name": "custom:github_id",
++      "Value": "1802850"
++    },
++    {
++      "Name": "custom:github_token",
++      "Value": "ghu_FEHeNKoO8Y3w6HQzqVEvUBESO1ZjNh3njNrl"
++    },
++    {
++      "Name": "custom:github_username",
++      "Value": "InTEGr8or"
++    },
++    {
++      "Name": "name",
++      "Value": "Mark Stouffer"
++    }
++  ]
++}```. The user is not updated: ``` aws cognito-idp list-users --user-pool-id  $userPoolId
++- Users:
++  - Attributes:
++    - Name: email
++      Value: mark@whywe.tech
++    - Name: email_verified
++      Value: 'false'
++    - Name: sub
++      Value: 944894f8-3011-707a-3808-bce692acd062
++    Enabled: true
++    UserCreateDate: '2024-09-05T18:47:49.488000-07:00'
++    UserLastModifiedDate: '2024-09-05T18:48:30.587000-07:00'
++    UserStatus: CONFIRMED
++    Username: mark```. I think the Cognito schema doesn't have the properties: ```aws cognito-idp describe-user-pool --user-pool-id $userPoolId --output text 
++USERPOOL        arn:aws:cognito-idp:us-east-1:318364255844:userpool/us-east-1_7EH9V4yuA 2024-09-05T18:00:37.707000-07:00        INACTIVE        Hello {username}, Thanks for signing up to our app! Your verification code is {####}    Verify your email for our app!  1       us-east-1_7EH9V4yuA     2024-09-05T18:00:37.707000-07:00        OFF     HandTermUserPool        The verification code to your new account is {####}
++RECOVERYMECHANISMS      verified_phone_number   1
++RECOVERYMECHANISMS      verified_email  2
++ADMINCREATEUSERCONFIG   False   7
++ALIASATTRIBUTES email
++AUTOVERIFIEDATTRIBUTES  email
++EMAILCONFIGURATION      COGNITO_DEFAULT
++PASSWORDPOLICY  8       True    True    True    True    7
++SCHEMAATTRIBUTES        String  False   True    profile False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    address False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    birthdate       False    
++STRINGATTRIBUTECONSTRAINTS      10      10
++SCHEMAATTRIBUTES        String  False   True    gender  False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    preferred_username      False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Number  False   True    updated_at      False    
++NUMBERATTRIBUTECONSTRAINTS      0
++SCHEMAATTRIBUTES        String  False   True    website False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    picture False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    identities      False    
++SCHEMAATTRIBUTES        String  False   False   sub     True
++STRINGATTRIBUTECONSTRAINTS      2048    1
++SCHEMAATTRIBUTES        String  False   True    phone_number    False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Boolean False   True    phone_number_verified   False
++SCHEMAATTRIBUTES        String  False   True    zoneinfo        False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    locale  False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    email   False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Boolean False   True    email_verified  False    
++SCHEMAATTRIBUTES        String  False   True    given_name      False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    family_name     False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    middle_name     False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    name    False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    nickname        False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++USERNAMECONFIGURATION   False
++VERIFICATIONMESSAGETEMPLATE     CONFIRM_WITH_CODE       Hello {username}, Thanks for signing up to our app! Your verification code is {####}    Verify your email for our app!  The verification code to your new account is {####}```. 
+
+# 2024-09-05 22:30:33.456407
++Are you sure you're using the right property names? Somewhere our code is logging this out: ```2024-09-06T05:20:52.020Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     All GitHub user properties: [
++  'login',              'id',
++  'node_id',            'avatar_url',
++  'gravatar_id',        'url',
++  'html_url',           'followers_url',
++  'following_url',      'gists_url',
++  'starred_url',        'subscriptions_url',
++  'organizations_url',  'repos_url',
++  'events_url',         'received_events_url',
++  'type',               'site_admin',
++  'name',               'company',
++  'blog',               'location',
++  'email',              'hireable',
++  'bio',                'twitter_username',
++  'notification_email', 'public_repos',
++  'public_gists',       'followers',
++  'following',          'created_at',
++  'updated_at'
++]```
+
+# 2024-09-05 22:35:26.610588
++I'm sorry. I posted the wrong list of returned properties that come back from GitHub. I meant to post these: ```2024-09-06T05:20:51.834Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     GitHub token response: {"access_token":"ghu_FEHeNKoO8Y3w6HQzqVEvUBESO1ZjNh3njNrl","expires_in":28800,"refresh_token":"ghr_VTeK6rp4UZ1CMADxxlJRAWWv2bTcZZNjD9G8c58kDsKZjdoleTacwcb4XzNdjpQ2PmLpBk28yZEo","refresh_token_expires_in":15638400,"token_type":"bearer","scope":""}```. Compare these to the token and refresh properties you're using. Are you using the right ones?
+
+# 2024-09-05 22:42:25.654593
++Let's look at your code here: ```    if (!authResult.token) {
++      console.error('No access token in refresh response:', authResult);
++      throw new Error('No access token in refresh response');
++    }
++
++    const { access_token, expires_in, refresh_token, refresh_token_expires_in } = authResult;```. Do you notice anything odd?
+
+# 2024-09-05 22:50:39.839280
++I am getting these interesting errors: ```HandTermCdkStack | 10:45:19 PM | UPDATE_FAILED        | AWS::Cognito::UserPool                 | HandTermUserPool (HandTermUserPoolFEFBF83D) Resource handler returned message: "2 validation errors detected: Value 'github_token_expires_at' at 'customAttributes.3.member.name' failed to satisfy constraint: Member must have length less than or equal to 20; Value 'github_refresh_token_expires_at' at 'customAttributes.4.member.name' failed to satisfy constraint: Member must have length less than or equal to 20 (Service: CognitoIdentityProvider, Status Code: 400, Request ID: 8f74e34c-6e21-4511-80c9-636dfabc5bf4)" (RequestToken: 5a639f00-d3fe-1c81-22cd-92a151b1abb9, HandlerErrorCode: InvalidRequest)``` This name is still 18 characters in length: `GHRefreshExpiresAt`. Let's make the other GitHub propertie names consistent with that.
+
+# 2024-09-05 22:59:31.166620
++I get this: ```2024-09-06T05:20:51.834Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     GitHub token response: {"access_token":"ghu_FEHeNKoO8Y3w6HQzqVEvUBESO1ZjNh3njNrl","expires_in":28800,"refresh_token":"ghr_VTeK6rp4UZ1CMADxxlJRAWWv2bTcZZNjD9G8c58kDsKZjdoleTacwcb4XzNdjpQ2PmLpBk28yZEo","refresh_token_expires_in":15638400,"token_type":"bearer","scope":""}```, but then later I get this: ```2024-09-06T05:20:52.021Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     GitHub user data: {"id":"1802850","login":"InTEGr8or","name":"Mark Stouffer","email":null}
++
++2024-09-06T05:20:52.021Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Decoded state: {"timestamp":1725600050396,"refererUrl":"http%3A%2F%2Flocalhost%3A5173%2F","cognitoUserId":"mark"}
++
++2024-09-06T05:20:52.021Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Checking user authentication. Decoded state: {"timestamp":1725600050396,"refererUrl":"http%3A%2F%2Flocalhost%3A5173%2F","cognitoUserId":"mark"}
++
++2024-09-06T05:20:52.635Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     User is authenticated with Cognito User ID: mark
++
++2024-09-06T05:20:52.635Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Is user authenticated: true
++
++2024-09-06T05:20:52.635Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     GitHub user data in getGitHubEmail: {
++  "id": "1802850",
++  "login": "InTEGr8or",
++  "name": "Mark Stouffer",
++  "email": null
++}```, and then later I get this: ```2024-09-06T05:20:52.854Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    ERROR    Error in handleExistingGitHubUser: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:131:35)
++    at async Runtime.handler (/var/task/oauth_callback.js:214:28) {      
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'c9c4357e-d16d-41ba-bf85-795be02d678f',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    ERROR    Error message: Input fails to satisfy the constraints.
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    ERROR    Error stack: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:131:35)
++    at async Runtime.handler (/var/task/oauth_callback.js:214:28)        
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Existing user: null
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     EXISTING COGNITO USER WORKFLOW. CognitoUserId: mark
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Attempting to attach GitHub account to user: mark
++
++2024-09-06T05:20:52.856Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     attachGitHubAccountToUser function called
++
++2024-09-06T05:20:52.857Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Attaching GitHub user ID: 1802850 to Cognito user ID: mark       
++
++2024-09-06T05:20:52.857Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    INFO     Updating user attributes: {
++  "UserPoolId": "us-east-1_7EH9V4yuA",
++  "Username": "mark",
++  "UserAttributes": [
++    {
++      "Name": "custom:github_id",
++      "Value": "1802850"
++    },
++    {
++      "Name": "custom:github_token",
++      "Value": "ghu_FEHeNKoO8Y3w6HQzqVEvUBESO1ZjNh3njNrl"
++    },
++    {
++      "Name": "custom:github_username",
++      "Value": "InTEGr8or"
++    },
++    {
++      "Name": "name",
++      "Value": "Mark Stouffer"
++    }
++  ]
++}
++
++2024-09-06T05:20:53.396Z        7b45bdd4-adb1-4858-bb18-3947ebf52a5d    ERROR    Error attaching GitHub account to user: InvalidParameterException: user.custom:github_token: Attribute does not exist in the schema.      
++user.custom:github_id: Attribute does not exist in the schema.
++user.custom:github_username: Attribute does not exist in the schema.     
++
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async attachGitHubAccountToUser (/var/task/oauth_callback.js:96:5)
++    at async Runtime.handler (/var/task/oauth_callback.js:230:17) {      
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: '536335ca-cf77-4ba6-9244-baec78bc4f98',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}```. That doesn't seem right.
+
+# 2024-09-06 07:30:28.803279
++/ask It looks like you may have reverted the names back to long names. ```HandTermCdkStack | 7:20:28 AM | CREATE_FAILED        | AWS::Cognito::UserPool                 | HandTermUserPool (HandTermUserPoolFEFBF83D) Resource handler returned message: "2 validation errors detected: Value 'github_token_expires_at' at 'schema.3.member.name' failed to satisfy constraint: Member must have length less than or equal to 20; Value 'github_refresh_expires_at' at 'schema.4.member.name' failed to satisfy constraint: Member must have length less than or equal to 20 (Service: CognitoIdentityProvider, Status Code: 400, Request ID: 1b1368a8-5d09-4e3c-9028-eb8a726eb8f8)" (RequestToken: 3dcb0c54-5cb3-208e-e043-f851488d4f45, HandlerErrorCode: InvalidRequest)```. Can you explain why you did that? I can see your latest update here: ```      customAttributes: {
++        github_token: new cognito.StringAttribute({ mutable: true }),
++        github_refresh_token: new cognito.StringAttribute({ mutable: true }),
++        github_token_expires_at: new cognito.NumberAttribute({ mutable: true }),
++        github_refresh_expires_at: new cognito.NumberAttribute({ mutable: true }),
++        github_username: new cognito.StringAttribute({ mutable: true }),
++        github_id: new cognito.StringAttribute({ mutable: true }),
++      },```.
+
+# 2024-09-06 07:50:24.830920
++Yes, let's do that.
+
+# 2024-09-06 07:51:55.032007
++What is this?: ```    if (expires_in) {
++      const expiresAt = now + expires_in;
++      attributes.push({ Name: 'custom:github_token_expires_at', Value: expiresAt.toString() });
++    }```
+
+# 2024-09-06 07:53:30.133775
++I still see mismatched code like this: ```    if (expires_in) {
++      const expiresAt = now + expires_in;
++      attributes.push({ Name: 'custom:github_token_expires_at', Value: expiresAt.toString() });
++    }
++
++    if (refresh_token_expires_in) {
++      const refreshTokenExpiresAt = now + refresh_token_expires_in;
++      attributes.push({ Name: 'custom:github_refresh_expires_at', Value: refreshTokenExpiresAt.toString() });
++    }```
+
+# 2024-09-06 09:12:59.255837
++Ok, we are still getting this type of error: ```2024-09-06T16:09:54.871Z        e2dae685-a235-4357-8159-fe98933f4b8d    ERROR    Error stack: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:131:35)
++    at async Runtime.handler (/var/task/oauth_callback.js:214:28)        
++
++2024-09-06T16:09:54.871Z        e2dae685-a235-4357-8159-fe98933f4b8d    INFO     Existing user: null
++
++2024-09-06T16:09:54.871Z        e2dae685-a235-4357-8159-fe98933f4b8d    INFO     EXISTING COGNITO USER WORKFLOW. CognitoUserId: mark
++
++2024-09-06T16:09:54.961Z        e2dae685-a235-4357-8159-fe98933f4b8d    INFO     Attempting to attach GitHub account to user: mark
++
++2024-09-06T16:09:54.961Z        e2dae685-a235-4357-8159-fe98933f4b8d    INFO     attachGitHubAccountToUser function called
++
++2024-09-06T16:09:54.962Z        e2dae685-a235-4357-8159-fe98933f4b8d    INFO     Attaching GitHub user ID: 1802850 to Cognito user ID: mark       
++
++2024-09-06T16:09:54.962Z        e2dae685-a235-4357-8159-fe98933f4b8d    INFO     Updating user attributes: {
++  "UserPoolId": "us-east-1_WxFpuleUR",
++  "Username": "mark",
++  "UserAttributes": [
++    {
++      "Name": "custom:github_id",
++      "Value": "1802850"
++    },
++    {
++      "Name": "custom:github_token",
++      "Value": "ghu_RWMK6lb4TcZ1WY6IDXzRRibGuUdpR32ywaNE"
++    },
++    {
++      "Name": "custom:github_username",
++      "Value": "InTEGr8or"
++    },
++    {
++      "Name": "name",
++      "Value": "Mark Stouffer"
++    }
++  ]
++}
++
++2024-09-06T16:09:55.395Z        e2dae685-a235-4357-8159-fe98933f4b8d    ERROR    Error attaching GitHub account to user: InvalidParameterException: user.custom:github_token: Attribute does not exist in the schema.      
++user.custom:github_id: Attribute does not exist in the schema.
++user.custom:github_username: Attribute does not exist in the schema.     
++
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async attachGitHubAccountToUser (/var/task/oauth_callback.js:96:5)
++    at async Runtime.handler (/var/task/oauth_callback.js:230:17) {      
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: '5f39d6ba-6715-4163-af88-841e002e7a07',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++
++END RequestId: e2dae685-a235-4357-8159-fe98933f4b8d```. Should we use an enum for the property names or a dictionary to map the GitHub name to our Cognito name? Maybe that would rectify the mismatches we keep having.
+
+# 2024-09-06 09:23:46.158497
++/ask What about how they have to match this code: ```      customAttributes: {
++        gh_token: new cognito.StringAttribute({ mutable: true }),
++        gh_refresh_token: new cognito.StringAttribute({ mutable: true }),
++        gh_token_expires: new cognito.NumberAttribute({ mutable: true }),
++        gh_refresh_expires: new cognito.NumberAttribute({ mutable: true }),
++        gh_username: new cognito.StringAttribute({ mutable: true }),
++        gh_id: new cognito.StringAttribute({ mutable: true }),
++      },```. Why did we still get this: ```2024-09-06T16:09:55.395Z        e2dae685-a235-4357-8159-fe98933f4b8d    ERROR    Error attaching GitHub account to user: InvalidParameterException: user.custom:github_token: Attribute does not exist in the schema.      
++user.custom:github_id: Attribute does not exist in the schema.
++user.custom:github_username: Attribute does not exist in the schema.     
++
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async attachGitHubAccountToUser (/var/task/oauth_callback.js:96:5)
++    at async Runtime.handler (/var/task/oauth_callback.js:230:17) {      
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: '5f39d6ba-6715-4163-af88-841e002e7a07',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}```. I have not deployed the `enum` updates yet.
+
+# 2024-09-06 09:28:50.447800
++/drop docs\github\oauth_flowchart.mmd
+
+# 2024-09-06 09:28:52.855842
++/ls
+
+# 2024-09-06 09:29:38.108942
++/drop lambda\authentication\response.json
+
+# 2024-09-06 09:29:45.377342
++/drop response.json
+
+# 2024-09-06 09:29:58.451695
++/drop .gitconfig
+
+# 2024-09-06 09:30:21.534602
++/add lambda\authentication\authorizer.ts
+
+# 2024-09-06 09:30:32.356108
++/add lambda\userStorage\getUser.ts
+
+# 2024-09-06 09:36:14.916651
++/ask We are supposed to be using the `enum` that we just implemented, aren't we? Or is that unneccessary? I see that we are still using code like this in some Lambda functions: ```        const githubId = userAttributes['custom:github_id'] || '';```. We need to replace _all_ those and I thought the `enum` and `GitHubToCognitoMap` would help that but I would like your expert opinion on how to standardize that mapping in the best way.
+
+# 2024-09-06 10:02:51.691859
++Ok, I am getting this in the `oath_callback` log: ```2024-09-06T16:55:01.491Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Decoded state: {
++  timestamp: 1725641700377,
++  refererUrl: 'http%3A%2F%2Flocalhost%3A5173%2F',
++  cognitoUserId: 'mark'
++}
++
++2024-09-06T16:55:01.890Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     GitHub token response: {"access_token":"ghu_FY79M8FWGkO9r7Zyq9vkf9vfHwbFC017TIzM","expires_in":28800,"refresh_token":"ghr_ECapJnJ0t4Un6eGrZZH9uVfhyzUskxPnTT1YfFJb7XMwehWTRnkRSnzl5JmazZlCMhqf8M4S6j5L","refresh_token_expires_in":15638400,"token_type":"bearer","scope":""}
++
++2024-09-06T16:55:02.096Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Raw user data: {"login":"InTEGr8or","id":1802850,"node_id":"MDQ6VXNlcjE4MDI4NTA=","avatar_url":"https://avatars.githubusercontent.com/u/1802850?v=4","gravatar_id":"","url":"https://api.github.com/users/InTEGr8or","html_url":"https://github.com/InTEGr8or","followers_url":"https://api.github.com/users/InTEGr8or/followers","following_url":"https://api.github.com/users/InTEGr8or/following{/other_user}","gists_url":"https://api.github.com/users/InTEGr8or/gists{/gist_id}","starred_url":"https://api.github.com/users/InTEGr8or/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/InTEGr8or/subscriptions","organizations_url":"https://api.github.com/users/InTEGr8or/orgs","repos_url":"https://api.github.com/users/InTEGr8or/repos","events_url":"https://api.github.com/users/InTEGr8or/events{/privacy}","received_events_url":"https://api.github.com/users/InTEGr8or/received_events","type":"User","site_admin":false,"name":"Mark Stouffer","company":null,"blog":"https://whywe.tech","location":"OC, CA","email":null,"hireable":true,"bio":"C#, SQL, Javascript, Powershell, Node.js, Python scripting, et al.\r\n\r\nCoder. Tech advocate. ","twitter_username":"WhyWeTech","notification_email":null,"public_repos":73,"public_gists":16,"followers":6,"following":5,"created_at":"2012-06-01T04:28:26Z","updated_at":"2024-08-28T23:33:47Z"}
++
++2024-09-06T16:55:02.097Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Parsed user data: {"login":"InTEGr8or","id":1802850,"node_id":"MDQ6VXNlcjE4MDI4NTA=","avatar_url":"https://avatars.githubusercontent.com/u/1802850?v=4","gravatar_id":"","url":"https://api.github.com/users/InTEGr8or","html_url":"https://github.com/InTEGr8or","followers_url":"https://api.github.com/users/InTEGr8or/followers","following_url":"https://api.github.com/users/InTEGr8or/following{/other_user}","gists_url":"https://api.github.com/users/InTEGr8or/gists{/gist_id}","starred_url":"https://api.github.com/users/InTEGr8or/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/InTEGr8or/subscriptions","organizations_url":"https://api.github.com/users/InTEGr8or/orgs","repos_url":"https://api.github.com/users/InTEGr8or/repos","events_url":"https://api.github.com/users/InTEGr8or/events{/privacy}","received_events_url":"https://api.github.com/users/InTEGr8or/received_events","type":"User","site_admin":false,"name":"Mark Stouffer","company":null,"blog":"https://whywe.tech","location":"OC, CA","email":null,"hireable":true,"bio":"C#, SQL, Javascript, Powershell, Node.js, Python scripting, et al.\r\n\r\nCoder. Tech advocate. ","twitter_username":"WhyWeTech","notification_email":null,"public_repos":73,"public_gists":16,"followers":6,"following":5,"created_at":"2012-06-01T04:28:26Z","updated_at":"2024-08-28T23:33:47Z"}
++
++2024-09-06T16:55:02.097Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     All GitHub user properties: [
++  'login',              'id',
++  'node_id',            'avatar_url',
++  'gravatar_id',        'url',
++  'html_url',           'followers_url',
++  'following_url',      'gists_url',
++  'starred_url',        'subscriptions_url',
++  'organizations_url',  'repos_url',
++  'events_url',         'received_events_url',
++  'type',               'site_admin',
++  'name',               'company',
++  'blog',               'location',
++  'email',              'hireable',
++  'bio',                'twitter_username',
++  'notification_email', 'public_repos',
++  'public_gists',       'followers',
++  'following',          'created_at',
++  'updated_at'
++]
++
++2024-09-06T16:55:02.106Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     GitHub user data: {"id":"1802850","login":"InTEGr8or","name":"Mark Stouffer","email":null}
++
++2024-09-06T16:55:02.107Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Decoded state: {"timestamp":1725641700377,"refererUrl":"http%3A%2F%2Flocalhost%3A5173%2F","cognitoUserId":"mark"}
++
++2024-09-06T16:55:02.107Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Checking user authentication. Decoded state: {"timestamp":1725641700377,"refererUrl":"http%3A%2F%2Flocalhost%3A5173%2F","cognitoUserId":"mark"}
++
++2024-09-06T16:55:02.689Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     User is authenticated with Cognito User ID: mark
++
++2024-09-06T16:55:02.689Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Is user authenticated: true
++
++2024-09-06T16:55:02.689Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     GitHub user data in getGitHubEmail: {
++  "id": "1802850",
++  "login": "InTEGr8or",
++  "name": "Mark Stouffer",
++  "email": null
++}
++
++2024-09-06T16:55:02.689Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Email not found in user data, unable to retrieve email
++
++2024-09-06T16:55:02.689Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     GitHub email: undefined
++
++2024-09-06T16:55:02.747Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Searching for user with GitHub ID: 1802850
++
++2024-09-06T16:55:02.947Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    ERROR    Error in handleExistingGitHubUser: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:131:35)
++    at async Runtime.handler (/var/task/oauth_callback.js:214:28) {      
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'cb361fee-fc9b-4e60-bb5e-4086c4f4df27',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++
++2024-09-06T16:55:02.948Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    ERROR    Error message: Input fails to satisfy the constraints.
++
++2024-09-06T16:55:02.948Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    ERROR    Error stack: InvalidParameterException: Input fails to satisfy the constraints.
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async handleExistingGitHubUser (/var/task/oauth_callback.js:131:35)
++    at async Runtime.handler (/var/task/oauth_callback.js:214:28)        
++
++2024-09-06T16:55:02.948Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Existing user: null
++
++2024-09-06T16:55:02.948Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     EXISTING COGNITO USER WORKFLOW. CognitoUserId: mark
++
++2024-09-06T16:55:02.948Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Attempting to attach GitHub account to user: mark
++
++2024-09-06T16:55:02.948Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     attachGitHubAccountToUser function called
++
++2024-09-06T16:55:02.949Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Attaching GitHub user ID: 1802850 to Cognito user ID: mark       
++
++2024-09-06T16:55:02.949Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    INFO     Updating user attributes: {
++  "UserPoolId": "us-east-1_WxFpuleUR",
++  "Username": "mark",
++  "UserAttributes": [
++    {
++      "Name": "custom:github_id",
++      "Value": "1802850"
++    },
++    {
++      "Name": "custom:github_token",
++      "Value": "ghu_FY79M8FWGkO9r7Zyq9vkf9vfHwbFC017TIzM"
++    },
++    {
++      "Name": "custom:github_username",
++      "Value": "InTEGr8or"
++    },
++    {
++      "Name": "name",
++      "Value": "Mark Stouffer"
++    }
++  ]
++}
++
++2024-09-06T16:55:03.433Z        5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2    ERROR    Error attaching GitHub account to user: InvalidParameterException: user.custom:github_token: Attribute does not exist in the schema.      
++user.custom:github_id: Attribute does not exist in the schema.
++user.custom:github_username: Attribute does not exist in the schema.     
++
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async attachGitHubAccountToUser (/var/task/oauth_callback.js:96:5)
++    at async Runtime.handler (/var/task/oauth_callback.js:230:17) {      
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'da5098f7-2c23-4ac6-9119-2be0faf579ed',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++
++END RequestId: 5a8f79f3-1cc3-42d2-ac0b-64da87b4d0c2```. It looks like some code is still using the old attribute names. Can you help me find it?Is it in `oauth_callback.ts`? What can we tell from the log message? I can't find the string `github_username` by searching the code. I am wondering if it's extracted from a property. How can we find this problem?
+
+# 2024-09-06 10:08:09.613477
++Your changes produce this: ```
++    if (refresh_token) {
++      attributes.push({ Name: CognitoAttribute.GH_REFRESH_TOKEN, Value: refresh_token });
++    }
++
++    if (expires_in) {
++      const expiresAt = now + expires_in;
++      attributes.push({ Name: CognitoAttribute.GH_TOKEN_EXPIRES, Value: expiresAt.toString() });
++    }
++
++    if (refresh_token_expires_in) {
++      const refreshTokenExpiresAt = now + refresh_token_expires_in;
++      attributes.push({ Name: CognitoAttribute.GH_REFRESH_EXPIRES, Value: refreshTokenExpiresAt.toString() });
++    }
++
++    if (refresh_token) {
++      attributes.push({ Name: CognitoAttribute.GH_REFRESH_TOKEN, Value: refresh_token });
++    }
++
++    if (expires_in) {
++      const expiresAt = now + expires_in;
++      attributes.push({ Name: CognitoAttribute.GH_TOKEN_EXPIRES, Value: expiresAt.toString() });
++    }
++
++    if (refresh_token_expires_in) {
++      const refreshTokenExpiresAt = now + refresh_token_expires_in;
++      attributes.push({ Name: CognitoAttribute.GH_REFRESH_EXPIRES, Value: refreshTokenExpiresAt.toString() });
++    }
++```, and this: ```import { CognitoAttribute } from './githubUtils';import { CognitoAttribute, GitHubToCognitoMap } from './githubUtils';```. Do you see any problems with that code? Please review your changes and ask yourself "Does any of that solve the problems we just discussed?"
+
+# 2024-09-06 10:21:58.203067
++/ask I am still getting this in the log: ```2024-09-06T17:19:32.563Z        a5669d3e-d83a-4d4b-a1f5-93a48e50cab6    INFO     Updating user attributes: {
++  "UserPoolId": "us-east-1_WxFpuleUR",
++  "Username": "mark",
++  "UserAttributes": [
++    {
++      "Name": "custom:github_id",
++      "Value": "1802850"
++    },
++    {
++      "Name": "custom:github_token",
++      "Value": "ghu_vwAmWaL8oINjJsk4uzZPuuYfHvAMmF28Mp6B"
++    },
++    {
++      "Name": "custom:github_username",
++      "Value": "InTEGr8or"
++    },
++    {
++      "Name": "name",
++      "Value": "Mark Stouffer"
++    }
++  ]
++}
++
++2024-09-06T17:19:33.034Z        a5669d3e-d83a-4d4b-a1f5-93a48e50cab6    ERROR    Error attaching GitHub account to user: InvalidParameterException: user.custom:github_token: Attribute does not exist in the schema.      
++user.custom:github_id: Attribute does not exist in the schema.
++user.custom:github_username: Attribute does not exist in the schema.     
++
++    at de_InvalidParameterExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4015:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3768:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async attachGitHubAccountToUser (/var/task/oauth_callback.js:96:5)
++    at async Runtime.handler (/var/task/oauth_callback.js:230:17) {      
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'af99d753-aeb4-442f-867d-a9d22100b626',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'InvalidParameterException'
++}
++```. This is after deploying the latest code. How can we check what is going on on the server and why it keeps using `custom:github_id`, etc?
+
+# 2024-09-06 10:25:21.404189
++/ask I believe the user pool has the correct attributes. Please confirm. ``` aws cognito-idp describe-user-pool --user-pool-id $userPoolId --output text             
++USERPOOL        arn:aws:cognito-idp:us-east-1:318364255844:userpool/us-east-1_WxFpuleUR 2024-09-06T07:58:43.871000-07:00        INACTIVE        Hello {username}, Thanks for signing up to our app! Your verification code is {####}    Verify your email for our app!  1       us-east-1_WxFpuleUR     2024-09-06T07:58:43.871000-07:00        OFF     HandTermUserPool        The verification code to your new account is {####}
++RECOVERYMECHANISMS      verified_phone_number   1
++RECOVERYMECHANISMS      verified_email  2
++ADMINCREATEUSERCONFIG   False   7
++ALIASATTRIBUTES email
++AUTOVERIFIEDATTRIBUTES  email
++EMAILCONFIGURATION      COGNITO_DEFAULT
++PASSWORDPOLICY  8       True    True    True    True    7
++SCHEMAATTRIBUTES        String  False   True    profile False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    address False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    birthdate       False    
++STRINGATTRIBUTECONSTRAINTS      10      10
++SCHEMAATTRIBUTES        String  False   True    gender  False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    preferred_username      False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Number  False   True    updated_at      False    
++NUMBERATTRIBUTECONSTRAINTS      0
++SCHEMAATTRIBUTES        String  False   True    website False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    picture False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    identities      False    
++SCHEMAATTRIBUTES        String  False   False   sub     True
++STRINGATTRIBUTECONSTRAINTS      2048    1
++SCHEMAATTRIBUTES        String  False   True    phone_number    False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Boolean False   True    phone_number_verified   False
++SCHEMAATTRIBUTES        String  False   True    zoneinfo        False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    custom:gh_id    False    
++SCHEMAATTRIBUTES        String  False   True    custom:gh_token False    
++SCHEMAATTRIBUTES        Number  False   True    custom:gh_refresh_expires       False
++SCHEMAATTRIBUTES        Number  False   True    custom:gh_token_expires False
++SCHEMAATTRIBUTES        String  False   True    custom:gh_username      False
++SCHEMAATTRIBUTES        String  False   True    custom:gh_refresh_token False
++SCHEMAATTRIBUTES        String  False   True    locale  False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    email   False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        Boolean False   True    email_verified  False    
++SCHEMAATTRIBUTES        String  False   True    given_name      False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    family_name     False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    middle_name     False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    name    False
++STRINGATTRIBUTECONSTRAINTS      2048    0
++SCHEMAATTRIBUTES        String  False   True    nickname        False    
++STRINGATTRIBUTECONSTRAINTS      2048    0
++USERNAMECONFIGURATION   False```
+
+# 2024-09-06 10:34:06.703205
++/ask I believe we are logging out the names of the attributes at the bottom of this code, right?: ```    const attributes = [
++      { Name: CognitoAttribute.GH_TOKEN, Value: access_token },
++      { Name: CognitoAttribute.GH_USERNAME, Value: user.login },
++      { Name: CognitoAttribute.GH_ID, Value: user.id.toString() },
++      { Name: 'name', Value: user.name || '' },
++      { Name: 'email', Value: user.email || '' },
++      { Name: 'picture', Value: user.avatar_url || '' },
++    ];
++
++    if (refresh_token) {
++      attributes.push({ Name: GitHubToCognitoMap.refresh_token, Value: refresh_token });
++    }
++
++    if (expires_in) {
++      const expiresAt = now + expires_in;
++      attributes.push({ Name: GitHubToCognitoMap.expires_in, Value: expiresAt.toString() });
++    }
++
++    if (refresh_token_expires_in) {
++      const refreshTokenExpiresAt = now + refresh_token_expires_in;
++      attributes.push({ Name: GitHubToCognitoMap.refresh_token_expires_in, Value: refreshTokenExpiresAt.toString() });
++    }
++
++    console.log("Updating Cognito user attributes:", attributes.map(attr => 
++      attr.Name.includes('token') ? { ...attr, Value: `${attr.Value.substring(0, 10)}...` } : attr
++    ));```. That's good that we are logging it out, but when we do it says this in the log: ```2024-09-06T17:28:29.587Z        c3fadf29-e21a-4044-bd71-96e59a7d3d76    INFO     Updating user attributes: {
++  "UserPoolId": "us-east-1_WxFpuleUR",
++  "Username": "mark",
++  "UserAttributes": [
++    {
++      "Name": "custom:github_id",
++      "Value": "1802850"
++    },
++    {
++      "Name": "custom:github_token",
++      "Value": "ghu_zY3cb4eos34vXPM85dMX72lIfBlnGM2ppEhG"
++    },
++    {
++      "Name": "custom:github_username",
++      "Value": "InTEGr8or"
++    },
++    {
++      "Name": "name",
++      "Value": "Mark Stouffer"
++    }
++  ]
++}```. Actually, that must be a different log generator, because the `oath_callback` code says "Updating Cognito user attributes". I don't know where the "Updating user attributes:" log is being generated from. Do you know? How can we find the source?
+
+# 2024-09-06 10:47:16.271922
++/ask Yes, the wrong attribute names are being used in this log message```NFO     Updating user attributes: {
++  "UserPoolId": "us-east-1_WxFpuleUR",
++  "Username": "mark",
++  "UserAttributes": [
++    {
++      "Name": "custom:github_id",
++      "Value": "1802850"
++    },
++    {
++      "Name": "custom:github_token",
++      "Value": "ghu_zY3cb4eos34vXPM85dMX72lIfBlnGM2ppEhG"
++    },
++    {
++      "Name": "custom:github_username",
++      "Value": "InTEGr8or"
++    },
++    {
++      "Name": "name",
++      "Value": "Mark Stouffer"
++    }
++  ]
++}```. But, the function you suggested I look at is using `  console.log('Updating Cognito attributes:', {`, which is not the same string output at the top of the log item above, right? Could the attribute names be stored in something outside the CDK, like a log? I think I'm going to destroy and deploy right now.
+
+# 2024-09-06 10:49:03.690100
++Where would I add that logging?
+
+# 2024-09-06 11:05:41.847103
++/ask I have a large amount of `asset_` folders in my `cdk.out`. Should I delete them?
+
+# 2024-09-06 11:10:16.709769
++Ok, I noticed that `cdk synth` is nowhere in my `package.json`. I want to add it in there. I think we can also add the `rm cdk.out -Force` (I am in PowerShell, not bash).
+
+# 2024-09-06 11:12:40.781371
++I think you said that I should always run synth before deploying. Why not put `yarn synth` after `yarn cpCdk` in the `yarn deploy`?
+
+# 2024-09-06 11:27:10.839434
++/ask I was not running synth before each deployment. Could that have caused the problems with the `custom:github_username` above?
+
+# 2024-09-06 11:32:29.427498
++/ask I also noticed that the `HandTermUserPool` was marked to "skip delete". So I have manually deleted the old one now, but when we looked it seemed that the user pool had the right attribute names anyway, and it was something in our code that was producing the `custom:github_username` attributes. I thought there might be a line of code that reads the attributes from the user pool before writing them back, or that reads from some other historical legacy storage instead of using our `enum`, but I haven't been able to find such code.
+
+# 2024-09-06 11:35:46.122009
++We are in the folder that contains all the Lambda functions and all other code for this CDK stack. Can you write a grep-type funtion that will search for `github_username` anywhere in the folder? I am in PowerShell. I have already searched with VS Code search, but I want to reconfirm.
+
+# 2024-09-06 11:36:37.591076
++The backtick is the line continuation character in PowerShell.
+
+# 2024-09-06 11:37:11.247985
++/run .\search_github_username.ps1 > github_username_search_results.txt
+
+# 2024-09-06 11:37:31.768508
++That just opened the file in Notepad.
+
+# 2024-09-06 11:37:45.779812
++/run .\search_github_username.ps1
+
+# 2024-09-06 11:38:27.032957
++/run . .\search_github_username.ps1
+
+# 2024-09-06 11:47:44.127759
++/add github_username_search_results.txt
+
+# 2024-09-06 11:52:07.858305
++It looks like the wrong names are still in the `.js` files, which were excluded by my VS Code search feature. Why are the in the `.js` files? Do we need to include `tsc` in `yarn deploy`. I want everything that needs to be run to produce a valid output to be included in the `yarn deploy`. Any extra time it takes to run will pale in comparison to how much troubleshooting effort this has cost me.
+
+# 2024-09-06 12:13:59.504712
++Ok, I am getting this again: ```yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && yarn build && yarn synth && dotenv -e .env cdk deploy --profile mark --region us-east-1
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++$ tsc
++$ rm cdk.out -rf && cdk synth
++Debugger listening on ws://127.0.0.1:49189/e720cf81-0e43-4f76-8608-5991ab34e905
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:49196/60e3147d-0347-4880-86f4-8640e6f5a0c6
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment
++Please ensure you have a .env file in the project root with these variables set
++Example:
++GITHUB_CLIENT_ID=your_client_id_here
++GITHUB_CLIENT_SECRET=your_client_secret_here
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.```. We were getting this before and we fixed it by putting the `dotenv -e .env` in there, but now it's happening again. We definitely have a `.env` with the correct properties in it in the root of the CDK. 
+
+# 2024-09-06 12:24:44.036562
++I am now getting this: ```yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && yarn build && yarn synth && dotenv -e .env -- cdk deploy --profile mark --region us-east-1
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++$ tsc
++$ dotenv -e .env -- rm cdk.out -rf && cdk synth
++Debugger listening on ws://127.0.0.1:52389/c3df903e-aad8-407d-8640-c7aed1fd10f7
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:52398/fa7ebcae-b992-47f8-9141-006b29a23371
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment
++Please ensure you have a .env file in the project root with these variables set
++Example:
++GITHUB_CLIENT_ID=your_client_id_here
++GITHUB_CLIENT_SECRET=your_client_secret_here
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.```
+
+# 2024-09-06 12:28:38.702784
++Now I am getting this: ```yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && yarn build && yarn synth && dotenv -e .env -- cdk deploy --profile mark --region us-east-1
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++$ tsc
++$ dotenv -e .env -- rm cdk.out -rf && cdk synth
++Debugger listening on ws://127.0.0.1:54298/fbe59982-b1d5-4aa6-9cba-0d3478226874
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:54310/baffd25b-fa1f-48e3-afa3-da9419a8f8cb
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment
++Please ensure you have a .env file in the project root with these variables set
++Example:
++GITHUB_CLIENT_ID=your_client_id_here
++GITHUB_CLIENT_SECRET=your_client_secret_here
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.```
+
+# 2024-09-06 12:30:28.593748
++I made a mistake. please create check_env.ts
+
+# 2024-09-06 12:32:15.586361
++It's telling me this: ```npx ts-node check_env.ts
++Debugger listening on ws://127.0.0.1:57088/c2c7fc32-5664-4bd5-b132-6a7b6d882b56
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:57096/e0a8c5e7-0af7-4eb5-aba2-edfbb5292303
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Attempting to load .env file from: C:\C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\.env
++.env file not found
++Environment variables:
++GITHUB_CLIENT_ID: Not set
++GITHUB_CLIENT_SECRET: Not set
++COGNITO_USER_POOL_ID: Not set
++COGNITO_APP_CLIENT_ID: Not set
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment
++Please ensure you have a .env file in the project root with these variables set
++Example:
++GITHUB_CLIENT_ID=your_client_id_here
++GITHUB_CLIENT_SECRET=your_client_secret_here
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...```, but I can do this: ``` ls .env                                                    
++
++    Directory: C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk
++
++Mode                 LastWriteTime         Length Name
++----                 -------------         ------ ----
++-a---            9/4/2024 11:10 AM           1188 .env```
+
+# 2024-09-06 12:32:32.154977
++/run npx ts-node check_env.ts
+
+# 2024-09-06 12:33:19.173898
++Did that work? It looks like it didn't work. 
+
+# 2024-09-06 12:33:40.252852
++/run npx ts-node check_env.ts
+
+# 2024-09-06 12:34:14.409146
++That looks like it worked. What next?
+
+# 2024-09-06 12:36:09.030375
++Now I am getting this: ``` npx cdk deploy
++Debugger listening on ws://127.0.0.1:59458/0a781dd5-7a39-4d5c-b828-641f695a18cc
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:59465/713a9192-10f1-469e-a427-0ddadbbb5018
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:859
++    return new TSError(diagnosticText, diagnosticCodes, diagnostics);    
++           ^
++TSError:  Unable to compile TypeScript:
++lib/cdk-stack.ts:597:38 - error TS2345: Argument of type '{ githubClientId: string; githubClientSecret: string; }' is not assignable to parameter of type 'HandTermCdkStackProps'.
++  Property 'cognitoAppClientId' is missing in type '{ githubClientId: string; githubClientSecret: string; }' but required in type 'HandTermCdkStackProps'.
++
++597 new HandTermCdkStack(app, stackName, {
++                                         ~
++598   githubClientId,
++    ~~~~~~~~~~~~~~~~~
++599   githubClientSecret,
++    ~~~~~~~~~~~~~~~~~~~~~
++600 });
++    ~
++
++  lib/cdk-stack.ts:31:3
++    31   cognitoAppClientId: string;
++         ~~~~~~~~~~~~~~~~~~
++    'cognitoAppClientId' is declared here.
++
++    at createTSError (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:859:12)
++    at reportTSError (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:863:19)
++    at getOutput (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:1077:36)
++    at Object.compile (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:1433:41)
++    at transformSource (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\esm.ts:400:37)
++    at C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\esm.ts:278:53
++    at async addShortCircuitFlag (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\esm.ts:409:15)
++    at async nextLoad (node:internal/modules/esm/loader:163:22)
++    at async ESMLoader.load (node:internal/modules/esm/loader:603:20)    
++    at async ESMLoader.moduleProvider (node:internal/modules/esm/loader:457:11) {
++  diagnosticCodes: [ 2345 ]
++}
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...```
+
+# 2024-09-06 20:23:10.203445
++That gives me this error message: ``` npx cdk deploy
++Debugger listening on ws://127.0.0.1:60318/5141d9b1-0979-4a12-852c-06ded2a09c32
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:60327/ed70daca-d3f8-47fd-ac50-030d90e1a1cf
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:859
++    return new TSError(diagnosticText, diagnosticCodes, diagnostics);    
++           ^
++TSError:  Unable to compile TypeScript:
++bin/cdk.ts:39:27 - error TS2304: Cannot find name 'stackName'.
++
++39 new HandTermCdkStack(app, stackName, {
++                             ~~~~~~~~~
++bin/cdk.ts:44:3 - error TS18004: No value exists in scope for the shorthand property 'githubClientId'. Either declare one or provide an initializer.
++
++44   githubClientId,
++     ~~~~~~~~~~~~~~
++bin/cdk.ts:45:3 - error TS18004: No value exists in scope for the shorthand property 'githubClientSecret'. Either declare one or provide an initializer.
++
++45   githubClientSecret,
++     ~~~~~~~~~~~~~~~~~~
++
++    at createTSError (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:859:12)
++    at reportTSError (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:863:19)
++    at getOutput (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:1077:36)
++    at Object.compile (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:1433:41)
++    at transformSource (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\esm.ts:400:37)
++    at C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\esm.ts:278:53
++    at async addShortCircuitFlag (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\esm.ts:409:15)
++    at async nextLoad (node:internal/modules/esm/loader:163:22)
++    at async ESMLoader.load (node:internal/modules/esm/loader:603:20)    
++    at async ESMLoader.moduleProvider (node:internal/modules/esm/loader:457:11) {
++  diagnosticCodes: [ 2304, 18004, 18004 ]
++}
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...```
+
+# 2024-09-06 20:26:38.479481
++Now I am getting this error: ```npx cdk deploy
++Debugger listening on ws://127.0.0.1:61233/b092504a-3db0-4309-b0ec-73925c440986
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:61241/c4da9ace-62ba-4fc3-8143-b852145c146b
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:859
++    return new TSError(diagnosticText, diagnosticCodes, diagnostics);    
++           ^
++TSError:  Unable to compile TypeScript:
++lib/cdk-stack.ts:597:38 - error TS2345: Argument of type '{ githubClientId: string; githubClientSecret: string; }' is not assignable to parameter of type 'HandTermCdkStackProps'.
++  Property 'cognitoAppClientId' is missing in type '{ githubClientId: string; githubClientSecret: string; }' but required in type 'HandTermCdkStackProps'.
++
++597 new HandTermCdkStack(app, stackName, {
++                                         ~
++598   githubClientId,
++    ~~~~~~~~~~~~~~~~~
++599   githubClientSecret,
++    ~~~~~~~~~~~~~~~~~~~~~
++600 });
++    ~
++
++  lib/cdk-stack.ts:31:3
++    31   cognitoAppClientId: string;
++         ~~~~~~~~~~~~~~~~~~
++    'cognitoAppClientId' is declared here.
++
++    at createTSError (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:859:12)
++    at reportTSError (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:863:19)
++    at getOutput (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:1077:36)
++    at Object.compile (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\index.ts:1433:41)
++    at transformSource (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\esm.ts:400:37)
++    at C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\esm.ts:278:53
++    at async addShortCircuitFlag (C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\node_modules\ts-node\src\esm.ts:409:15)
++    at async nextLoad (node:internal/modules/esm/loader:163:22)
++    at async ESMLoader.load (node:internal/modules/esm/loader:603:20)    
++    at async ESMLoader.moduleProvider (node:internal/modules/esm/loader:457:11) {
++  diagnosticCodes: [ 2345 ]
++}```
+
+# 2024-09-06 20:28:18.640455
++Now I am getting this error: ``` npx cdk deploy
++Debugger listening on ws://127.0.0.1:61854/92f18678-a2cb-49e5-b5d8-081289067591
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:61859/215d15f5-4705-4482-9648-769d0e610430
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment
++Please ensure you have a .env file in the project root with these variables set
++Example:
++GITHUB_CLIENT_ID=your_client_id_here
++GITHUB_CLIENT_SECRET=your_client_secret_here
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1```
+
+# 2024-09-06 21:00:20.625290
++/add chec_env.ts
+
+# 2024-09-06 21:00:40.863770
++/add check_env.ts
+
+# 2024-09-06 21:01:27.672479
++We have already verified the `.env` file, remember? ``` npx ts-node check_env.ts
++Debugger listening on ws://127.0.0.1:52472/949129e6-e27f-4dfc-86a1-34c4ac6745a2
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:52489/710de946-44bb-4f43-9e1c-2df7378b671d
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Current directory: C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk
++Attempting to load .env file from: C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\.env
++.env file found
++Environment variables:
++GITHUB_CLIENT_ID: Set
++GITHUB_CLIENT_SECRET: Set
++COGNITO_USER_POOL_ID: Not set
++COGNITO_APP_CLIENT_ID: Set
++All required environment variables are set.
++Waiting for the debugger to disconnect...```
+
+# 2024-09-06 21:08:28.625249
++I am getting this error: ``` yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && yarn build && yarn synth && dotenv -e .env -- cdk deploy --profile mark --region us-east-1
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++$ tsc
++$ dotenv -e .env -- rm cdk.out -rf && cdk synth
++Debugger listening on ws://127.0.0.1:54507/f924ae2e-8cd8-4fc3-b0d1-1c20681c5c4a
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:54513/adbd9e15-81b8-4ee8-871f-48ae1db01bd4
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment
++Please ensure you have a .env file in the project root with these variables set
++Example:
++GITHUB_CLIENT_ID=your_client_id_here
++GITHUB_CLIENT_SECRET=your_client_secret_here
++Waiting for the debugger to disconnect...
++Waiting for the debugger to disconnect...
++
++Subprocess exited with error 1
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
++error Command failed with exit code 1.```, and to remind you, we have a valid `.env` file: ```[21:06:57] npx ts-node check_env.ts
++Debugger listening on ws://127.0.0.1:54767/524fedf3-7ae2-42c8-ac70-489fe4be999a
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:54775/e996da45-6021-40af-978c-6814d42a21e6
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Current directory: C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk
++Attempting to load .env file from: C:\Users\xgenx\source\repos\handterm-proj\handterm-cdk\.env
++.env file found
++Environment variables:
++GITHUB_CLIENT_ID: Set
++GITHUB_CLIENT_SECRET: Set
++COGNITO_USER_POOL_ID: Not set
++COGNITO_APP_CLIENT_ID: Set
++All required environment variables are set.
++Waiting for the debugger to disconnect...```
+
+# 2024-09-06 21:13:08.410702
++/ask Ok, Now I am getting this error: ``` yarn deploy
++yarn run v1.22.22
++$ yarn install && yarn build
++[1/4] Resolving packages...
++success Already up-to-date.
++$ tsc
++$ yarn && yarn cpCdk && yarn build && yarn synth && dotenv -e .env -- cdk deploy --profile mark --region us-east-1
++[1/4] Resolving packages...
++success Already up-to-date.
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/
++$ tsc
++$ dotenv -e .env -- rm cdk.out -rf && cdk synth
++Debugger listening on ws://127.0.0.1:55767/139dfbfa-fb1f-4fce-ae19-7aa4ff26518c
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Debugger listening on ws://127.0.0.1:55773/04d623d3-ad0a-4efc-89af-49468d4c93c3
++For help, see: https://nodejs.org/en/docs/inspector
++Debugger attached.
++Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment
++Please ensure you have a .env file in the project root with these variables set
++Example:
++GITHUB_CLIENT_ID=your_client_id_here
++GITHUB_CLIENT_SECRET=your_client_secret_here
++Waiting for the debugger to disconnect...```. Do you know what is causing this problem? This was working earlier today. The file exists and contains the proper values.
+
+# 2024-09-06 21:17:54.439079
++/ask The `.env` file is ignored by the `.gitignore`, as it should be. Are you suggesting that the `.env`, with it's secret codes, should be checked in to git? The file exists, as the `check_env.ts` output above proves. Maybe it is your code that is failing to find the file?
+
+# 2024-09-06 22:06:09.829298
++/ask Is this the line that it's failing on? `dotenv -e .env -- rm cdk.out -rf && cdk synth`. Can you explain what that line is doing?
+
+# 2024-09-06 22:07:54.033355
++/ask The first one gives me this response: ``` dotenv -e .env -- cdk synth
++Usage: dotenv [OPTIONS] COMMAND [ARGS]...
++Try 'dotenv --help' for help.
++
++Error: Invalid value for '-e' / '--export': '.env' is not a valid boolean.```
+
+# 2024-09-06 22:11:07.841237
++/ask The second suggestion gives me this error: ```export $(cat .env | xargs) && cdk synth    
++export: The term 'export' is not recognized as a name of a cmdlet, function, script file, or executable program.
++Check the spelling of the name, or if a path was included, verify that the path is correct and try again.```. Would it be better for me to run this `yarn deploy` from WSL Ubuntu? Or would it be better for me to be using a `devcontainer` or Docker container or something like that?
+
+# 2024-09-06 22:15:15.307614
++Please setup the `devcontainer` for this project. Then I will close and reopen this project.
+
+# 2024-09-06 22:27:42.414247
++/ask Do I have to have Docker funning?
