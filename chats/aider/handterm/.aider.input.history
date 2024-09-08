@@ -2485,3 +2485,6 @@
 
 # 2024-09-03 12:40:06.260253
 +I need the `HandTerm` to load the `userName` into `this.state.userName` from `localStorage` if `isLoggedIn` is true.
+
+# 2024-09-07 13:26:41.303350
++/exit

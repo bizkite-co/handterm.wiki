@@ -1,0 +1,345 @@
+
+# 2024-09-07 21:27:40.941861
++/run yarn clean
+
+# 2024-09-07 22:26:20.288984
++/run yarn clean
+
+# 2024-09-07 22:33:48.111541
++/run ls -la
+
+# 2024-09-07 22:34:05.564615
++/run yarn synth
+
+# 2024-09-07 22:34:37.598856
++/run npm install -g dotenv-cli
+
+# 2024-09-07 22:34:59.049599
++/run yarn synth
+
+# 2024-09-07 22:35:29.254450
++/run yarn synth
+
+# 2024-09-07 22:42:35.659498
++Something is wrong with `check_env.ts`: ```[{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2307",
++	"severity": 8,
++	"message": "Cannot find module 'dotenv' or its corresponding type declarations.",
++	"source": "ts",
++	"startLineNumber": 1,
++	"startColumn": 25,
++	"endLineNumber": 1,
++	"endColumn": 33
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2307",
++	"severity": 8,
++	"message": "Cannot find module 'path' or its corresponding type declarations.",
++	"source": "ts",
++	"startLineNumber": 2,
++	"startColumn": 23,
++	"endLineNumber": 2,
++	"endColumn": 29
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2307",
++	"severity": 8,
++	"message": "Cannot find module 'fs' or its corresponding type declarations.",
++	"source": "ts",
++	"startLineNumber": 3,
++	"startColumn": 21,
++	"endLineNumber": 3,
++	"endColumn": 25
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2304",
++	"severity": 8,
++	"message": "Cannot find name '__dirname'.",
++	"source": "ts",
++	"startLineNumber": 6,
++	"startColumn": 30,
++	"endLineNumber": 6,
++	"endColumn": 39
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 8,
++	"startColumn": 1,
++	"endLineNumber": 8,
++	"endColumn": 8
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2304",
++	"severity": 8,
++	"message": "Cannot find name '__dirname'.",
++	"source": "ts",
++	"startLineNumber": 8,
++	"startColumn": 35,
++	"endLineNumber": 8,
++	"endColumn": 44
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 9,
++	"startColumn": 1,
++	"endLineNumber": 9,
++	"endColumn": 8
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 12,
++	"startColumn": 3,
++	"endLineNumber": 12,
++	"endColumn": 10
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 15,
++	"startColumn": 3,
++	"endLineNumber": 15,
++	"endColumn": 10
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 18,
++	"startColumn": 1,
++	"endLineNumber": 18,
++	"endColumn": 8
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 19,
++	"startColumn": 1,
++	"endLineNumber": 19,
++	"endColumn": 8
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2580",
++	"severity": 8,
++	"message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.",
++	"source": "ts",
++	"startLineNumber": 19,
++	"startColumn": 34,
++	"endLineNumber": 19,
++	"endColumn": 41
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 20,
++	"startColumn": 1,
++	"endLineNumber": 20,
++	"endColumn": 8
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2580",
++	"severity": 8,
++	"message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.",
++	"source": "ts",
++	"startLineNumber": 20,
++	"startColumn": 38,
++	"endLineNumber": 20,
++	"endColumn": 45
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 21,
++	"startColumn": 1,
++	"endLineNumber": 21,
++	"endColumn": 8
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2580",
++	"severity": 8,
++	"message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.",
++	"source": "ts",
++	"startLineNumber": 21,
++	"startColumn": 38,
++	"endLineNumber": 21,
++	"endColumn": 45
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 22,
++	"startColumn": 1,
++	"endLineNumber": 22,
++	"endColumn": 8
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2580",
++	"severity": 8,
++	"message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.",
++	"source": "ts",
++	"startLineNumber": 22,
++	"startColumn": 39,
++	"endLineNumber": 22,
++	"endColumn": 46
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2580",
++	"severity": 8,
++	"message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.",
++	"source": "ts",
++	"startLineNumber": 24,
++	"startColumn": 6,
++	"endLineNumber": 24,
++	"endColumn": 13
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2580",
++	"severity": 8,
++	"message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.",
++	"source": "ts",
++	"startLineNumber": 24,
++	"startColumn": 39,
++	"endLineNumber": 24,
++	"endColumn": 46
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 25,
++	"startColumn": 3,
++	"endLineNumber": 25,
++	"endColumn": 10
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 26,
++	"startColumn": 3,
++	"endLineNumber": 26,
++	"endColumn": 10
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 27,
++	"startColumn": 3,
++	"endLineNumber": 27,
++	"endColumn": 10
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 28,
++	"startColumn": 3,
++	"endLineNumber": 28,
++	"endColumn": 10
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 29,
++	"startColumn": 3,
++	"endLineNumber": 29,
++	"endColumn": 10
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2580",
++	"severity": 8,
++	"message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.",
++	"source": "ts",
++	"startLineNumber": 30,
++	"startColumn": 3,
++	"endLineNumber": 30,
++	"endColumn": 10
++},{
++	"resource": "/C:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/check_env.ts",
++	"owner": "typescript",
++	"code": "2584",
++	"severity": 8,
++	"message": "Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.",
++	"source": "ts",
++	"startLineNumber": 33,
++	"startColumn": 1,
++	"endLineNumber": 33,
++	"endColumn": 8
++}]```. Why not just get rid of that file, which we are just running from the command line, and replace it with a bash script that doesn't need any dependencies, the things that keep breaking?
+
+# 2024-09-07 22:43:07.573824
++/run rm check_env.ts
+
+# 2024-09-07 22:43:19.611506
++/run yarn check-env
+
+# 2024-09-07 22:44:07.046946
++/run yarn synth
+
+# 2024-09-07 22:44:39.620737
++/run dotenv -e .env cdk synth
+
+# 2024-09-07 23:14:29.608712
++/run yarn synth
+
+# 2024-09-07 23:14:59.193214
++/run yarn add --dev dotenv-cli
+
+# 2024-09-08 06:04:40.510296
++/run yarn synth
+
+# 2024-09-08 06:16:20.418289
++/ask No, I didn't expect it to work and thought we would be responding to another error. Once the CDK is synthesized, most of the work of the CDK code is finished, isn't it? The remaining task is just to push the CloudFormation template to the server, and then the output of the CDK can be validated, but on the development machine, all the validation and processing of the CDK product is complete, right? Now we will deploy it and see if the deployment on the server is valide. I could probably even just deploy the synthesized CloudFormation template with an `aws cloudformation` command, rather than `cdk deploy` at this point, right? Also, could you tell me if there are AWS CLI commands to validate these Lambda functions in a CDK, something like the `local-invoke` command from the SAM?
