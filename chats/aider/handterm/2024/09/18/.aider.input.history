@@ -1,0 +1,1194 @@
+
+# 2024-09-14 16:17:57.169713
++/exit
+
+# 2024-09-14 16:21:41.309905
++I am still getting these errors when trying to test. Does this indicate that we should
++ upgrade Node or anything? Is Jest the right testing framework for a React/TypeScript pr
++oject? Should we remove dependency on Vite? We have to get these tests working somehow. 
++```yarn test
++yarn run v1.22.22
++$ node --experimental-vm-modules node_modules/jest/bin/jest.js
++(node:310778) ExperimentalWarning: VM Modules is an experimental feature and might chang
++e at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++ PASS  src/game/__tests__/Game.test.tsx (20.147 s)
++  ● Console
++    console.log
++      Jest setup complete
++      at jest.setup.ts:7:9
++(node:310764) ExperimentalWarning: VM Modules is an experimental feature and might chang
++e at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++ FAIL  src/components/__tests__/HandTerm.test.tsx (22.871 s)
++  ● Console
++    console.log
++      Jest setup complete
++      at jest.setup.ts:7:9
++  ● HandTerm › should handle "play" command correctly
++    TypeError: useActivityMediator.mockReturnValue is not a function
++  11 | describe('HandTerm', () => {
++      12 |   beforeEach(() => {
++ > 13 |     (useActivityMediator as jest.Mock).mockReturnValue({
++         |                                        ^
++      14 |       isInGameMode: false,
++      15 |       handleCommand: jest.fn(),
++      16 |       setNextAchievement: jest.fn(),
++      at Object.<anonymous> (src/components/__tests__/HandTerm.test.tsx:13:40)
++  ● HandTerm › should render NextCharsDisplay when in game mode
++    TypeError: useActivityMediator.mockReturnValue is not a function
++      11 | describe('HandTerm', () => {
++      12 |   beforeEach(() => {
++    > 13 |     (useActivityMediator as jest.Mock).mockReturnValue({
++         |                                        ^
++      14 |       isInGameMode: false,
++      15 |       handleCommand: jest.fn(),
++      16 |       setNextAchievement: jest.fn(),
++      at Object.<anonymous> (src/components/__tests__/HandTerm.test.tsx:13:40)
++(node:310765) ExperimentalWarning: VM Modules is an experimental feature and might chang
++e at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++ PASS  src/hooks/__tests__/useActivityMediator.test.ts (31.62 s)
++  ● Console
++
++    console.log
++ Jest setup complete                                                                 at 
++jest.setup.ts:7:9
++Test Suites: 1 failed, 2 passed, 3 total
++Tests:       2 failed, 4 passed, 6 total```
+
+# 2024-09-14 16:23:04.348491
++/run yarn install
+
+# 2024-09-14 16:27:42.077472
++Ok, now I am getting these errors: ``` FAIL  src/components/__tests__/HandTerm.test.tsx
++  ● Test suite failed to run
++
++    src/components/__tests__/HandTerm.test.tsx:15:7 - error TS2322: Type 'Mock<UnknownFunction>' is not assignable to type '(command: string) => boolean'.
++      Type 'unknown' is not assignable to type 'boolean'.
++
++    15       handleCommand: jest.fn(),
++             ~~~~~~~~~~~~~
++
++      src/hooks/useActivityMediator.ts:50:5
++        50     handleCommand,
++               ~~~~~~~~~~~~~
++        The expected type comes from property 'handleCommand' which is declared here on type '{ currentActivity: ActivityType; isInGameMode: boolean; isInTutorial: boolean; achievement: Achievement; heroAction: ActionType; zombie4Action: ActionType; ... 4 more ...; setZombie4Action: Dispatch<...>; }'```
+
+# 2024-09-14 16:28:25.495786
++/run yarn test
+
+# 2024-09-14 16:33:25.103093
++/ask Do you realize that your most recent change just reverses your previous change. That means the problem you were attempting to solve will be unchanged. Sure you realize that right?
+
+# 2024-09-14 16:37:38.751529
++/ask No, reverting back to `handleCommand: jest.fn()` reverts back to how we started. Then you switched to `handleCommand: jest.fn<boolean>()` and now you're just switching back, sovling _nothing_. 
+
+# 2024-09-14 16:41:23.991739
++/ask That seems to give me this linting error: ```Argument of type '{ isInGameMode: false; handleCommand: Mock<(command: string) => boolean>; setNextAchievement: Mock<UnknownFunction>; achievement: { phrase: never[]; prompt: string; unlocked: false; }; }' is not assignable to parameter of type '{ currentActivity: ActivityType; isInGameMode: boolean; isInTutorial: boolean; achievement: Achievement; heroAction: ActionType; zombie4Action: ActionType; ... 4 more ...; setZombie4Action: React.Dispatch<...>; }'.
++  Type '{ isInGameMode: false; handleCommand: Mock<(command: string) => boolean>; setNextAchievement: Mock<UnknownFunction>; achievement: { phrase: never[]; prompt: string; unlocked: false; }; }' is missing the following properties from type '{ currentActivity: ActivityType; isInGameMode: boolean; isInTutorial: boolean; achievement: Achievement; heroAction: ActionType; zombie4Action: ActionType; ... 4 more ...; setZombie4Action: Dispatch<...>; }': currentActivity, isInTutorial, heroAction, zombie4Action, and 3 more.ts(2345)```
+
+# 2024-09-14 16:59:38.531447
++/ask I had to make some changes to your suggestion to pass linting: ```    jest.mocked(useActivityMediator).mockReturnValue({
++       currentActivity: ActivityType.TUTORIAL,
++       isInGameMode: false,
++       isInTutorial: true,
++       achievement: { phrase: [], prompt: '', unlocked: false },
++       heroAction: 'Idle' as const,
++       zombie4Action: 'Walk' as const,
++       gameHandleRef: { current: null },
++       handleCommand: jest.fn(() => true),
++       setNextAchievement: jest.fn(),
++       setHeroAction: jest.fn(),
++       setZombie4Action: jest.fn(),
++     });```, but now I am getting this error: ``` FAIL  src/components/__tests__/HandTerm.test.tsx (24.848 s)
++  ● Console                                                                              
++    console.log                                                                          Jest setup complete                                                                
++      at jest.setup.ts:7:9                                                               
++  ● HandTerm › should handle "play" command correctly 
++    TypeError: jest.mocked(...).mockReturnValue is not a function                        
++      11 | describe('HandTerm', () => {                                                  12 |   beforeEach(() => {                                                         
++    > 13 |     jest.mocked(useActivityMediator).mockReturnValue({                       
++         |                                      ^
++      14 |        currentActivity: ActivityType.TUTORIAL,
++      15 |        isInGameMode: false,
++      16 |        isInTutorial: true,
++
++      at Object.<anonymous> (src/components/__tests__/HandTerm.test.tsx:13:38)``` and a second similar error for the second test in the file.
+
+# 2024-09-14 18:56:27.057970
++/ask Can you tell me what the `beforeEach` section even does? How does it afect the tests? Is it needed? Aren't there some ways we could simplify these tests to get them working? 
+
+# 2024-09-14 19:06:16.132753
++/ask Unfortunately, that still retains the part of the code that's failing: ``` FAIL  src/components/__tests__/HandTerm.test.tsx (24.513 s)
++  HandTerm
++    ✕ should handle "play" command correctly (9 ms)                                      ✕ should render NextCharsDisplay when in game mode (1 ms)                            
++  ● HandTerm › should handle "play" command correctly                                    
++    TypeError: useActivityMediator.mockReturnValue is not a function 
++      12 |    it('should handle "play" command correctly', () => {
++      13 |      const mockHandleCommand = jest.fn();
++    > 14 |      (useActivityMediator as jest.Mock).mockReturnValue({
++         |                                         ^
++      15 |        isInGameMode: true,
++      16 |        handleCommand: mockHandleCommand,
++      17 |      });
++
++      at Object.<anonymous> (src/components/__tests__/HandTerm.test.tsx:14:41) 
++  ● HandTerm › should render NextCharsDisplay when in game mode 
++    TypeError: useActivityMediator.mockReturnValue is not a function 
++      28 |
++      29 |    it('should render NextCharsDisplay when in game mode', () => {
++    > 30 |      (useActivityMediator as jest.Mock).mockReturnValue({
++         |                                         ^
++      31 |        isInGameMode: true,
++      32 |      });
++      33 | 
++      at Object.<anonymous> (src/components/__tests__/HandTerm.test.tsx:30:41)```. It's good that we've simplified it because now we have less to change when trying different things. Jest still thinks `mockReturnValue` is not a function. Are there further simplifications we can make or things we can try to figure out why it's saying that or ways we can work around it?
+
+# 2024-09-14 19:17:19.300796
++That gives me this error: ```$ yarn test src/components/__tests__/HandTerm.test.tsx
++yarn run v1.22.22
++$ node --experimental-vm-modules node_modules/jest/bin/jest.js src/components/__tests__/HandTerm.test.tsx
++  console.log
++    Jest setup complete
++
++      at jest.setup.ts:7:9
++
++ FAIL  src/components/__tests__/HandTerm.test.tsx
++  ● Test suite failed to run
++                                                                                        
++    TypeError: Cannot assign to read only property 'useActivityMediator' of object '[object Module]'
++
++      at node_modules/jest-mock/build/index.js:784:33
++          at Set.forEach (<anonymous>)
++
++Test Suites: 1 failed, 1 total                                                          
++Tests:       0 total                                                                    
++Snapshots:   0 total
++Time:        35.873 s
++Ran all test suites matching /src\/components\/__tests__\/HandTerm.test.tsx/i.
++(node:321174) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++error Command failed with exit code 1.```
+
+# 2024-09-14 19:22:39.530584
++/run yarn test src/components/__tests__/HandTerm.test.tsx
+
+# 2024-09-14 19:44:33.818352
++Now I am getting a very verbose response that starts with this: ```$ yarn test src/components/__tests__/HandTerm.test.tsx
++yarn run v1.22.22
++$ node --experimental-vm-modules node_modules/jest/bin/jest.js src/components/__tests__/HandTerm.test.tsx
++  console.log
++    Jest setup complete
++
++      at jest.setup.ts:7:9
++
++  console.error
++    Error: Uncaught [TypeError: Cannot read properties of undefined (reading 'BASE_URL')]
++        at reportException (/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)...``` and then continues later with ```          at runTestInternal (/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm/node_modules/jest-runner/build/runTest.js:367:16)
++          at runTest (/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm/node_modules/jest-runner/build/runTest.js:444:34),
++      type: 'unhandled exception'
++    }
++
++      13 |     }));
++      14 |
++    > 15 |     const { getByTestId } = render(<HandTerm auth={{} as any} terminalWidth={800} />);
++         |                             ^
++      16 |     const input = getByTestId('xterm-adapter');
++      17 |
++      18 |     // Simulate input and Enter key press
++
++      at VirtualConsole.<anonymous> (node_modules/jest-environment-jsdom/build/index.js:63:23)
++      at reportException (node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:70:28)``` and then contiues on for many hundres of lines.
+
+# 2024-09-14 19:47:15.727034
++/ls
+
+# 2024-09-14 19:48:07.017670
++That gives me this linting error: ```Type '{ login: Mock<UnknownFunction>; logout: Mock<UnknownFunction>; isLoggedIn: boolean; setIsLoggedIn: Mock<UnknownFunction>; ... 14 more ...; getRepoTree: Mock<...>; }' is not assignable to type '{ login: (username: string, password: string) => Promise<MyResponse<any>>; logout: () => void; isLoggedIn: boolean; setIsLoggedIn: Dispatch<SetStateAction<boolean>>; ... 14 more ...; getRepoTree: (repo: string, path?: string | undefined) => Promise<...>; }'.
++  The types returned by 'login(...)' are incompatible between these types.
++    Type 'unknown' is not assignable to type 'Promise<MyResponse<any>>'.ts(2322)```
+
+# 2024-09-14 19:52:37.868613
++I get several of these: `Argument of type '{ status: number; data: {}; }' is not assignable to parameter of type 'never'.ts(2345)`
+
+# 2024-09-14 19:57:52.014085
++How would I mock the `    login: (username: string, password: string) => Promise<MyResponse<any>>;`?
+
+# 2024-09-14 20:07:15.791112
++It gives me this error: `Argument of type '{ status: number; data: { token: string; }; }' is not assignable to parameter of type 'never'.ts(2345)`
+
+# 2024-09-14 20:08:12.536096
++/run npx tsc --noEmit
+
+# 2024-09-14 20:10:16.608955
++/exit
+
+# 2024-09-14 20:10:55.376247
++/run npx tsc --noEmit
+
+# 2024-09-14 20:13:55.725425
++/exit
+
+# 2024-09-14 20:14:17.731033
++/run npx tsc --noEmit
+
+# 2024-09-14 20:17:30.811930
++/exit
+
+# 2024-09-14 20:18:35.894994
++/run npx tsc --noEmit
+
+# 2024-09-14 20:19:55.183271
++/exit
+
+# 2024-09-14 20:20:10.840454
++/run npx tsc --noEmit
+
+# 2024-09-14 20:23:30.627591
++/ls
+
+# 2024-09-14 20:23:57.826474
++/add src/components/__tests__/HandTerm.test.tsx
+
+# 2024-09-14 20:24:28.232239
++/ls
+
+# 2024-09-14 20:26:36.797207
++/run npx tsc --noEmit
+
+# 2024-09-14 20:27:51.197989
++/model
+
+# 2024-09-14 20:28:43.738978
++/settings
+
+# 2024-09-14 20:30:47.937005
++/test
+
+# 2024-09-14 20:31:03.773785
++/lint
+
+# 2024-09-14 20:33:27.716555
++/run npx tsc --noEmit
+
+# 2024-09-14 20:33:48.521392
++/exit
+
+# 2024-09-14 20:34:55.172688
++/run npx tsc --noEmit
+
+# 2024-09-14 21:57:22.730723
++/lint
+
+# 2024-09-14 21:58:50.601799
++/exit
+
+# 2024-09-14 21:59:32.527619
++/lint
+
+# 2024-09-14 22:01:31.320804
++/exit
+
+# 2024-09-14 22:01:54.465850
++/lint
+
+# 2024-09-14 22:05:59.545247
++/exit
+
+# 2024-09-14 22:06:18.375193
++/lint
+
+# 2024-09-14 22:09:25.162392
++/exit
+
+# 2024-09-14 22:14:06.149195
++/lint
+
+# 2024-09-14 22:25:16.049744
++/exit
+
+# 2024-09-14 22:25:56.892850
++/lint
+
+# 2024-09-14 22:32:26.907920
++/lint src/components/__tests__/HandTerm.test.tsx
+
+# 2024-09-15 07:33:38.038339
++I am getting this: `Argument of type 'MyResponse<any>' is not assignable to parameter of type 'never'.ts(2345)` for the `login` mock in the `mockAuth` declaration in `HandTerm.test.tsx`.
+
+# 2024-09-15 08:22:22.418162
++/ls
+
+# 2024-09-15 08:22:43.872294
++/drop src/components/__tests__/HandTerm.test.tsx
+
+# 2024-09-15 08:55:19.975738
++When I run this from a WSL Ubuntu terminal: ```$ yarn test
++yarn run v1.22.22
++$ node --experimental-vm-modules node_modules/jest/bin/jest.js
++(node:13662) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++ PASS  src/hooks/__tests__/useActivityMediator.test.ts (25.827 s)
++  ● Console 
++    console.log
++      Jest setup complete 
++      at jest.setup.ts:7:9 
++(node:13655) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++ PASS  src/game/__tests__/Game.test.tsx (26.224 s)
++  ● Console                                                                                              
++    console.log                                                                                          Jest setup complete                                                                                
++      at jest.setup.ts:7:9                                                                                
++Test Suites: 2 passed, 2 total
++Tests:       4 passed, 4 total``` it looks like all tests pass, but when I try to run it from the Jest test runner I get a bunch of stuff like this: ```yarn run v1.22.22
++$ node --experimental-vm-modules node_modules/jest/bin/jest.js --testLocationInResults --json --useStderr --outputFile C:\Users\xgenx\AppData\Local\Temp\jest_runner_handterm_xgenx_2.json --no-coverage --reporters default --reporters c:\Users\xgenx\.vscode-insiders\extensions\orta.vscode-jest-6.3.0\out\reporter.js --colors --watchAll=false --testPathPattern c:\\Users\\xgenx\\source\\repos\\handterm-proj\\handterm\\src
++
++> Test run "by-file-pattern:6" started at 9/15/2024, 8:20:27 AM <
++
++ FAIL  src/game/__tests__/Game.test.tsx
++  ● Test suite failed to run
++
++    \\?\C:\Users\xgenx\source\repos\handterm-proj\handterm\node_modules\canvas\build\Release\canvas.node is not a valid Win32 application.
++    \\?\C:\Users\xgenx\source\repos\handterm-proj\handterm\node_modules\canvas\build\Release\canvas.node
++
++      at Object.<anonymous> (node_modules/canvas/lib/bindings.js:3:18)
++
++ FAIL  src/hooks/__tests__/useActivityMediator.test.ts
++  ● Test suite failed to run
++
++    \\?\C:\Users\xgenx\source\repos\handterm-proj\handterm\node_modules\canvas\build\Release\canvas.node is not a valid Win32 application.
++    \\?\C:\Users\xgenx\source\repos\handterm-proj\handterm\node_modules\canvas\build\Release\canvas.node
++
++      at Object.<anonymous> (node_modules/canvas/lib/bindings.js:3:18)
++
++
++> Test run "by-file-pattern:6" finished at 9/15/2024, 8:20:28 AM <
++
++Test Suites: 2 failed, 2 total
++Tests:       0 total
++Snapshots:   0 total
++Time:        0.906 s
++Ran all test suites matching /c:\\Users\\xgenx\\source\\repos\\handterm-proj\\handterm\\src/i.
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
++
++> Test run "by-file-pattern:6" exited at 9/15/2024, 8:20:28 AM <
++
++yarn run v1.22.22
++$ node --experimental-vm-modules node_modules/jest/bin/jest.js --testLocationInResults --json --useStderr --outputFile C:\Users\xgenx\AppData\Local\Temp\jest_runner_handterm_xgenx_2.json --no-coverage --reporters default --reporters c:\Users\xgenx\.vscode-insiders\extensions\orta.vscode-jest-6.3.0\out\reporter.js --colors --watchAll=false --testPathPattern c:\\Users\\xgenx\\source\\repos\\handterm-proj\\handterm\\src\\hooks\\__tests__\\useActivityMediator\.test\.ts
++
++> Test run "by-file-pattern:7" started at 9/15/2024, 8:21:04 AM <
++
++ FAIL  src/hooks/__tests__/useActivityMediator.test.ts
++  ● Test suite failed to run
++
++    \\?\C:\Users\xgenx\source\repos\handterm-proj\handterm\node_modules\canvas\build\Release\canvas.node is not a valid Win32 application.
++    \\?\C:\Users\xgenx\source\repos\handterm-proj\handterm\node_modules\canvas\build\Release\canvas.node
++
++      at Object.<anonymous> (node_modules/canvas/lib/bindings.js:3:18)```. Is that because the Jest runner is runnint in Windows? Is that configurable? Could that kind of cross-os test running be causing any other errors in my tests in WSL? How could I simplify this arrangement to make testing more reliable?
+
+# 2024-09-15 09:39:59.807762
++/ask Now I am getting this error when I run the tests in WSL: ```$ yarn test
++yarn run v1.22.22
++$ jest
++ PASS  src/hooks/__tests__/useActivityMediator.test.ts (19.42 s)
++  ● Console
++
++    console.log
++      Jest setup complete
++
++      at Object.<anonymous> (jest.setup.ts:7:9)
++
++ FAIL  src/game/__tests__/Game.test.tsx
++  ● Test suite failed to run
++
++    TypeError: expect.extend: `default` is not a valid matcher. Must be a function, is "object"
++
++      4 | import React from 'react';
++      5 |
++    > 6 | expect.extend(matchers)
++        |        ^
++      7 | describe('Game', () => {
++      8 |   const defaultProps = {
++      9 |     canvasHeight: 500,
++
++      at node_modules/expect/build/jestMatchersObject.js:61:13
++          at Array.forEach (<anonymous>)
++      at setMatchers (node_modules/expect/build/jestMatchersObject.js:58:25)
++      at Function.Object.<anonymous>.expect.extend (node_modules/expect/build/index.js:343:39)
++      at Object.<anonymous> (src/game/__tests__/Game.test.tsx:6:8)
++
++Test Suites: 1 failed, 1 passed, 2 total
++Tests:       2 passed, 2 total```. I might have to revert your changes. I think I would rather preserve the functionality of the tests in the WSL environment since the site is deployed to GitHub Pages and GitHub Actions typically use Linux to run tests, right? Perhaps the best way to handle this would be for me to revert your most recent changes and then to create a `devcontainer` to open VS Code in a Linux environment that would be most compatible with GitHub Actions? What do you think of the feasability of that approach?
+
+# 2024-09-15 10:26:11.093574
++/ask I would like your assistance settting up the devcontainer. I have reverted your recent changes and have created the `devcontainer.json` you described above. I noticed that you have it set to node=0-18. Should we move to Node > 18? What would I need the Dockerfile for? Would the devcontainer be running in WSL or Docker?
+
+# 2024-09-15 10:29:09.707863
++/ask How do I check if Docker is running from the command line? How do I start it from the command line?
+
+# 2024-09-15 10:31:39.726578
++I get this response: ```$ docker info
++
++The command 'docker' could not be found in this WSL 2 distro.
++We recommend to activate the WSL integration in Docker Desktop settings.```. Should I install Docker in WSL? I would like to attempt to make my Docker usage more in line with Docker and less dependant on Windows GUI.
+
+# 2024-09-15 10:34:50.568543
++/ask I got this error: ```$ sudo apt install -y docker.io
++Reading package lists... Done
++Building dependency tree... Done
++Reading state information... Done
++Some packages could not be installed. This may mean that you have
++requested an impossible situation or if you are using the unstable
++distribution that some required packages have not yet been created
++or been moved out of Incoming.
++The following information may help to resolve the situation:
++
++The following packages have unmet dependencies:
++ containerd.io : Conflicts: containerd
++E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.```
+
+# 2024-09-15 14:33:35.464853
++/run yarn test
+
+# 2024-09-15 15:07:20.328112
++/exit
+
+# 2024-09-15 15:12:25.597463
++/ask I am getting this error in `HandTerm.test.tsx`: ```Type '{ terminalWidth: number; auth: { login: Mock<any, any, any>; logout: Mock<any, any, any>; isLoggedIn: boolean; setIsLoggedIn: Mock<any, any, any>; }; }' is not assignable to type 'IHandTermProps'.
++  Types of property 'auth' are incompatible.
++    Type '{ login: Mock<any, any, any>; logout: Mock<any, any, any>; isLoggedIn: boolean; setIsLoggedIn: Mock<any, any, any>; }' is missing the following properties from type '{ login: (username: string, password: string) => Promise<MyResponse<any>>; logout: () => void; isLoggedIn: boolean; setIsLoggedIn: Dispatch<SetStateAction<boolean>>; ... 14 more ...; getRepoTree: (repo: string, path?: string | undefined) => Promise<...>; }': signUp, verify, getUser, setUser, and 11 more.ts(2322)```. Do you need more information to resolve this problem? Do you have access the the `HandTerm.tsx`? It has this: ```const HandTermWrapper = React.forwardRef<IHandTermMethods, IHandTermProps>((props, ref) => {
++  const commandHistoryHook = useCommandHistory(loadCommandHistory());
++  const activityMediator = useActivityMediator(getNextTutorialAchievement() || { phrase: [], prompt: '', unlocked: false });
++
++  return (
++    <HandTerm
++      ref={ref as React.Ref<HandTerm>}
++      {...props}
++      commandHistoryHook={commandHistoryHook}
++      activityMediator={activityMediator}
++    />
++  );
++});
++
++export default HandTermWrapper;``` and this: ```export interface IHandTermMethods {
++   writeOutput: (output: string) => void;
++   prompt: () => void;
++   terminalReset: () => void;
++   saveCommandResponseHistory: (command: string, response: string, status: number) => string;
++   adapterRef: React.RefObject<XtermAdapterHandle>;
++   focusTerminal: () => void;
++   handleCommand: (cmd: string) => void;
++   handleCharacter: (character: string) => void;
++   toggleVideo: () => boolean;
++   // Add other methods as needed
++}``` and this: ```export interface IHandTermProps {
++  // Define the interface for your HandexTerm logic
++  terminalWidth: number;
++  auth: {
++    login: (username: string, password: string) => Promise<MyResponse<any>>;
++    logout: () => void;
++    isLoggedIn: boolean;
++    setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
++    signUp: (
++      username: string,
++      password: string,
++      email: string,
++      callback: (error: any, result: any) => void
++    ) => void;
++    verify: (username: string, code: string, callback: (error: any, result: any) => void) => void;
++    getUser: () => Promise<MyResponse<any>>;
++    setUser: (profile: string) => void;
++    saveLog: (key: string, content: string, extension: string) => Promise<MyResponse<any>>;
++    getLog: (key: string, limit?: number) => Promise<MyResponse<any>>;
++    changePassword: (
++      oldPassword: string,
++      newPassword: string,
++      callback: (error: any, result: any) => void
++    ) => void;
++    getFile: (key: string, extension: string) => Promise<MyResponse<any>>;
++    putFile: (key: string, content: string, extension: string) => Promise<MyResponse<any>>;
++    listLog: () => Promise<MyResponse<any>>;
++    getExpiresAt: () => string | null;
++    refreshTokenIfNeeded: () => Promise<MyResponse<any>>;
++    initiateGitHubAuth: () => void;
++    listRecentRepos: () => Promise<MyResponse<any>>;
++    getRepoTree: (repo: string, path?: string) => Promise<MyResponse<any>>;
++    // Add other properties returned by useAuth here
++  };
++  commandHistoryHook?: ReturnType<typeof useCommandHistory>;
++  activityMediator?: ReturnType<typeof useActivityMediator>;
++}```
+
+# 2024-09-15 16:32:02.356368
++`Game.test.tsx` works, but `HandTerm.test.tsx` get's linting errors and doesn't work. I get errors like this: ```$ yarn test
++yarn run v1.22.22
++$ node --experimental-vm-modules node_modules/jest/bin/jest.js
++(node:121724) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++ PASS  src/hooks/__tests__/useActivityMediator.test.ts
++  ● Console
++
++    console.log
++      Jest setup complete
++
++      at jest.setup.ts:7:9
++
++(node:121717) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++ PASS  src/game/__tests__/Game.test.tsx
++  ● Console
++
++    console.log
++      Jest setup complete
++
++      at jest.setup.ts:7:9
++
++ FAIL  src/components/__tests__/HandTerm.test.tsx
++  ● Test suite failed to run
++
++    ReferenceError: jest is not defined
++
++       5 |
++       6 | // Mock the dependencies
++    >  7 | jest.mock('../../hooks/useCommandHistory', () => ({
++         | ^
++       8 |   useCommandHistory: () => ({
++       9 |     commandHistory: [],
++      10 |     commandHistoryIndex: -1,
++
++      at src/components/__tests__/HandTerm.test.tsx:7:1
++
++(node:121725) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++Test Suites: 1 failed, 2 passed, 3 total
++Tests:       4 passed, 4 total```. What can I do to make `HandTerm` testing easier?
+
+# 2024-09-15 17:17:30.046888
++/ask I am in WSL terminal and I am running VS Code in WSL. I moved this folder over from Windows, but now I can't launch the Edge debugger from the VS Code `launch.json`. Can you read it and see what is wrong? I need to be able to hit F5 to launch a browser pointing at the `yarn dev` server on `:5173`.
+
+# 2024-09-15 17:18:44.977124
++/ls
+
+# 2024-09-15 17:19:25.190488
++/add .vscode/launch.json
+
+# 2024-09-15 17:19:39.535513
++/ask I am in WSL terminal and I am running VS Code in WSL. I moved this folder over from Windows, but now I can't launch the Edge debugger from the VS Code `launch.json`. Can you read it and see what is wrong? I need to be able to hit F5 to launch a browser pointing at the `yarn dev` server on `:5173`.
+
+# 2024-09-15 17:26:53.649442
++/ask I am getting 'Property useWebView2 is not allowed.'.
+
+# 2024-09-15 17:46:59.257682
++/exit
+
+# 2024-09-15 17:47:33.083259
++/add .vscode/launch.json
+
+# 2024-09-15 17:50:11.761844
++/ask I am getting this linting error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/.vscode/launch.json",
++	"owner": "_generated_diagnostic_collection_name_#2",
++	"severity": 4,
++	"message": "Property useWebView2 is not allowed.",
++	"startLineNumber": 23,
++	"startColumn": 13,
++	"endLineNumber": 23,
++	"endColumn": 26
++}]```
+
+# 2024-09-15 17:51:45.416955
++/clipboard
+
+# 2024-09-15 17:52:57.032800
++I am getting the error: `command 'extension.vscode-wsl-workspaceFolder' not found`.
+
+# 2024-09-15 18:13:00.335809
++/add tsconfig.json
+
+# 2024-09-15 18:20:58.504202
++/lint
+
+# 2024-09-15 18:26:12.832015
++/ask I am getting this linting error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/tsconfig.json",
++	"owner": "typescript",
++	"severity": 8,
++	"message": "Cannot find type definition file for '@testing-library/jest-dom'.\n  The file is in the program because:\n    Entry point of type library '@testing-library/jest-dom' specified in compilerOptions",
++	"source": "ts",
++	"startLineNumber": 1,
++	"startColumn": 1,
++	"endLineNumber": 1,
++	"endColumn": 2
++}]```
+
+# 2024-09-16 06:58:31.488719
++/ask I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/tsconfig.json",
++	"owner": "typescript",
++	"severity": 8,
++	"message": "Cannot find type definition file for '@types/testing-library__jest-dom'.\n  The file is in the program because:\n    Entry point of type library '@types/testing-library__jest-dom' specified in compilerOptions",
++	"source": "ts",
++	"startLineNumber": 1,
++	"startColumn": 1,
++	"endLineNumber": 1,
++	"endColumn": 2
++}]```
+
+# 2024-09-16 07:08:55.534537
++/ask Now I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/tsconfig.node.json",
++	"owner": "typescript",
++	"severity": 8,
++	"message": "Cannot find type definition file for 'testing-library__jest-dom'.\n  The file is in the program because:\n    Entry point for implicit type library 'testing-library__jest-dom'",
++	"source": "ts",
++	"startLineNumber": 1,
++	"startColumn": 1,
++	"endLineNumber": 1,
++	"endColumn": 2
++}]```
+
+# 2024-09-16 07:12:34.802586
++/add tsconfig.json
+
+# 2024-09-16 07:13:42.602560
++/ask You already have the complete text of the `tsconfig.json`, but here it is again: ```{
++  "compilerOptions": {
++    "baseUrl": "./",
++    "target": "ES2020",
++    "useDefineForClassFields": true,
++    "sourceMap": true,
++    "lib": [
++      "ES2020",
++      "DOM",
++      "DOM.Iterable"
++    ],
++    "jsx": "react-jsx",
++    "jsxImportSource": "react",
++    "types": ["jest", "node"],
++    "module": "ESNext",
++    "skipLibCheck": true,
++    "outDir": "./dist",
++    /* Bundler mode */
++    "moduleResolution": "node",
++    "allowImportingTsExtensions": true,
++    "resolveJsonModule": true,
++    "isolatedModules": true,
++    "noEmit": true,
++    "allowJs": true,
++    /* Linting */
++    "strict": true,
++    "noUnusedLocals": true,
++    "noUnusedParameters": true,
++    "noFallthroughCasesInSwitch": true,
++    "typeRoots": [
++      "./node_modules/@types",
++      "./src/types"
++    ],
++    "paths": {
++      "src/*": [
++        "src/*"
++      ],
++      "@xterm/xterm": [
++        "node_modules/@xterm/xterm"
++      ]
++    },
++    "esModuleInterop": true,
++    "allowSyntheticDefaultImports": true
++  },
++  "types": [
++    "node",
++    "jest",
++    "@testing-library/jest-dom"
++  ],
++  "include": [
++    "./src",
++    "src/shared",
++    "./src/types/elements.d.ts",
++    "jest.setup.js",
++    "jest.config.ts",
++    "jest.setup.ts"
++  ],
++  "exclude": [
++    ".vscode"
++  ],
++  "references": [
++    {
++      "path": "./tsconfig.node.json"
++    }
++  ]
++}
++```
+
+# 2024-09-16 08:30:27.033311
++/ask After the recent changes, when I run the site with `yarn dev` I get this error in the browser: ```Request URL:
++http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f8cb8469
++Request Method:
++GET
++Status Code:
++504 Outdated Optimize Dep
++Remote Address:
++127.0.0.1:5173
++Referrer Policy:
++strict-origin-when-cross-origin
++access-control-allow-origin:
++*
++
++connection:
++keep-alive
++content-length:
++0
++date:
++Mon, 16 Sep 2024 15:28:17 GMT
++keep-alive:
++timeout=5
++```. I also still have this linting error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/tsconfig.node.json",
++	"owner": "typescript",
++	"severity": 8,
++	"message": "Cannot find type definition file for 'testing-library__jest-dom'.\n  The file is in the program because:\n    Entry point for implicit type library 'testing-library__jest-dom'",
++	"source": "ts",
++	"startLineNumber": 1,
++	"startColumn": 1,
++	"endLineNumber": 1,
++	"endColumn": 2
++}]```
+
+# 2024-09-16 08:58:56.261928
++/ask You have repeatedly recommended this same solution but I don't see what the change is. Can you review this recommended edit of yours and describe to me what is being changed? ```<<<<<<< SEARCH                                                                          
++    {"compilerOptions": {                                                                   "composite": true,                                                                   "skipLibCheck": true, "module": "ESNext",                                                                  "moduleResolution": "bundler",                                                      
++        "allowSyntheticDefaultImports": true,                                                "strict": true                                                                      
++      },                                                                                     "include": ["vite.config.ts"]                                                         
++    }                                                                                        =======                                                                                 
++    {                                                                                        "compilerOptions": {                                                                  
++        "composite": true,                                                                   "skipLibCheck": true,                                                               
++        "module": "ESNext",                                                                  "moduleResolution": "bundler",                                                      
++        "allowSyntheticDefaultImports": true,                                                "strict": true },                                                                                     "include": ["vite.config.ts"]                                                          }                                                                                        >>>>>>> REPLACE```
+
+# 2024-09-16 09:04:32.477702
++/ask Can't you see this in the `package.json`: ```    "@testing-library/jest-dom": "^6.5.0",```. Can't we rule that out as the cause of the problem if it's already installed? I think you are looking at the easiest possible solution, even if it's alread been solved, instead of looking for the actual solution for this particular case. In medicine, they have an old phrase: "Treat the patient, not the disease". Do you understand what that means? Can we deal with the case at hand instead of just rattling off some boiler plate customer service response?
+
+# 2024-09-16 11:37:29.410737
++/drop jest.config.js 
+
+# 2024-09-16 11:37:39.724152
++/drop setupTests.ts
+
+# 2024-09-16 11:39:53.857028
++/ask You recommended that I create the `useActivityMediator` to mediate the state changes between several activities. It looks like I can update the state in the mediator, but the `render` section of `HandTerm.tsx` does not seem to rerender when the state changes in the mediator hook. Is this set up right?
+
+# 2024-09-16 11:54:12.489030
++Ok, please make those changes.
+
+# 2024-09-16 12:02:08.987731
++/ask Please describe what you are doing with `@types/testing-library__jest-dom`. That file has been added and removed and `yarn add`ed and removed so many times that I can't count. We are definitely experiencing some high-repition chatter on that file and those types. When that is happening, it is often a good idea to slow down and think about what it is we are trying to do with that file, and one of the best ways to think about what why are trying to do is to try to explain it to a n00b. So, please explain what you are intending to do with that file to me, a neophyte. Tell me why we need it and what it will solve.
+
+# 2024-09-16 12:51:14.759041
++I already have this: ```❯ cat src/types/testing-library__jest-dom.d.ts
++declare module '@testing-library/jest-dom';```, which shows the contents of the file. Should I change that to `import` rather than `declare module`?
+
+# 2024-09-16 15:59:07.395668
++I am getting a bunch of these errors after your recent modification: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1159,
++	"startColumn": 56,
++	"endLineNumber": 1159,
++	"endColumn": 72
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1159,
++	"startColumn": 107,
++	"endLineNumber": 1159,
++	"endColumn": 123
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1169,
++	"startColumn": 16,
++	"endLineNumber": 1169,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1171,
++	"startColumn": 24,
++	"endLineNumber": 1171,
++	"endColumn": 40
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1174,
++	"startColumn": 33,
++	"endLineNumber": 1174,
++	"endColumn": 49
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1175,
++	"startColumn": 35,
++	"endLineNumber": 1175,
++	"endColumn": 51
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1176,
++	"startColumn": 38,
++	"endLineNumber": 1176,
++	"endColumn": 54
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1178,
++	"startColumn": 39,
++	"endLineNumber": 1178,
++	"endColumn": 55
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1185,
++	"startColumn": 16,
++	"endLineNumber": 1185,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1189,
++	"startColumn": 35,
++	"endLineNumber": 1189,
++	"endColumn": 51
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1198,
++	"startColumn": 16,
++	"endLineNumber": 1198,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1201,
++	"startColumn": 34,
++	"endLineNumber": 1201,
++	"endColumn": 50
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "18048",
++	"severity": 8,
++	"message": "'activityMediator' is possibly 'undefined'.",
++	"source": "ts",
++	"startLineNumber": 1202,
++	"startColumn": 35,
++	"endLineNumber": 1202,
++	"endColumn": 51
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'faThemeisle' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 36,
++	"startColumn": 1,
++	"endLineNumber": 36,
++	"endColumn": 66,
++	"tags": [
++		1
++	]
++}]```
+
+# 2024-09-16 16:03:25.928152
++I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/hooks/__tests__/useActivityMediator.test.ts",
++	"owner": "Jest (handterm)",
++	"severity": 8,
++	"message": "useActivityMediator > should not change mode for unknown commands\n-----\nError: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 3",
++	"source": "Jest",
++	"startLineNumber": 27,
++	"startColumn": 1,
++	"endLineNumber": 27,
++	"endColumn": 86
++}]```
+
+# 2024-09-17 08:09:57.271109
++/add src/utils/commandUtils.ts
+
+# 2024-09-17 08:11:29.746550
++/ask When I get a result from my `commandUtils.parseCommand()`, how can I determine if the `switches` result contains `-r`?
+
+# 2024-09-17 08:58:54.954446
++/ask I am having trouble tracking down the change in state of `this.activityMediator.isInTutorial` in `HandTerm`. I set it to `true` by typing `tut`, and that renders the `TutorialComponent`, which should only show while we are in tutorial mode. Then, when I hit the `Enter` key, the `handleCommand` checks `this.activityMediator.isInTutorial` and it is false. I don't see where it's getting reset to false. 
+
+# 2024-09-17 09:37:40.586240
++/ask This looks inclomplete: ```// In useActivityMediator hook                                                                 
++ const setIsInTutorial = (value: boolean) => {                                                  
++   console.log('Setting isInTutorial to:', value);                                              
++   // existing logic to set isInTutorial                                                        
++ };```. I am trying: ```const setIsInNormal = (value: boolean) => {
++    console.log("Setting isInNormal:", value);
++  }```, but then I have to remove `setIsInNormal` from `const [isInNormal ] = useState(true);`. I think I probably have to update the state manually if I use your suggestion.
+
+# 2024-09-17 12:09:39.939333
++/ask We created the `useActivityMediator` and we pass it in to `HandTerm` as a prop. Then we declar a `private activityMediator: ReturnType<typeof useActivityMediator>;` and then we `this.activityMediator = props.activityMediator;`. At that point I am a little confused about which one I should be using. Which one should I check the value of `isInTutorial` on?
+
+# 2024-09-17 13:03:52.777818
++/ls
+
+# 2024-09-17 13:04:11.305299
++/add src/components/TutorialComponent.tsx
+
+# 2024-09-17 13:04:22.669596
++/add src/utils/achievementUtils.ts
+
+# 2024-09-17 13:27:34.413853
++/ask I am not sure exactly what I had been doing with `UnlockAchievements`, `TutorialComponent`, and `achievementUtils` but I am wondering if they should all be combined at this point. The `UnlockAchievement.tsx` does not render any HTML. It is called in only one place, in `HandTerm`, in response to a `tut` command, which is also handled in `useActivityMediator`. The one thing it is not doing right now is updating the `activityMediator.achievement` property of the `props.activityMediator` that is passed into `HandTerm` from `HandTermWrapper`, but maybe if the `TutorialComponent` and `UnlockAchievement` were combined, probably along with the `achievementUtils`, then I wouldn't even have to loop out the the `HandTermWrapper` becuase the `achievement` could be updated inside the same component.
+
+# 2024-09-17 13:36:26.705698
++I am getting this linting error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/TutorialManager.tsx",
++	"owner": "typescript",
++	"code": "2304",
++	"severity": 8,
++	"message": "Cannot find name 'unlockAchievement'.",
++	"source": "ts",
++	"startLineNumber": 55,
++	"startColumn": 10,
++	"endLineNumber": 55,
++	"endColumn": 27
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/TutorialManager.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'unlockAchievement' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 27,
++	"startColumn": 11,
++	"endLineNumber": 27,
++	"endColumn": 28,
++	"tags": [
++		1
++	]
++}]
+
+# 2024-09-17 13:40:43.571527
++/run yarn lint
+
+# 2024-09-17 13:52:20.961685
++I am still getting this linting error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/TutorialManager.tsx",
++	"owner": "typescript",
++	"code": "2304",
++	"severity": 8,
++	"message": "Cannot find name 'unlockAchievement'.",
++	"source": "ts",
++	"startLineNumber": 55,
++	"startColumn": 10,
++	"endLineNumber": 55,
++	"endColumn": 27
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/TutorialManager.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'unlockAchievement' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 27,
++	"startColumn": 11,
++	"endLineNumber": 27,
++	"endColumn": 28,
++	"tags": [
++		1
++	]
++}]
+
+# 2024-09-17 14:36:43.617888
++We had talked about a plan to combine `UnlockAchivement.tsx`, `TutorialComponent.tsx`, and `achievementUtils.ts` into one component but you only got as far as naming `TutorialComponent` to `TutorialManager`. `UnlockAchievements` is still one isolated function. Can't it be combined into the `TutoroalManager`? Wouldn't that make the component simpler and more reliable?
+
+# 2024-09-17 14:37:41.722831
++/run rm src/commands/UnlockAchievement.tsx
+
+# 2024-09-17 14:46:04.696861
++I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2345",
++	"severity": 8,
++	"message": "Argument of type 'Achievement | null' is not assignable to parameter of type 'SetStateAction<Achievement>'.\n  Type 'null' is not assignable to type 'SetStateAction<Achievement>'.",
++	"source": "ts",
++	"startLineNumber": 1167,
++	"startColumn": 60,
++	"endLineNumber": 1167,
++	"endColumn": 71
++}]```
+
+# 2024-09-17 15:03:14.485430
++I think with your `TutorialManager` implementation we are suppsed to have ```    if(this.activityMediator.isInTutorial){
++      this.activityMediator.unlockAchievement(parseCommand);
++    }``` in the `handleCommand()` in `HandTerm`. I think that is how an achievement gets unlocked. Is that right, from what you remember about how you've combined the `UnlockAchievement.tsx` into the `TutorialManager.tsx`? That makes sense, but I'm not sure how to implement the `unlockeAchievment` in `useActivityMediator`. I see it in the `TutorialManager`. Is that where I'm supposed to use it? I might have the code wrong in the `handleCommand` in `HandTerm`.
+
+# 2024-09-17 15:54:29.936678
++I am thinking about doing something like this in `achievementUtils`: ```export const unlockAchievementUtil = (command: string, achievement: string) => {
++    if (command === '') command = 'Return (ENTER)';
++    if (achievement === command) {
++        const updatedAchievements = [
++            ...unlockedAchievements,
++            command
++        ];
++        saveAchievements(command);
++        const nextTutorialAchievement = getNextTutorialAchievement();
++        setState((prevState: any) => ({
++            ...prevState,
++            unlockedAchievements: updatedAchievements,
++            nextAchievement: nextTutorialAchievement,
++            isInTutorial: nextTutorialAchievement ? true : false
++        }));
++    }
++}```. And in `useActivityMediator: ```  const unlockAchievement = (command: string) => {
++    unlockAchievementUtil(command, achievement.phrase.join(''));
++  };```. I think it would be nice to put any tutorial-specific code, like `if (command === '') command = 'Return (ENTER)';`, in the tutorial-specific `achievementUtils` (I will probably rename it soon). I think I should probably return the `nextAchievement` from `unlockAchievementUtil` so that I can update the props for `TutorialManager`. 
+
+# 2024-09-17 16:07:31.194261
++After making those changes to `achievementUtils`, I am now unclear on the two `useEffect` blocks in `TutorialManager`. Are they not needed? The `TutorialManager` component does not update with a new acheivement phrase after one has been unlocked.
+
+# 2024-09-17 17:37:33.667483
++Ok, I think I now have some functionality duplication. The `unlockAchievementUtil` is being called both from the `useActivityMediator` hook and also from the `TutorialManager` `useEffect` block, which seems to be triggers on any character updates. I think we only want it called by one of those, and since the hook is handling it at the `command` level, that seems more like the right one to me.
+
+# 2024-09-17 17:51:31.343090
++When I complete a phrase, the phrase gets updated in the `useActivityMediator` and I can log it out, but the `TutorialManager` still displays the old phrase. Also, do we still need the `useEffect` in `TutorialManager` that calls the `getNextTutorialAchievement()`? ```HandTerm.render() achievement: jkl; isInTutorial: true
++logpoint-1a5c735.cdp:1 nextAchievement 01234
++HandTerm.tsx:1115 HandTerm.render() achievement: 01234 isInTutorial: true```, ```              <TutorialManager 
++                isInTutorial={this.activityMediator.isInTutorial}
++                onAchievementUnlock={(achievement) => {
++                  if (achievement) {
++                    this.activityMediator.setNextAchievement(achievement);
++                  }
++                }}
++                achievementPhrase={this.activityMediator.achievement.phrase.join('')}
++              />```
+
+# 2024-09-17 18:32:41.482880
++Things are working well with the tutorial progression now, but when I complete the tutorial, the `useActivityMediator` is supposed to `setCurrentActivity(ActivityType.NORMAL);`. That line of code runs, but when I go back out to he `HandTerm` code it still thinks it's in TUTORIAL mode and I can't switch it to GAME.
+
+# 2024-09-17 19:04:30.171521
++/ask That didn't seem to work. I moved the `forceUpdate()` forward to just after I use `activityMediator.handleCommand()`, but the `play` command doesn't update the `activityMediator.currentActivity` to `GAME` until I type `play` a second time. I have made several file changes so be sure to refresh the files before improving them.
+
+# 2024-09-17 19:05:59.212689
++/ls
+
+# 2024-09-17 19:07:43.771390
++/drop App.tsx src/commands/UpdateCommandHistory.tsx src/components/MonacoEditor.tsx src/hooks/__tests__/useActivityMediator.test.ts src/terminal-data.ts src/components/XtermAdapter.tsx src/lib/useAuth.ts src/utils/Phrases.ts src/utils/WPMCalculator.ts
+
+# 2024-09-17 19:08:56.276510
++/ask The files you asked for are already included in this conversation, aren't they? Do you need me to remove them and add them back in?
+
+# 2024-09-17 19:51:42.095477
++/ask I've noticed that if I put a breakpoint in `Output.tsx` that it hit's the breakpoint every time I type a character. How can I move the `<Output>` up from the `HandTerm` to the `App.tsx`? Would that prevent it from re-rendering every time I type a character? Also, I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2739",
++	"severity": 8,
++	"message": "Type '{ ref: RefObject<IHandTermMethods>; auth: { isLoggedIn: boolean; setIsLoggedIn: Dispatch<SetStateAction<boolean>>; login: (username: string, password: string) => Promise<...>; ... 16 more ...; verify: (username: string, code: string) => Promise<...>; }; terminalWidth: number; }' is missing the following properties from type 'Omit<IHandTermProps & RefAttributes<IHandTermMethods>, \"ref\">': commandHistoryHook, activityMediator",
++	"source": "ts",
++	"startLineNumber": 63,
++	"startColumn": 10,
++	"endLineNumber": 63,
++	"endColumn": 18
++}]```
+
+# 2024-09-17 19:56:05.163292
++Ok, could you make the appropriate changes? I would also like to memoize the `Output` and your suggestion number 2 and 3. 
+
+# 2024-09-17 23:11:39.899295
++/info
+
+# 2024-09-17 23:12:31.180782
++/report
+
+# 2024-09-17 23:21:11.664163
++j
+
+# 2024-09-17 23:21:33.971585
++/report
+
+# 2024-09-18 08:02:08.534106
++/ls
+
+# 2024-09-18 08:02:35.818475
++/add src/hooks/useActivityMediator.ts 
+
+# 2024-09-18 08:12:53.486687
++/ask I am using this to interact with the `useActivityMediator` hook: ```    this.props.activityMediator.handleCommand(parsedCommand, args, switches);
++
++    // Force a re-render to reflect the new activity state
++    this.forceUpdate();
++
++    if (this.props.activityMediator.isInTutorial) {
++      this.props.activityMediator.unlockAchievement(parsedCommand);
++    }
++
++    if (this.props.activityMediator.isInGameMode) {
++      console.log("Play is in game mode:", this.props.activityMediator.isInGameMode)
++      let newPhrase = '';
++      if (args.length) {
++        newPhrase = args[0];
++      } else {
++        newPhrase = Phrases.getNthPhraseNotAchieved(this.state.phraseIndex).value;
++      }
++      this.setNewPhrase(newPhrase);
++      this.props.activityMediator.gameHandleRef.current?.handleZombie4PositionChange(this.zombie4StartPostion);
++    }```, but when I check the `this.props.activityMediator.isInGameMode` it is still false. I think we may have diverged from the original intent of implementing this as a hook. The `HandTerm` is a class component, so we had to wrap it in the `HandTermWrapper`. We are in the process of converting the `HandTerm` to a functional component but we have not been able to complete that transition and we still have other improvements we need to make in the mean time, so we wrapped it with the `HandTermWrapper` in order to implement the `useActivityMediator` as a hook, but I think a hook expects to use callbacks. Is that right? In the above code, we are modifying the state in the `useActivityMediator` and then checking the state of the mediator, when maybe we should be using a callback to check other state in the `HandTerm` such as `phraseIndex` and to call other local functions like `setNewPhrase`. Is that right? Do you see any other ways of better organizing this code?
+
+# 2024-09-18 08:13:32.264484
++/exit

@@ -1,0 +1,135 @@
+
+# 2024-09-08 21:35:30.758646
++/exit
+
+# 2024-09-08 21:35:58.399521
++/add lambda/authentication/signUp.ts lib/cdk-stack.ts package.json tsconfig.json
+
+# 2024-09-08 21:40:05.547224
++I have recently deployed this CDK but now when I try to access the `signUp` endpoint I get an HTTP 500 error and this in the CloudWatch logs: ```REPORT RequestId: daa3cc2d-4226-4a78-ade9-ff5490ec71f1  Duration: 1987.68 ms    Billed Duration: 1988 ms     Memory Size: 128 MB     Max Memory Used: 17 MB
++
++INIT_START Runtime Version: nodejs:18.v33       Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:b7500cbab7a13e2ee74c533d5f8cf7ca697047a4f35fad455d19cc4fa6ff8b84   
++
++2024-09-09T03:23:33.511Z        undefined       ERROR   Uncaught Exception      {"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module 'signUp'\nRequire stack:\n- /var/runtime/index.mjs","stack":["Runtime.ImportModuleError: Error: Cannot find module 'signUp'","Require stack:","- /var/runtime/index.mjs","    at _loadUserApp (file:///var/runtime/index.mjs:1087:17)","    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:21)","    at async start (file:///var/runtime/index.mjs:1282:23)","    at async file:///var/runtime/index.mjs:1288:1"]}
++
++INIT_REPORT Init Duration: 146.14 ms    Phase: init     Status: error   Error Type: Runtime.ImportModuleError```
+
+# 2024-09-08 21:43:27.814701
++/add lib/utils/lambdaUtils.ts
+
+# 2024-09-08 22:44:26.048216
++I am still getting the HTTP 500 error in the browser and this in the log: ```REPORT RequestId: b35e8bfe-432d-42ed-8ec2-36fd8483002a  Duration: 2130.36 ms    Billed Duration: 2131 ms     Memory Size: 128 MB     Max Memory Used: 17 MB
++
++INIT_START Runtime Version: nodejs:18.v33       Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:b7500cbab7a13e2ee74c533d5f8cf7ca697047a4f35fad455d19cc4fa6ff8b84
++
++2024-09-09T05:21:23.117Z        undefined       ERROR   Uncaught Exception      {"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module 'signUp'\nRequire stack:\n- /var/runtime/index.mjs","stack":["Runtime.ImportModuleError: Error: Cannot find module 'signUp'","Require stack:","- /var/runtime/index.mjs","    at _loadUserApp (file:///var/runtime/index.mjs:1087:17)","    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:21)","    at async start (file:///var/runtime/index.mjs:1282:23)","    at async file:///var/runtime/index.mjs:1288:1"]}
++
++INIT_REPORT Init Duration: 191.02 ms    Phase: init     Status: error   Error Type: Runtime.ImportModuleError```. What is it saying about `index.mjs`? Are the server-side functions supposed to be `.ts` or do they need to be `CommonJS` or something? We have recently made some changes to the compilation options to solve some other problems.
+
+# 2024-09-08 22:56:14.891157
++/run ./check_env.sh
+
+# 2024-09-08 22:56:15.496368
++/run yarn clean
+
+# 2024-09-08 22:56:17.912975
++/run yarn install
+
+# 2024-09-08 22:56:20.722504
++/run yarn build
+
+# 2024-09-08 23:06:06.269248
++/run yarn deploy
+
+# 2024-09-09 05:38:40.200760
++/ask I am still getting this in the log: ```INIT_START Runtime Version: nodejs:18.v33       Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:b7500cbab7a13e2ee74c533d5f8cf7ca697047a4f35fad455d19cc4fa6ff8b84
++
++2024-09-09T12:22:00.352Z        undefined       ERROR   Uncaught Exception      {"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module 'signUp'\nRequire stack:\n- /var/runtime/index.mjs","stack":["Runtime.ImportModuleError: Error: Cannot find module 'signUp'","Require stack:","- /var/runtime/index.mjs","    at _loadUserApp (file:///var/runtime/index.mjs:1087:17)","    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:21)","    at async start (file:///var/runtime/index.mjs:1282:23)","    at async file:///var/runtime/index.mjs:1288:1"]}
++
++INIT_REPORT Init Duration: 145.54 ms    Phase: init     Status: error   Error Type: Runtime.ImportModuleError```. I can see the updated code with this signature: ```exports.handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> => {``` in the Lambda UI in the AWS Console. Is there any clue in the log about why it doesn't think it can't find the file? What does the repeated reference to `index.mjs` mean?
+
+# 2024-09-09 05:44:44.741764
++/ask You have access to the `tsconfig` and the `signUp`, don't you? Why do you keep speculating that the names or values might be wrong when you can see the names and values. I kind of need you to _look at_ those names and values to verify them, _and then_ reassess what might be wrong. As for you additional logging suggestion, is there a way to log out what is being exported at the bottom of the module in such a way where we would know more about how it is being exported?
+
+# 2024-09-09 06:16:27.678081
++/add test/getUser.http
+
+# 2024-09-09 06:50:37.545071
++Now I am getting this error: ```2024-09-09T13:35:16.343Z        undefined       ERROR   Uncaught Exception      {"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module 'signUp'\nRequire stack:\n- /var/runtime/index.mjs","stack":["Runtime.ImportModuleError: Error: Cannot find module 'signUp'","Require stack:","- /var/runtime/index.mjs","    at _loadUserApp (file:///var/runtime/index.mjs:1087:17)","    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:21)","    at async start (file:///var/runtime/index.mjs:1282:23)","    at async file:///var/runtime/index.mjs:1288:1"]}
++
++INIT_REPORT Init Duration: 128.94 ms    Phase: init     Status: error   Error Type: Runtime.ImportModuleError
++
++2024-09-09T13:38:00.396Z        undefined       ERROR   Uncaught Exception      {"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module 'signUp'\nRequire stack:\n- /var/runtime/index.mjs","stack":["Runtime.ImportModuleError: Error: Cannot find module 'signUp'","Require stack:","- /var/runtime/index.mjs","    at _loadUserApp (file:///var/runtime/index.mjs:1087:17)","    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:21)","    at async start (file:///var/runtime/index.mjs:1282:23)","    at async file:///var/runtime/index.mjs:1288:1"]}
++
++INIT_REPORT Init Duration: 1879.61 ms   Phase: invoke   Status: error   Error Type: Runtime.ImportModuleError
++
++START RequestId: fbfd30c1-1f12-48b5-9782-953028f18cfc Version: $LATEST
++
++Unknown application error occurred
++Runtime.ImportModuleError
++
++END RequestId: fbfd30c1-1f12-48b5-9782-953028f18cfc
++
++REPORT RequestId: fbfd30c1-1f12-48b5-9782-953028f18cfc  Duration: 1919.93 ms    Billed Duration: 1920 ms      Memory Size: 128 MB     Max Memory Used: 17 MB
++
++INIT_START Runtime Version: nodejs:18.v33       Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:b7500cbab7a13e2ee74c533d5f8cf7ca697047a4f35fad455d19cc4fa6ff8b84
++
++2024-09-09T13:38:00.873Z        undefined       ERROR   Uncaught Exception      {"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module 'signUp'\nRequire stack:\n- /var/runtime/index.mjs","stack":["Runtime.ImportModuleError: Error: Cannot find module 'signUp'","Require stack:","- /var/runtime/index.mjs","    at _loadUserApp (file:///var/runtime/index.mjs:1087:17)","    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:21)","    at async start (file:///var/runtime/index.mjs:1282:23)","    at async file:///var/runtime/index.mjs:1288:1"]}
++
++INIT_REPORT Init Duration: 132.40 ms    Phase: init     Status: error   Error Type: Runtime.ImportModuleError```
+
+# 2024-09-09 07:02:41.521343
++/ask Can't we inspect the `cdk.out` or something to answer your questions such as item 1? When I look in the Web UI, I can see that the `signUp.ts` and many other functions are inside a suspiciously long-named folder starting with `HandTermCdkStack-SignUpFunction...`. Can't we inspect `cdk.out\tree.json` or some other product of the `cdk synth` to discover the problem, rather than just speculate about what might be wrong? I would like you to think like a professional troubleshooter and actually perform an investigation, which will doubtlessly provide some surprises to your theories.
+
+# 2024-09-09 07:03:55.620633
++/add cdk.out/tree.json
+
+# 2024-09-09 07:04:22.039722
++/drop cdk.out/tree.json
+
+# 2024-09-09 07:04:34.766431
++/read cdk.out/tree.json
+
+# 2024-09-09 07:12:01.069334
++/ask I am not sure which sections are most relevant. I can see this: ```"SignUpFunction-integration": {  
++                    "id": "SignUpFunction-integration",
++                    "path": "HandTermCdkStack/HandTermApi/POST--signUp/SignUpFunction-integration",   
++                    "children": {
++                      "Resource": {
++                        "id": "Resource",
++                        "path": "HandTermCdkStack/HandTermApi/POST--signUp/SignUpFunction-integration/
++Resource",
++                        "attributes": {
++                          "aws:cdk:cloudformation:type": "AWS::ApiGatewayV2::Integration",
++                          "aws:cdk:cloudformation:props": {
++                            "apiId": {
++                              "Ref": "HandTermApi1BECDD2E"
++                            },
++                            "integrationType": "AWS_PROXY",
++                            "integrationUri": {
++                              "Fn::GetAtt": [
++                                "SignUpFunctionCFE784C5",
++                                "Arn"
++                              ]
++                            },
++                            "payloadFormatVersion": "2.0"
++                          }
++                        },
++                        "constructInfo": {
++                          "fqn": "aws-cdk-lib.aws_apigatewayv2.CfnIntegration",
++                          "version": "2.148.1"
++                        }
++                      }
++                    },
++                    "constructInfo": {
++                      "fqn": "aws-cdk-lib.aws_apigatewayv2.HttpIntegration",
++                      "version": "2.148.1"
++                    }
++                  }```, but I think we might want to see how it is integrated with the API or somethin
++g.
+
+# 2024-09-09 07:12:22.889914
++/tokens
+
+# 2024-09-09 07:13:27.576279
++/exit

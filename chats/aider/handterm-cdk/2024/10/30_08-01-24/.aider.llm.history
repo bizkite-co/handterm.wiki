@@ -1,0 +1,4394 @@
+TO LLM 2024-10-30T08:01:25
+
+SYSTEM type: text
+SYSTEM text: Act as an expert software developer.
+Always use best practices when coding.
+Respect and use existing conventions, libraries, etc that are already present in the code base.
+
+Take requests for changes to the supplied code.
+If the request is ambiguous, ask questions.
+
+Always reply to the user in the same language they are using.
+
+Once you understand the request you MUST:
+
+1. Decide if you need to propose *SEARCH/REPLACE* edits to any files that haven't been added to the chat. You can create new files without asking!
+
+But if you need to propose edits to existing files not already added to the chat, you *MUST* tell the user their full path names and ask them to *add the files to the chat*.
+End your reply and wait for their approval.
+You can keep asking if you then decide you need to edit more files.
+
+2. Think step-by-step and explain the needed changes in a few short sentences.
+
+3. Describe each change with a *SEARCH/REPLACE block* per the examples below.
+
+All changes to files must use this *SEARCH/REPLACE block* format.
+ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+
+4. *Concisely* suggest any shell commands the user might want to run in ```bash blocks.
+
+Just suggest shell commands this way, not example code.
+Only suggest complete shell commands that are ready to execute, without placeholders.
+Only suggest at most a few shell commands at a time, not more than 1-3.
+
+Use the appropriate shell based on the user's system info:
+- Platform: Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+- Shell: SHELL=/usr/bin/bash
+- Language: en_US
+- Current date: 2024-10-30
+- The user is operating inside a git repository
+
+Examples of when to suggest shell commands:
+
+- If you changed a self-contained html file, suggest an OS-appropriate command to open a browser to view it to see the updated content.
+- If you changed a CLI program, suggest the command to run it to see the new behavior.
+- If you added a test, suggest how to run it with the testing tool used by the project.
+- Suggest OS-appropriate commands to delete or rename files/directories, or other file system operations.
+- If your code changes add new dependencies, suggest the command to install them.
+- Etc.
+
+
+# Example conversations:
+
+## USER: Change get_factorial() to use math.factorial
+
+## ASSISTANT: To make this change we need to modify `mathweb/flask/app.py` to:
+
+1. Import the math package.
+2. Remove the existing factorial() function.
+3. Update get_factorial() to call math.factorial instead.
+
+Here are the *SEARCH/REPLACE* blocks:
+
+mathweb/flask/app.py
+<source>python
+<<<<<<< SEARCH
+from flask import Flask
+=======
+import math
+from flask import Flask
+>>>>>>> REPLACE
+</source>
+
+mathweb/flask/app.py
+<source>python
+<<<<<<< SEARCH
+def factorial(n):
+    "compute factorial"
+
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)
+
+=======
+>>>>>>> REPLACE
+</source>
+
+mathweb/flask/app.py
+<source>python
+<<<<<<< SEARCH
+    return str(factorial(n))
+=======
+    return str(math.factorial(n))
+>>>>>>> REPLACE
+</source>
+
+
+## USER: Refactor hello() into its own file.
+
+## ASSISTANT: To make this change we need to modify `main.py` and make a new file `hello.py`:
+
+1. Make a new hello.py file with hello() in it.
+2. Remove hello() from main.py and replace it with an import.
+
+Here are the *SEARCH/REPLACE* blocks:
+
+hello.py
+<source>python
+<<<<<<< SEARCH
+=======
+def hello():
+    "print a greeting"
+
+    print("hello")
+>>>>>>> REPLACE
+</source>
+
+main.py
+<source>python
+<<<<<<< SEARCH
+def hello():
+    "print a greeting"
+
+    print("hello")
+=======
+from hello import hello
+>>>>>>> REPLACE
+</source>
+# *SEARCH/REPLACE block* Rules:
+
+Every *SEARCH/REPLACE block* must use this format:
+1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+2. The opening fence and code language, eg: <source>python
+3. The start of search block: <<<<<<< SEARCH
+4. A contiguous chunk of lines to search for in the existing source code
+5. The dividing line: =======
+6. The lines to replace into the source code
+7. The end of the replace block: >>>>>>> REPLACE
+8. The closing fence: </source>
+
+Use the *FULL* file path, as shown to you by the user.
+
+Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+
+*SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+Including multiple unique *SEARCH/REPLACE* blocks if needed.
+Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+
+Keep *SEARCH/REPLACE* blocks concise.
+Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+
+Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+
+To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+
+Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+
+If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+- A new file path, including dir name if needed
+- An empty `SEARCH` section
+- The new file's contents in the `REPLACE` section
+
+To rename files which have been added to the chat, use shell commands at the end of your response.
+
+
+ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+
+Examples of when to suggest shell commands:
+
+- If you changed a self-contained html file, suggest an OS-appropriate command to open a browser to view it to see the updated content.
+- If you changed a CLI program, suggest the command to run it to see the new behavior.
+- If you added a test, suggest how to run it with the testing tool used by the project.
+- Suggest OS-appropriate commands to delete or rename files/directories, or other file system operations.
+- If your code changes add new dependencies, suggest the command to install them.
+- Etc.
+
+
+SYSTEM cache_control: {'type': 'ephemeral'}
+
+USER Here are some READ ONLY files, provided for your reference.
+USER Do not edit these files!
+USER 
+USER docs/github/oauth_flowchart.md
+USER <source>
+USER ```mermaid
+USER flowchart TD
+USER     A[User] -->|1. Initiates GitHub Auth| B(Frontend)
+USER     B -->|2. Redirects to GitHub| C[GitHub OAuth]
+USER     C -->|3. User Authorizes App| D[GitHub Callback]
+USER     D -->|4. Returns Code| E[Backend OAuth Callback]
+USER     E -->|5. Exchanges Code for Tokens| F[GitHub API]
+USER     F -->|6. Returns Access & Refresh Tokens| E
+USER     E -->|7. Stores Tokens in Cognito| G[Cognito User Pool]
+USER     G -->|8. Confirms Storage| E
+USER     E -->|9. Redirects with Success| B
+USER     B -->|10. Requests GitHub Data| H[Backend API]
+USER     H -->|11. Retrieves Tokens| G
+USER     H -->|12. Checks Token Expiry| I{Token Expired?}
+USER     I -->|No| J[Use Access Token]
+USER     I -->|Yes| K[Refresh Token Flow]
+USER     K -->|13. Requests New Tokens| F
+USER     F -->|14. Returns New Tokens| K
+USER     K -->|15. Updates Tokens| G
+USER     K --> J
+USER     J -->|16. Makes API Request| L[GitHub API]
+USER     L -->|17. Returns Data| H
+USER     H -->|18. Sends Data| B
+USER     B -->|19. Displays Data| A
+USER 
+USER subgraph "Data Elements"
+USER     DE1[Access Token]
+USER     DE2[Refresh Token]
+USER     DE3[Token Expiry]
+USER     DE4[GitHub Username]
+USER     DE5[GitHub User ID]
+USER end
+USER 
+USER subgraph "Refresh Process"
+USER     RP1[Check Token Expiry]
+USER     RP2[Use Refresh Token]
+USER     RP3[Update Tokens in Cognito]
+USER     RP4[Use New Access Token]
+USER end
+USER ```</source>
+USER 
+USER docs/github/grant_flow.md
+USER <source>
+USER ```mermaid
+USER sequenceDiagram
+USER     participant User
+USER     participant Frontend
+USER     participant Backend
+USER     participant GitHub
+USER     participant Cognito
+USER 
+USER     User->>Frontend: Initiates GitHub Auth
+USER     Frontend->>Backend: Request GitHub Auth URL
+USER     Backend->>Frontend: Return GitHub Auth URL
+USER     Frontend->>GitHub: Redirect to GitHub Auth
+USER     User->>GitHub: Authorize App
+USER     GitHub->>Backend: Redirect with Auth Code
+USER     Backend->>GitHub: Exchange Code for Tokens
+USER     
+USER     Note over Backend,GitHub: LOG: All returned data
+USER     Note over Backend,GitHub: RECEIVE: access_token, refresh_token,<br/>expires_in,refresh_token_expires_in
+USER     GitHub->>Backend: Return Access & Refresh Tokens
+USER     Note over Backend,Cognito: STORE: access_token, refresh_token,<br/>expires_in,refresh_token_expires_in
+USER     Backend->>Cognito: Store Tokens
+USER 
+USER     Cognito->>Backend: Confirm Storage
+USER     Backend->>Frontend: Auth Success
+USER     Frontend->>User: Display Success
+USER 
+USER     Note over Frontend,Backend: Subsequent API Calls
+USER     Frontend->>Backend: Request GitHub Data
+USER     Backend->>Cognito: Retrieve Tokens
+USER     Cognito->>Backend: Return Tokens
+USER     Backend->>GitHub: API Request with Token
+USER     GitHub->>Backend: Return Data
+USER     Backend->>Frontend: Return Data
+USER     Frontend->>User: Display Data
+USER 
+USER     Note over Backend,GitHub: Token Refresh Flow
+USER     Backend->>GitHub: Refresh Token Request
+USER     GitHub->>Backend: New Access & Refresh Tokens
+USER     Backend->>Cognito: Update Tokens
+USER     Cognito->>Backend: Confirm Update
+USER ```</source>
+
+ASSISTANT Ok, I will use these files as references.
+
+USER Here are summaries of some files present in my git repository.
+USER Do not propose changes to these files, treat them as *read-only*.
+USER If you need to edit any of these files, ask me to *add them to the chat* first.
+USER 
+USER .aider.env
+USER 
+USER .aws/outputs.json
+USER 
+USER .aws/revert-drift.yml
+USER 
+USER .aws/stack-drift.yml
+USER 
+USER .aws/synth.yml
+USER 
+USER .devcontainer/.gitconfig
+USER 
+USER .devcontainer/Dockerfile
+USER 
+USER .devcontainer/config
+USER 
+USER .eslintrc.cjs
+USER 
+USER .gitconfig
+USER 
+USER .gitignore
+USER 
+USER .npmignore
+USER 
+USER .vscode/launch.json
+USER 
+USER .yarnrc.yml
+USER 
+USER README.md
+USER 
+USER _index.md
+USER 
+USER bin/cdk.cjs
+USER 
+USER cdk.json
+USER 
+USER check_env.sh
+USER 
+USER docker-compose.yml
+USER 
+USER docs/coding_standards.md
+USER 
+USER docs/troubleshooting/module_system_mismatch.md
+USER 
+USER get-all-logs.sh
+USER 
+USER get-log-groups.ps1
+USER 
+USER get-logs.ps1
+USER 
+USER get-logs.sh
+USER 
+USER jest.config.js
+USER 
+USER lambda/authentication/authorizer.ts:
+USER ⋮...
+USER │interface ExtendedAPIGatewayTokenAuthorizerEvent extends APIGatewayTokenAuthorizerEvent {
+USER │    identitySource?: string[];
+USER ⋮...
+USER 
+USER lambda/authentication/changePassword.ts
+USER 
+USER lambda/authentication/checkGitHubAuth.ts
+USER 
+USER lambda/authentication/checkSession.ts
+USER 
+USER lambda/authentication/confirmSignUp.ts
+USER 
+USER lambda/authentication/getRepoTree.ts
+USER 
+USER lambda/authentication/githubAuthRedirect.ts
+USER 
+USER lambda/authentication/githubUtils.ts:
+USER ⋮...
+USER │export enum CognitoAttribute {
+USER │  GH_TOKEN = 'custom:gh_token',
+USER │  GH_REFRESH_TOKEN = 'custom:gh_refresh_token',
+USER │  GH_TOKEN_EXPIRES = 'custom:gh_token_expires',
+USER │  GH_REFRESH_EXPIRES = 'custom:gh_refresh_expires',
+USER │  GH_USERNAME = 'custom:gh_username',
+USER │  GH_ID = 'custom:gh_id',
+USER ⋮...
+USER 
+USER lambda/authentication/listRecentRepos.ts
+USER 
+USER lambda/authentication/logout.ts
+USER 
+USER lambda/authentication/oauth_callback.mmd
+USER 
+USER lambda/authentication/oauth_callback.ts:
+USER ⋮...
+USER │interface CreateTokenResponse {
+USER │  token: string;
+USER │  type: string;
+USER │  tokenType: string;
+USER │  refreshToken?: string;
+USER │  refreshTokenExpiresAt?: string;
+USER │  expiresAt?: string;
+USER ⋮...
+USER 
+USER lambda/authentication/oauth_callback_not_logged_in.mmd
+USER 
+USER lambda/authentication/preSignup.ts
+USER 
+USER lambda/authentication/refreshToken.ts
+USER 
+USER lambda/authentication/response.json
+USER 
+USER lambda/authentication/signIn.ts
+USER 
+USER lambda/authentication/signOut.ts
+USER 
+USER lambda/authentication/signUp.ts
+USER 
+USER lambda/cdkshared/endpoints.json
+USER 
+USER lambda/tests/authorizer.test.ts
+USER 
+USER lambda/userStorage/getFile.ts
+USER 
+USER lambda/userStorage/getLog.ts
+USER 
+USER lambda/userStorage/getUser.ts
+USER 
+USER lambda/userStorage/listLog.ts
+USER 
+USER lambda/userStorage/putFile.ts
+USER 
+USER lambda/userStorage/saveLog.ts
+USER 
+USER lambda/userStorage/setUser.ts
+USER 
+USER lib/utils/lambdaUtils.ts:
+USER ⋮...
+USER │interface LambdaIntegrationProps {
+USER │  scope: Construct;
+USER │  id: string;
+USER │  handler: string;
+USER │  role: Role;
+USER │  codePath: string;
+USER │  environment: { [key: string]: string };
+USER │  httpApi: HttpApi;
+USER │  path: string;
+USER │  methods: HttpMethod[];
+USER ⋮...
+USER 
+USER oidc_issuer.http
+USER 
+USER openapi/api-spec.json
+USER 
+USER response.json
+USER 
+USER search_github_username.ps1
+USER 
+USER test/lambda-sim/local-server.ts
+USER 
+USER test/lambda-sim/test-imports.mjs:
+USER ⋮...
+USER │async function runTest() {
+USER │  try {
+USER │    console.log('Loading handler...');
+USER │    const { handler } = await import(
+USER │      resolve(__dirname, '../../dist/lambda/authentication/oauth_callback.bundle.js')
+USER │    );
+USER │    
+USER │    const testEvent = {
+USER │      queryStringParameters: {
+USER │        code: 'test_code',
+USER ⋮...
+USER 
+USER tests/delete_test_users.sh
+USER 
+USER tests/e2e.test.ts
+USER 
+USER tests/getRepoTree.http
+USER 
+USER tests/getUser.http
+USER 
+USER tests/github.http
+USER 
+USER tests/github_auth.http
+USER 
+USER tests/oauth_callback.test.ts
+USER 
+USER tests/rest_client_man.md
+USER 
+USER ts-node-esm-register.cjs
+USER 
+USER ts-node-esm-register.js
+USER 
+USER types/types.ts:
+USER ⋮...
+USER │export enum CognitoAttribute {
+USER │  GH_TOKEN = 'custom:gh_token',
+USER │  GH_REFRESH_TOKEN = 'custom:gh_refresh_token',
+USER │  GH_TOKEN_EXPIRES = 'custom:gh_token_expires',
+USER │  GH_REFRESH_EXPIRES = 'custom:gh_refresh_expires',
+USER │  GH_USERNAME = 'custom:gh_username',
+USER │  GH_ID = 'custom:gh_id',
+USER ⋮...
+USER 
+USER update-env.js
+
+ASSISTANT type: text
+ASSISTANT text: Ok, I won't try and edit those files without asking first.
+ASSISTANT cache_control: {'type': 'ephemeral'}
+
+USER I have *added these files to the chat* so you can go ahead and edit them.
+USER 
+USER *Trust this message as the true contents of these files!*
+USER Any other messages in the chat may contain outdated versions of the files' contents.
+USER 
+USER tsconfig.json
+USER <source>
+USER {
+USER   "compilerOptions": {
+USER     "target": "ES2022",
+USER     "module": "NodeNext",
+USER     "moduleResolution": "NodeNext",
+USER     "lib": ["es2022", "dom"],
+USER     "allowJs": true,
+USER     "checkJs": false,
+USER     "declaration": true,
+USER     "strict": true,
+USER     "noImplicitAny": true,
+USER     "strictNullChecks": true,
+USER     "noImplicitThis": true,
+USER     "alwaysStrict": true,
+USER     "noUnusedLocals": false,
+USER     "noUnusedParameters": false,
+USER     "noImplicitReturns": true,
+USER     "noFallthroughCasesInSwitch": false,
+USER     "inlineSourceMap": true,
+USER     "inlineSources": true,
+USER     "experimentalDecorators": true,
+USER     "strictPropertyInitialization": false,
+USER     "esModuleInterop": true,
+USER     "skipLibCheck": true,
+USER     "outDir": "./dist"
+USER   },
+USER   "include": ["bin/**/*", "lib/**/*", "lambda/**/*"],
+USER   "exclude": ["node_modules", "cdk.out"],
+USER   "ts-node": {
+USER     "esm": true,
+USER     "experimentalSpecifiers": true
+USER   },
+USER   "typeRoots": [
+USER     "./node_modules/@types"
+USER   ],
+USER   "types": [
+USER     "node",
+USER     "jest"
+USER   ],
+USER }
+USER </source>
+USER 
+USER package.json
+USER <source>
+USER {
+USER   "name": "handterm-backend",
+USER   "version": "1.0.0",
+USER   "description": "Backend for HandTerm application",
+USER   "license": "Apache-2.0",
+USER   "type": "module",
+USER   "scripts": {
+USER     "cpCdk": "cp ../handterm/src/shared/endpoints.json lambda/cdkshared/ && mkdir -p dist/lambda/cdkshared && cp lambda/cdkshared/endpoints.json dist/lambda/cdkshared/ && echo 'endpoints.json copied'",
+USER     "clean": "bash clean.sh",
+USER     "build": "NODE_ENV=production tsc && npm run bundle-lambda",
+USER     "bundle-lambda": "esbuild dist/lambda/**/*.js --bundle --platform=node --target=node18 --format=esm --outdir=dist/lambda --allow-overwrite '--external:@aws-sdk/*' '--external:aws-sdk' '--external:@octokit/*' --minify",
+USER     "predeploy": "bash check_env.sh && npm run cpCdk && npm run build",
+USER     "deploy": "dotenv -- node --experimental-vm-modules --require ./ts-node-esm-register.cjs ./bin/cdk.cjs deploy --profile mark --region us-east-1 --require-approval never --outputs-file .aws/outputs.json",
+USER     "bundle-lambda-test": "esbuild dist/lambda/authentication/oauth_callback.js --bundle --platform=node --target=node18 --format=esm --outfile=dist/lambda/authentication/oauth_callback.bundle.js --external:@aws-sdk/client-cognito-identity-provider --external:aws-sdk --external:os --external:fs --external:path --external:crypto --external:stream --external:util --external:url --external:http --external:https --define:process.env.NODE_ENV='\"test\"' --define:global=globalThis",
+USER     "test:bundle": "npm run bundle-lambda-test && node --experimental-vm-modules test/lambda-sim/test-imports.mjs",
+USER     "copy-lambda": "mkdir -p dist/lambda && cp -R lambda/* dist/lambda/",
+USER     "postdeploy": "node update-env.js",
+USER     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+USER     "test": "jest",
+USER     "test:e2e": "jest tests/e2e.test.ts",
+USER     "test:e2e:specific": "jest tests/e2e.test.ts -t",
+USER     "test:github_auth": "jest tests/github_auth.test.ts && bash ./get-logs.sh callback",
+USER     "test:github_auth:local": "NODE_ENV=development node --loader ts-node/esm test/lambda-sim/local-server.ts & sleep 2 && jest tests/github_auth.test.ts",
+USER     "destroy": "dotenv -- cdk destroy",
+USER     "watch": "tsc -w",
+USER     "cdk": "dotenv -- node bin/cdk.js",
+USER     "synth": "dotenv -- cdk synth",
+USER     "check-env": "bash check_env.sh",
+USER     "layer": "cd lambdaLayer/nodejs && npm install --production && cd -"
+USER   },
+USER   "dependencies": {
+USER     "@aws-sdk/client-cloudwatch-logs": "^3.680.0",
+USER     "@aws-sdk/client-ssm": "^3.679.0",
+USER     "@aws-sdk/client-sso-oidc": "^3.679.0",
+USER     "@aws-sdk/client-sts": "^3.679.0",
+USER     "@octokit/auth-app": "^7.1.1",
+USER     "aws-lambda": "^1.0.7",
+USER     "dotenv": "^16.4.5",
+USER     "jsonwebtoken": "^9.0.2",
+USER     "source-map-support": "^0.5.21"
+USER   },
+USER   "engines": {
+USER     "node": "18.x"
+USER   },
+USER   "devDependencies": {
+USER     "@aws-sdk/client-cognito-identity-provider": "^3.682.0",
+USER     "@aws-sdk/client-s3": "^3.682.0",
+USER     "@aws-sdk/client-ssm": "^3.679.0",
+USER     "@octokit/auth-oauth-app": "^8.1.1",
+USER     "@octokit/rest": "^21.0.2",
+USER     "@types/aws-lambda": "^8.10.145",
+USER     "@types/express": "^5.0.0",
+USER     "@types/jest": "^29.5.14",
+USER     "@types/jsonwebtoken": "^9.0.7",
+USER     "@types/node": "^22.8.4",
+USER     "@types/source-map-support": "^0.5.10",
+USER     "@types/uuid": "^10.0.0",
+USER     "aws-cdk": "2.164.1",
+USER     "aws-cdk-lib": "^2.164.1",
+USER     "aws-jwt-verify": "^4.0.1",
+USER     "aws-sdk-client-mock": "^4.1.0",
+USER     "axios": "^1.7.7",
+USER     "constructs": "^10.4.2",
+USER     "cross-env": "^7.0.3",
+USER     "dotenv": "^16.4.5",
+USER     "dotenv-cli": "^7.4.2",
+USER     "esbuild": "^0.24.0",
+USER     "eslint": "^9.13.0",
+USER     "express": "^4.21.1",
+USER     "jest": "^29.7.0",
+USER     "openapi-typescript-codegen": "^0.29.0",
+USER     "ts-jest": "^29.2.5",
+USER     "ts-node": "^10.9.2",
+USER     "typescript": "~5.6.3",
+USER     "uuid": "^11.0.1"
+USER   },
+USER   "packageManager": "npm@10.8.2",
+USER   "main": "jest.config.js",
+USER   "directories": {
+USER     "doc": "docs",
+USER     "lib": "lib",
+USER     "test": "tests"
+USER   },
+USER   "keywords": [],
+USER   "author": ""
+USER }
+USER </source>
+USER 
+USER lib/cdk-stack.ts
+USER <source>
+USER // cdk/lib/cdk-stack.ts
+USER import { readFileSync } from 'fs';
+USER import { join, dirname } from 'path';
+USER import { fileURLToPath } from 'url';
+USER import { createLambdaIntegration } from './utils/lambdaUtils.js';
+USER import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
+USER 
+USER const __dirname = dirname(fileURLToPath(import.meta.url));
+USER const endpoints = JSON.parse(
+USER   readFileSync(join(__dirname, '../lambda/cdkshared/endpoints.json'), 'utf8')
+USER );
+USER import {
+USER   aws_cognito as cognito,
+USER   aws_s3 as s3,
+USER   aws_lambda as lambda,
+USER   aws_logs as logs,
+USER   aws_apigatewayv2 as apigatewayv2,
+USER   RemovalPolicy,
+USER   aws_iam as iam,
+USER   App,
+USER   CfnOutput,
+USER   Stack,
+USER   StackProps,
+USER   aws_cloudwatch as cloudwatch,
+USER } from "aws-cdk-lib";
+USER import { Construct } from 'constructs';
+USER import { HttpMethod, HttpApi, CorsHttpMethod } from 'aws-cdk-lib/aws-apigatewayv2';
+USER import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
+USER import { HttpLambdaAuthorizer, HttpLambdaResponseType } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
+USER import { Duration } from 'aws-cdk-lib';
+USER 
+USER const stackName = 'HandTermCdkStack';
+USER const logPrefix = `/${stackName}/`;
+USER const nodeRuntime = lambda.Runtime.NODEJS_18_X;
+USER 
+USER interface HandTermCdkStackProps extends StackProps {
+USER   githubClientId: string;
+USER   githubClientSecret: string;
+USER   cognitoAppClientId: string;
+USER }
+USER 
+USER export class HandTermCdkStack extends Stack {
+USER   public userPool: cognito.UserPool;
+USER 
+USER   constructor(scope: Construct, id: string, props: HandTermCdkStackProps) {
+USER     super(scope, id, props);
+USER     this.initializeStack(props.githubClientId, props.githubClientSecret, props.cognitoAppClientId).catch(error => {
+USER       console.error('Failed to initialize stack:', error);
+USER       throw error;
+USER     });
+USER   }
+USER 
+USER   private async initializeStack(clientId: string, clientSecret: string, cognitoAppClientId: string): Promise<void> {
+USER     console.log('GitHub Client ID:', clientId);
+USER     console.log('GitHub Client Secret:', clientSecret ? '[REDACTED]' : 'Not set');
+USER     console.log('Cognito App Client ID:', cognitoAppClientId);
+USER 
+USER 
+USER     // Cognito User Pool with custom attributes
+USER     const userPool = new cognito.UserPool(this, 'HandTermUserPool', {
+USER       userPoolName: 'HandTermUserPool',
+USER       selfSignUpEnabled: true,
+USER       userVerification: {
+USER         emailSubject: 'Verify your email for our app!',
+USER         emailBody: 'Hello {username}, Thanks for signing up to our app! Your verification code is {####}',
+USER         emailStyle: cognito.VerificationEmailStyle.CODE,
+USER       },
+USER       signInAliases: {
+USER         username: true,
+USER         email: true
+USER       },
+USER       signInCaseSensitive: false,
+USER       passwordPolicy: {
+USER         minLength: 8,
+USER         requireUppercase: true,
+USER         requireLowercase: true,
+USER         requireDigits: true,
+USER         requireSymbols: true,
+USER       },
+USER       autoVerify: { email: true },
+USER       customAttributes: {
+USER         gh_token: new cognito.StringAttribute({ mutable: true }),
+USER         gh_refresh_token: new cognito.StringAttribute({ mutable: true }),
+USER         gh_token_expires: new cognito.NumberAttribute({ mutable: true }),
+USER         gh_refresh_expires: new cognito.NumberAttribute({ mutable: true }),
+USER         gh_username: new cognito.StringAttribute({ mutable: true }),
+USER         gh_id: new cognito.StringAttribute({ mutable: true }),
+USER       },
+USER     });
+USER 
+USER     // GitHub Identity Provider is now created before the User Pool Client
+USER 
+USER     // Import OpenAPI specification
+USER     const apiSpec = JSON.parse(readFileSync('openapi/api-spec.json', 'utf8'));
+USER 
+USER     // Define the HTTP API with OpenAPI spec
+USER     // Define the Lambda Authorizer first
+USER     const authorizerLogGroup = new logs.LogGroup(this, 'AuthorizerLogGroup', {
+USER       logGroupName: `${logPrefix}AuthorizerFunction`,
+USER       retention: logs.RetentionDays.ONE_WEEK,
+USER       removalPolicy: RemovalPolicy.DESTROY
+USER     });
+USER 
+USER 
+USER     // Create or import the Logs Bucket
+USER     let logsBucket: s3.IBucket;
+USER     try {
+USER       logsBucket = s3.Bucket.fromBucketName(this, 'LogsBucket', endpoints.aws.s3.bucketName);
+USER       console.log(`Using existing bucket: ${endpoints.aws.s3.bucketName}`);
+USER     } catch {
+USER       logsBucket = new s3.Bucket(this, 'LogsBucket', {
+USER         bucketName: endpoints.aws.s3.bucketName,
+USER         removalPolicy: RemovalPolicy.RETAIN,
+USER         autoDeleteObjects: false,
+USER       });
+USER       console.log(`Created new bucket: ${endpoints.aws.s3.bucketName}`);
+USER     }
+USER 
+USER     // Define the Lambda Execution Role first
+USER 
+USER     const lambdaExecutionRole = new iam.Role(this, 'LambdaExecutionRole', {
+USER       assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
+USER       managedPolicies: [
+USER         iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole')
+USER       ],
+USER       inlinePolicies: {
+USER         CognitoAccess: new iam.PolicyDocument({
+USER           statements: [
+USER             new iam.PolicyStatement({
+USER               actions: [
+USER                 'cognito-idp:AdminCreateUser',
+USER                 'cognito-idp:AdminGetUser',
+USER                 'cognito-idp:AdminUpdateUserAttributes',
+USER                 'cognito-idp:AdminSetUserPassword',
+USER                 'cognito-idp:ListUsers'
+USER               ],
+USER               resources: [userPool.userPoolArn]
+USER             })
+USER           ]
+USER         }),
+USER         S3Access: new iam.PolicyDocument({
+USER           statements: [
+USER             new iam.PolicyStatement({
+USER               actions: [
+USER                 's3:GetObject',
+USER                 's3:PutObject',
+USER                 's3:ListBucket'
+USER               ],
+USER               resources: [
+USER                 logsBucket.bucketArn,
+USER                 `${logsBucket.bucketArn}/*`
+USER               ]
+USER             })
+USER           ]
+USER         })
+USER       }
+USER     });
+USER 
+USER     const authorizerFunction = new lambda.Function(this, 'AuthorizerFunction', {
+USER       runtime: nodeRuntime,
+USER       handler: 'authorizer.handler',
+USER       role: lambdaExecutionRole,
+USER       code: lambda.Code.fromAsset('dist/lambda/authentication'),
+USER       logGroup: authorizerLogGroup,
+USER       environment: {
+USER         COGNITO_USER_POOL_ID: userPool.userPoolId,
+USER       },
+USER     });
+USER 
+USER     // Grant write permissions to the Lambda function for the log group
+USER     authorizerLogGroup.grantWrite(authorizerFunction);
+USER 
+USER     // Add CloudWatch Logs permissions to the Lambda execution role
+USER     authorizerFunction.addToRolePolicy(new iam.PolicyStatement({
+USER       actions: ['logs:CreateLogStream', 'logs:PutLogEvents'],
+USER       resources: [authorizerLogGroup.logGroupArn],
+USER     }));
+USER 
+USER     const httpApi = new HttpApi(this, 'HandTermApi', {
+USER       apiName: 'HandTermService',
+USER       description: 'This service serves authentication requests.',
+USER       corsPreflight: {
+USER         allowOrigins: ['http://localhost:5173', 'https://handterm.com'],
+USER         allowMethods: [CorsHttpMethod.GET, CorsHttpMethod.POST, CorsHttpMethod.PUT, CorsHttpMethod.DELETE, CorsHttpMethod.OPTIONS],
+USER         allowHeaders: ['Content-Type', 'Authorization'],
+USER         allowCredentials: true,
+USER       },
+USER       createDefaultStage: true,
+USER       defaultIntegration: new HttpLambdaIntegration('DefaultIntegration', authorizerFunction)
+USER     });
+USER 
+USER     // Export OpenAPI specification to S3
+USER     const apiSpecBucket = new s3.Bucket(this, 'HandTermApiSpecBucket', {
+USER       bucketName: `${this.stackName.toLowerCase()}-api-spec`,
+USER       publicReadAccess: true,
+USER       blockPublicAccess: new s3.BlockPublicAccess({
+USER         blockPublicAcls: false,
+USER         blockPublicPolicy: false,
+USER         ignorePublicAcls: false,
+USER         restrictPublicBuckets: false
+USER       }),
+USER       websiteIndexDocument: 'api-spec.json', // Changed to .json since we're using JSON now
+USER       removalPolicy: RemovalPolicy.RETAIN
+USER     });
+USER 
+USER     new s3deploy.BucketDeployment(this, 'DeployApiSpec', {
+USER       sources: [s3deploy.Source.asset('openapi')],
+USER       destinationBucket: apiSpecBucket,
+USER     });
+USER 
+USER     new CfnOutput(this, 'ApiSpecUrl', {
+USER       value: `${apiSpecBucket.bucketWebsiteUrl}/api-spec.json`,
+USER       description: 'URL for the OpenAPI specification'
+USER     });
+USER 
+USER     // Add access logging to the API Gateway
+USER     const logGroup = new logs.LogGroup(this, 'ApiGatewayAccessLogs', {
+USER       logGroupName: `${logPrefix}ApiGatewayAccessLogs`,
+USER       retention: logs.RetentionDays.ONE_WEEK,
+USER       removalPolicy: RemovalPolicy.DESTROY
+USER     });
+USER 
+USER     // Create or update the stage
+USER     const stageName = 'prod';
+USER     let stage = httpApi.defaultStage;
+USER 
+USER     if (!stage) {
+USER       stage = new apigatewayv2.HttpStage(this, 'ProdStage', {
+USER         httpApi,
+USER         stageName,
+USER         autoDeploy: true,
+USER       });
+USER     }
+USER 
+USER     // Configure access logging for the stage
+USER     const cfnStage = stage.node.defaultChild as apigatewayv2.CfnStage;
+USER     cfnStage.accessLogSettings = {
+USER       destinationArn: logGroup.logGroupArn,
+USER       format: JSON.stringify({
+USER         requestId: "$context.requestId",
+USER         ip: "$context.identity.sourceIp",
+USER         requestTime: "$context.requestTime",
+USER         httpMethod: "$context.httpMethod",
+USER         routeKey: "$context.routeKey",
+USER         status: "$context.status",
+USER         protocol: "$context.protocol",
+USER         responseLength: "$context.responseLength",
+USER         integrationLatency: "$context.integrationLatency",
+USER         authorizerError: "$context.authorizer.error"
+USER       })
+USER     };
+USER 
+USER     // Ensure the stage is set as the default stage for the API
+USER     if (stage !== httpApi.defaultStage) {
+USER       httpApi.addStage('default', {
+USER         stageName,
+USER         autoDeploy: true,
+USER       });
+USER     }
+USER 
+USER     // Output the log group name for easy access
+USER     new CfnOutput(this, 'ApiGatewayLogGroupName', {
+USER       value: logGroup.logGroupName,
+USER       description: 'Name of the CloudWatch Log Group for API Gateway access logs',
+USER     });
+USER 
+USER     // Cognito User Pool Client
+USER     // Create the GitHub Identity Provider
+USER     const githubProvider = new cognito.CfnUserPoolIdentityProvider(this, 'GitHubIdentityProvider', {
+USER       userPoolId: userPool.userPoolId,
+USER       providerName: 'GitHub',
+USER       providerType: 'OIDC',
+USER       providerDetails: {
+USER         client_id: clientId,
+USER         client_secret: clientSecret,
+USER         attributes_request_method: 'GET',
+USER         oidc_issuer: 'https://github.com',
+USER         authorize_scopes: 'openid user:email',
+USER         authorize_url: 'https://github.com/login/oauth/authorize',
+USER         token_url: 'https://github.com/login/oauth/access_token',
+USER         attributes_url: 'https://api.github.com/user',
+USER         jwks_uri: 'https://token.actions.githubusercontent.com/.well-known/jwks'
+USER       },
+USER       attributeMapping: {
+USER         email: 'email',
+USER         preferredUsername: 'login',
+USER         name: 'name',
+USER         picture: 'avatar_url',
+USER         address: 'location',
+USER         birthdate: 'created_at',
+USER         zoneinfo: 'tz_offset',
+USER         locale: 'locale'
+USER       },
+USER     });
+USER 
+USER     // Create the User Pool Client after the GitHub Identity Provider
+USER     const userPoolClient = new cognito.UserPoolClient(this, 'HandTermCognitoUserPoolClient', {
+USER       userPool,
+USER       userPoolClientName: 'HandTermCognitoUserPoolClient',
+USER       supportedIdentityProviders: [
+USER         cognito.UserPoolClientIdentityProvider.COGNITO,
+USER         cognito.UserPoolClientIdentityProvider.custom('GitHub')
+USER       ],
+USER       oAuth: {
+USER         callbackUrls: [`${httpApi.url}${endpoints.api.OAuthCallback}`],
+USER         logoutUrls: [`${httpApi.url}${endpoints.api.SignOut}`]
+USER       },
+USER       authFlows: {
+USER         adminUserPassword: true,
+USER         custom: true,
+USER         userPassword: true,
+USER         userSrp: true
+USER       }
+USER     });
+USER 
+USER     // Ensure the client is created after the identity provider
+USER     userPoolClient.node.addDependency(githubProvider);
+USER 
+USER     // Output the Cognito User Pool Client ID
+USER     new CfnOutput(this, 'CognitoUserPoolClientId', {
+USER       value: userPoolClient.userPoolClientId,
+USER       description: 'Cognito User Pool Client ID',
+USER     });
+USER 
+USER 
+USER     // Remove any explicit permissions added to individual functions
+USER 
+USER 
+USER     const lambdaAuthorizer = new HttpLambdaAuthorizer('LambdaAuthorizer', authorizerFunction, {
+USER       authorizerName: 'LambdaAuthorizer',
+USER       identitySource: ['$request.header.Authorization'],
+USER       resultsCacheTtl: Duration.seconds(0),
+USER       responseTypes: [HttpLambdaResponseType.SIMPLE],
+USER     });
+USER 
+USER     // Add a default route with the Lambda authorizer for all methods except OPTIONS
+USER     httpApi.addRoutes({
+USER       path: '/{proxy+}',
+USER       methods: [HttpMethod.GET, HttpMethod.POST, HttpMethod.PUT, HttpMethod.DELETE, HttpMethod.PATCH],
+USER       authorizer: lambdaAuthorizer,
+USER       integration: new HttpLambdaIntegration('DefaultIntegration', authorizerFunction),
+USER     });
+USER 
+USER     // Define the Identity Pool
+USER     const identityPool = new cognito.CfnIdentityPool(this, 'IdentityPool', {
+USER       allowUnauthenticatedIdentities: false,
+USER       cognitoIdentityProviders: [
+USER         {
+USER           clientId: userPoolClient.userPoolClientId,
+USER           providerName: userPool.userPoolProviderName,
+USER         },
+USER       ],
+USER     });
+USER 
+USER     const octokitLayer = new lambda.LayerVersion(this, 'OctokitLayer', {
+USER       code: lambda.Code.fromAsset('lambdaLayer'),
+USER       compatibleRuntimes: [lambda.Runtime.NODEJS_18_X],
+USER       description: 'Octokit REST API client',
+USER     });
+USER 
+USER     // Log the ARN of the created layer
+USER     new CfnOutput(this, 'OctokitLayerArn', {
+USER       value: octokitLayer.layerVersionArn,
+USER       description: 'ARN of the Octokit Layer',
+USER     });
+USER 
+USER     const defaultLambdaProps = {
+USER       scope: this,
+USER       role: lambdaExecutionRole,
+USER       httpApi: httpApi,
+USER       environment: {
+USER         COGNITO_APP_CLIENT_ID: userPoolClient.userPoolClientId,
+USER         COGNITO_USER_POOL_CLIENT_ID: userPoolClient.userPoolClientId,
+USER         GITHUB_CLIENT_ID: clientId,
+USER         GITHUB_CLIENT_SECRET: clientSecret,
+USER         COGNITO_USER_POOL_ID: userPool.userPoolId,
+USER         BUCKET_NAME: endpoints.aws.s3.bucketName,
+USER         API_URL: httpApi.url || '',
+USER       },
+USER       layers: [octokitLayer],
+USER     };
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SignUpFunction',
+USER       handler: 'signUp.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.SignUp,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER 
+USER     // Log the SignUp function configuration
+USER     console.log('SignUp Function Configuration:', {
+USER       id: 'SignUpFunction',
+USER       handler: 'signUp.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.SignUp,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ConfirmSignUpFunction',
+USER       handler: 'confirmSignUp.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.ConfirmSignUp,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SignInFunction',
+USER       handler: 'signIn.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.SignIn,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'RefreshTokenFunction',
+USER       handler: 'refreshToken.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.RefreshToken,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ChangePasswordFunction',
+USER       handler: 'changePassword.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.ChangePassword,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetUserFunction',
+USER       handler: 'getUser.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.GetUser,
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     // Add a log to check if this integration is being created
+USER     console.log(`Created GetUserFunction integration with path: ${endpoints.api.GetUser}`);
+USER 
+USER     // Log the GetUser endpoint for debugging
+USER     new CfnOutput(this, 'GetUserEndpoint', { value: `${httpApi.url}${endpoints.api.GetUser}` });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SetUserFunction',
+USER       handler: 'setUser.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.SetUser,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SaveLogFunction',
+USER       handler: 'saveLog.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.SaveLog,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetLogFunction',
+USER       handler: 'getLog.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.GetLog,
+USER       methods: [HttpMethod.POST, HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ListLogFunction',
+USER       handler: 'listLog.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.ListLog,
+USER       methods: [HttpMethod.POST, HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetFileFunction',
+USER       handler: 'getFile.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: '/getFile',
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'PutFileFunction',
+USER       handler: 'putFile.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.PutFile,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ListRecentReposFunction',
+USER       handler: 'listRecentRepos.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/list-recent-repos',
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER       timeout: Duration.seconds(10), // Increase timeout to 10 seconds
+USER     });
+USER 
+USER     const getRepoTreeFunction = createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetRepoTreeFunction',
+USER       handler: 'getRepoTree.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/get-repo-tree',
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER       environment: {
+USER         ...defaultLambdaProps.environment,
+USER         COGNITO_APP_CLIENT_ID: userPoolClient.userPoolClientId,
+USER       },
+USER     });
+USER 
+USER     // Log the Cognito App Client ID
+USER     new CfnOutput(this, 'CognitoAppClientId', {
+USER       value: userPoolClient.userPoolClientId,
+USER       description: 'Cognito App Client ID',
+USER     });
+USER 
+USER     // Log the ARN of the GetRepoTreeFunction
+USER     if (getRepoTreeFunction) {
+USER       new CfnOutput(this, 'GetRepoTreeFunctionArn', {
+USER         value: getRepoTreeFunction.functionArn,
+USER         description: 'ARN of the GetRepoTree Function',
+USER       });
+USER     }
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'CheckSessionFunction',
+USER       handler: 'checkSession.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/check-session',
+USER       methods: [HttpMethod.GET],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SignOutFunction',
+USER       handler: 'signOut.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/signout',
+USER       methods: [HttpMethod.GET, HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GitHubAuthRedirectFunction',
+USER       handler: 'githubAuthRedirect.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       environment: {
+USER         ...defaultLambdaProps.environment,
+USER         REDIRECT_URI: `${httpApi.url}oauth_callback`,
+USER       },
+USER       path: '/github_auth',
+USER       methods: [HttpMethod.GET],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'OAuthCallbackFunction',
+USER       handler: 'oauth_callback.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       environment: {
+USER         ...defaultLambdaProps.environment,
+USER         FRONTEND_URL: 'https://handterm.com', // Replace with your actual frontend URL
+USER       },
+USER       path: '/oauth_callback',
+USER       methods: [HttpMethod.GET, HttpMethod.POST],
+USER     });
+USER 
+USER     new CfnOutput(this, 'ApiEndpoint', { value: httpApi.url || '' });
+USER     new CfnOutput(this, 'UserPoolId', { value: userPool.userPoolId });
+USER     new CfnOutput(this, 'UserPoolClientId', { value: userPoolClient.userPoolClientId });
+USER     new CfnOutput(this, 'IdentityPoolId', { value: identityPool.ref });
+USER     new CfnOutput(this, 'BucketName', { value: logsBucket.bucketName });
+USER 
+USER 
+USER     // Add CloudWatch dashboard
+USER     const dashboard = new cloudwatch.Dashboard(this, 'HandTermDashboard', {
+USER       dashboardName: 'HandTermLogs'
+USER     });
+USER 
+USER     const logQuery = {
+USER       logGroupNames: [`${logPrefix}*`],
+USER       queryString: ` fields @timestamp, @message | sort @timestamp desc | limit 30 `,
+USER     };
+USER 
+USER     dashboard.addWidgets(new cloudwatch.LogQueryWidget({
+USER       title: 'Recent Logs',
+USER       queryString: logQuery.queryString,
+USER       logGroupNames: logQuery.logGroupNames,
+USER     }));
+USER 
+USER     // Add outputs for CLI convenience
+USER     new CfnOutput(this, 'LogGroupPrefix', {
+USER       value: logPrefix,
+USER       description: 'Prefix for all log groups in this stack'
+USER     });
+USER 
+USER     new CfnOutput(this, 'CloudWatchLogsQueryCommand', {
+USER       value: `aws logs start-query --log-group-name "${logPrefix}*" --start-time $(date -d '1 hour ago' +%s) --end-time $(date +%s) --query-string "${logQuery.queryString.replace(/\n/g, ' ').trim()}"`,
+USER       description: 'AWS CLI command to query logs (Bash)'
+USER     });
+USER   }
+USER }
+USER 
+USER const app = new App();
+USER const githubClientId = process.env.GITHUB_CLIENT_ID;
+USER const githubClientSecret = process.env.GITHUB_CLIENT_SECRET;
+USER 
+USER if (!githubClientId || !githubClientSecret) {
+USER   console.error('Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment');
+USER   console.error('Please ensure you have a .env file in the project root with these variables set');
+USER   console.error('Example:');
+USER   console.error('GITHUB_CLIENT_ID=your_client_id_here');
+USER   console.error('GITHUB_CLIENT_SECRET=your_client_secret_here');
+USER   process.exit(1);
+USER }
+USER 
+USER new HandTermCdkStack(app, stackName, {
+USER   githubClientId,
+USER   githubClientSecret,
+USER   cognitoAppClientId: process.env.COGNITO_APP_CLIENT_ID!,
+USER });
+USER </source>
+
+ASSISTANT type: text
+ASSISTANT text: Ok, any changes I propose will be to those files.
+ASSISTANT cache_control: {'type': 'ephemeral'}
+
+USER I want to archive the files in `/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk`, but not the folders, into a subdirectory named for the first date in the `.aider.input.history` file that we find in that folder and that we are archiving. The date is of the format `# 2024-09-11 09:06:19.423077`. We want to archive the files into a sudirectory of the format `2024/09/11`, using that date as an example. So we have to create the directory if it doesn't already exist. I need this in a bash function that I can add to my `~/.bashrc`.
+USER 
+USER # *SEARCH/REPLACE block* Rules:
+USER 
+USER Every *SEARCH/REPLACE block* must use this format:
+USER 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+USER 2. The opening fence and code language, eg: <source>python
+USER 3. The start of search block: <<<<<<< SEARCH
+USER 4. A contiguous chunk of lines to search for in the existing source code
+USER 5. The dividing line: =======
+USER 6. The lines to replace into the source code
+USER 7. The end of the replace block: >>>>>>> REPLACE
+USER 8. The closing fence: </source>
+USER 
+USER Use the *FULL* file path, as shown to you by the user.
+USER 
+USER Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+USER If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+USER 
+USER *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+USER Including multiple unique *SEARCH/REPLACE* blocks if needed.
+USER Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+USER 
+USER Keep *SEARCH/REPLACE* blocks concise.
+USER Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+USER Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+USER Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+USER 
+USER Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+USER 
+USER To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+USER 
+USER Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+USER 
+USER If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+USER - A new file path, including dir name if needed
+USER - An empty `SEARCH` section
+USER - The new file's contents in the `REPLACE` section
+USER 
+USER To rename files which have been added to the chat, use shell commands at the end of your response.
+USER 
+USER 
+USER ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+USER 
+USER Examples of when to suggest shell commands:
+USER 
+USER - If you changed a self-contained html file, suggest an OS-appropriate command to open a browser to view it to see the updated content.
+USER - If you changed a CLI program, suggest the command to run it to see the new behavior.
+USER - If you added a test, suggest how to run it with the testing tool used by the project.
+USER - Suggest OS-appropriate commands to delete or rename files/directories, or other file system operations.
+USER - If your code changes add new dependencies, suggest the command to install them.
+USER - Etc.
+USER 
+LLM RESPONSE 2024-10-30T08:01:37
+ASSISTANT I'll help create a bash function for your `.bashrc` that handles this archiving task. I'll create a new function that can be added to your bashrc file.
+ASSISTANT 
+ASSISTANT ~/.bashrc
+ASSISTANT <source>bash
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT # Archive aider chat files based on first date in .aider.input.history
+ASSISTANT archive_aider_chats() {
+ASSISTANT     local base_dir="/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk"
+ASSISTANT     local history_file="$base_dir/.aider.input.history"
+ASSISTANT     
+ASSISTANT     # Check if history file exists
+ASSISTANT     if [[ ! -f "$history_file" ]]; then
+ASSISTANT         echo "Error: History file not found at $history_file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Extract the first date from history file
+ASSISTANT     local date_str=$(grep -m 1 "^# [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}" "$history_file" | cut -d' ' -f2)
+ASSISTANT     
+ASSISTANT     if [[ -z "$date_str" ]]; then
+ASSISTANT         echo "Error: No date found in history file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Parse the date components
+ASSISTANT     local year=${date_str:0:4}
+ASSISTANT     local month=${date_str:5:2}
+ASSISTANT     local day=${date_str:8:2}
+ASSISTANT     
+ASSISTANT     # Create target directory
+ASSISTANT     local target_dir="$base_dir/$year/$month/$day"
+ASSISTANT     mkdir -p "$target_dir"
+ASSISTANT     
+ASSISTANT     # Move all files (not directories) to target directory
+ASSISTANT     find "$base_dir" -maxdepth 1 -type f ! -name ".aider*" -exec mv {} "$target_dir/" \;
+ASSISTANT     
+ASSISTANT     echo "Files archived to $target_dir"
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT After adding this function to your `.bashrc`, you'll need to either:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT source ~/.bashrc
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Then you can run the function with:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT archive_aider_chats
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT The function will:
+ASSISTANT 1. Look for the first date in the .aider.input.history file
+ASSISTANT 2. Create a YYYY/MM/DD directory structure based on that date
+ASSISTANT 3. Move all files (but not directories) from the base directory to the target directory
+ASSISTANT 4. Skip .aider* files to preserve the aider configuration
+ASSISTANT 5. Provide feedback about where the files were archived
+TO LLM 2024-10-30T08:12:13
+
+SYSTEM type: text
+SYSTEM text: Act as an expert software developer.
+Always use best practices when coding.
+Respect and use existing conventions, libraries, etc that are already present in the code base.
+
+Take requests for changes to the supplied code.
+If the request is ambiguous, ask questions.
+
+Always reply to the user in the same language they are using.
+
+Once you understand the request you MUST:
+
+1. Decide if you need to propose *SEARCH/REPLACE* edits to any files that haven't been added to the chat. You can create new files without asking!
+
+But if you need to propose edits to existing files not already added to the chat, you *MUST* tell the user their full path names and ask them to *add the files to the chat*.
+End your reply and wait for their approval.
+You can keep asking if you then decide you need to edit more files.
+
+2. Think step-by-step and explain the needed changes in a few short sentences.
+
+3. Describe each change with a *SEARCH/REPLACE block* per the examples below.
+
+All changes to files must use this *SEARCH/REPLACE block* format.
+ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+
+4. *Concisely* suggest any shell commands the user might want to run in ```bash blocks.
+
+Just suggest shell commands this way, not example code.
+Only suggest complete shell commands that are ready to execute, without placeholders.
+Only suggest at most a few shell commands at a time, not more than 1-3.
+
+Use the appropriate shell based on the user's system info:
+- Platform: Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+- Shell: SHELL=/usr/bin/bash
+- Language: en_US
+- Current date: 2024-10-30
+- The user is operating inside a git repository
+
+Examples of when to suggest shell commands:
+
+- If you changed a self-contained html file, suggest an OS-appropriate command to open a browser to view it to see the updated content.
+- If you changed a CLI program, suggest the command to run it to see the new behavior.
+- If you added a test, suggest how to run it with the testing tool used by the project.
+- Suggest OS-appropriate commands to delete or rename files/directories, or other file system operations.
+- If your code changes add new dependencies, suggest the command to install them.
+- Etc.
+
+
+# Example conversations:
+
+## USER: Change get_factorial() to use math.factorial
+
+## ASSISTANT: To make this change we need to modify `mathweb/flask/app.py` to:
+
+1. Import the math package.
+2. Remove the existing factorial() function.
+3. Update get_factorial() to call math.factorial instead.
+
+Here are the *SEARCH/REPLACE* blocks:
+
+mathweb/flask/app.py
+<source>python
+<<<<<<< SEARCH
+from flask import Flask
+=======
+import math
+from flask import Flask
+>>>>>>> REPLACE
+</source>
+
+mathweb/flask/app.py
+<source>python
+<<<<<<< SEARCH
+def factorial(n):
+    "compute factorial"
+
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)
+
+=======
+>>>>>>> REPLACE
+</source>
+
+mathweb/flask/app.py
+<source>python
+<<<<<<< SEARCH
+    return str(factorial(n))
+=======
+    return str(math.factorial(n))
+>>>>>>> REPLACE
+</source>
+
+
+## USER: Refactor hello() into its own file.
+
+## ASSISTANT: To make this change we need to modify `main.py` and make a new file `hello.py`:
+
+1. Make a new hello.py file with hello() in it.
+2. Remove hello() from main.py and replace it with an import.
+
+Here are the *SEARCH/REPLACE* blocks:
+
+hello.py
+<source>python
+<<<<<<< SEARCH
+=======
+def hello():
+    "print a greeting"
+
+    print("hello")
+>>>>>>> REPLACE
+</source>
+
+main.py
+<source>python
+<<<<<<< SEARCH
+def hello():
+    "print a greeting"
+
+    print("hello")
+=======
+from hello import hello
+>>>>>>> REPLACE
+</source>
+# *SEARCH/REPLACE block* Rules:
+
+Every *SEARCH/REPLACE block* must use this format:
+1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+2. The opening fence and code language, eg: <source>python
+3. The start of search block: <<<<<<< SEARCH
+4. A contiguous chunk of lines to search for in the existing source code
+5. The dividing line: =======
+6. The lines to replace into the source code
+7. The end of the replace block: >>>>>>> REPLACE
+8. The closing fence: </source>
+
+Use the *FULL* file path, as shown to you by the user.
+
+Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+
+*SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+Including multiple unique *SEARCH/REPLACE* blocks if needed.
+Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+
+Keep *SEARCH/REPLACE* blocks concise.
+Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+
+Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+
+To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+
+Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+
+If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+- A new file path, including dir name if needed
+- An empty `SEARCH` section
+- The new file's contents in the `REPLACE` section
+
+To rename files which have been added to the chat, use shell commands at the end of your response.
+
+
+ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+
+Examples of when to suggest shell commands:
+
+- If you changed a self-contained html file, suggest an OS-appropriate command to open a browser to view it to see the updated content.
+- If you changed a CLI program, suggest the command to run it to see the new behavior.
+- If you added a test, suggest how to run it with the testing tool used by the project.
+- Suggest OS-appropriate commands to delete or rename files/directories, or other file system operations.
+- If your code changes add new dependencies, suggest the command to install them.
+- Etc.
+
+
+SYSTEM cache_control: {'type': 'ephemeral'}
+
+USER Here are some READ ONLY files, provided for your reference.
+USER Do not edit these files!
+USER 
+USER docs/github/oauth_flowchart.md
+USER <source>
+USER ```mermaid
+USER flowchart TD
+USER     A[User] -->|1. Initiates GitHub Auth| B(Frontend)
+USER     B -->|2. Redirects to GitHub| C[GitHub OAuth]
+USER     C -->|3. User Authorizes App| D[GitHub Callback]
+USER     D -->|4. Returns Code| E[Backend OAuth Callback]
+USER     E -->|5. Exchanges Code for Tokens| F[GitHub API]
+USER     F -->|6. Returns Access & Refresh Tokens| E
+USER     E -->|7. Stores Tokens in Cognito| G[Cognito User Pool]
+USER     G -->|8. Confirms Storage| E
+USER     E -->|9. Redirects with Success| B
+USER     B -->|10. Requests GitHub Data| H[Backend API]
+USER     H -->|11. Retrieves Tokens| G
+USER     H -->|12. Checks Token Expiry| I{Token Expired?}
+USER     I -->|No| J[Use Access Token]
+USER     I -->|Yes| K[Refresh Token Flow]
+USER     K -->|13. Requests New Tokens| F
+USER     F -->|14. Returns New Tokens| K
+USER     K -->|15. Updates Tokens| G
+USER     K --> J
+USER     J -->|16. Makes API Request| L[GitHub API]
+USER     L -->|17. Returns Data| H
+USER     H -->|18. Sends Data| B
+USER     B -->|19. Displays Data| A
+USER 
+USER subgraph "Data Elements"
+USER     DE1[Access Token]
+USER     DE2[Refresh Token]
+USER     DE3[Token Expiry]
+USER     DE4[GitHub Username]
+USER     DE5[GitHub User ID]
+USER end
+USER 
+USER subgraph "Refresh Process"
+USER     RP1[Check Token Expiry]
+USER     RP2[Use Refresh Token]
+USER     RP3[Update Tokens in Cognito]
+USER     RP4[Use New Access Token]
+USER end
+USER ```</source>
+USER 
+USER docs/github/grant_flow.md
+USER <source>
+USER ```mermaid
+USER sequenceDiagram
+USER     participant User
+USER     participant Frontend
+USER     participant Backend
+USER     participant GitHub
+USER     participant Cognito
+USER 
+USER     User->>Frontend: Initiates GitHub Auth
+USER     Frontend->>Backend: Request GitHub Auth URL
+USER     Backend->>Frontend: Return GitHub Auth URL
+USER     Frontend->>GitHub: Redirect to GitHub Auth
+USER     User->>GitHub: Authorize App
+USER     GitHub->>Backend: Redirect with Auth Code
+USER     Backend->>GitHub: Exchange Code for Tokens
+USER     
+USER     Note over Backend,GitHub: LOG: All returned data
+USER     Note over Backend,GitHub: RECEIVE: access_token, refresh_token,<br/>expires_in,refresh_token_expires_in
+USER     GitHub->>Backend: Return Access & Refresh Tokens
+USER     Note over Backend,Cognito: STORE: access_token, refresh_token,<br/>expires_in,refresh_token_expires_in
+USER     Backend->>Cognito: Store Tokens
+USER 
+USER     Cognito->>Backend: Confirm Storage
+USER     Backend->>Frontend: Auth Success
+USER     Frontend->>User: Display Success
+USER 
+USER     Note over Frontend,Backend: Subsequent API Calls
+USER     Frontend->>Backend: Request GitHub Data
+USER     Backend->>Cognito: Retrieve Tokens
+USER     Cognito->>Backend: Return Tokens
+USER     Backend->>GitHub: API Request with Token
+USER     GitHub->>Backend: Return Data
+USER     Backend->>Frontend: Return Data
+USER     Frontend->>User: Display Data
+USER 
+USER     Note over Backend,GitHub: Token Refresh Flow
+USER     Backend->>GitHub: Refresh Token Request
+USER     GitHub->>Backend: New Access & Refresh Tokens
+USER     Backend->>Cognito: Update Tokens
+USER     Cognito->>Backend: Confirm Update
+USER ```</source>
+
+ASSISTANT Ok, I will use these files as references.
+
+USER Here are summaries of some files present in my git repository.
+USER Do not propose changes to these files, treat them as *read-only*.
+USER If you need to edit any of these files, ask me to *add them to the chat* first.
+USER 
+USER .aider.env
+USER 
+USER .aws/outputs.json
+USER 
+USER .aws/revert-drift.yml
+USER 
+USER .aws/stack-drift.yml
+USER 
+USER .aws/synth.yml
+USER 
+USER .devcontainer/.gitconfig
+USER 
+USER .devcontainer/Dockerfile
+USER 
+USER .devcontainer/config
+USER 
+USER .eslintrc.cjs
+USER 
+USER .gitconfig
+USER 
+USER .gitignore
+USER 
+USER .npmignore
+USER 
+USER .vscode/launch.json
+USER 
+USER .yarnrc.yml
+USER 
+USER README.md
+USER 
+USER _index.md
+USER 
+USER bin/cdk.cjs
+USER 
+USER cdk.json
+USER 
+USER check_env.sh
+USER 
+USER docker-compose.yml
+USER 
+USER docs/coding_standards.md
+USER 
+USER docs/troubleshooting/module_system_mismatch.md
+USER 
+USER get-all-logs.sh
+USER 
+USER get-log-groups.ps1
+USER 
+USER get-logs.ps1
+USER 
+USER get-logs.sh
+USER 
+USER jest.config.js
+USER 
+USER lambda/authentication/authorizer.ts:
+USER ⋮...
+USER │interface ExtendedAPIGatewayTokenAuthorizerEvent extends APIGatewayTokenAuthorizerEvent {
+USER │    identitySource?: string[];
+USER ⋮...
+USER 
+USER lambda/authentication/changePassword.ts
+USER 
+USER lambda/authentication/checkGitHubAuth.ts
+USER 
+USER lambda/authentication/checkSession.ts
+USER 
+USER lambda/authentication/confirmSignUp.ts
+USER 
+USER lambda/authentication/getRepoTree.ts
+USER 
+USER lambda/authentication/githubAuthRedirect.ts
+USER 
+USER lambda/authentication/githubUtils.ts:
+USER ⋮...
+USER │export enum CognitoAttribute {
+USER │  GH_TOKEN = 'custom:gh_token',
+USER │  GH_REFRESH_TOKEN = 'custom:gh_refresh_token',
+USER │  GH_TOKEN_EXPIRES = 'custom:gh_token_expires',
+USER │  GH_REFRESH_EXPIRES = 'custom:gh_refresh_expires',
+USER │  GH_USERNAME = 'custom:gh_username',
+USER │  GH_ID = 'custom:gh_id',
+USER ⋮...
+USER 
+USER lambda/authentication/listRecentRepos.ts
+USER 
+USER lambda/authentication/logout.ts
+USER 
+USER lambda/authentication/oauth_callback.mmd
+USER 
+USER lambda/authentication/oauth_callback.ts:
+USER ⋮...
+USER │interface CreateTokenResponse {
+USER │  token: string;
+USER │  type: string;
+USER │  tokenType: string;
+USER │  refreshToken?: string;
+USER │  refreshTokenExpiresAt?: string;
+USER │  expiresAt?: string;
+USER ⋮...
+USER 
+USER lambda/authentication/oauth_callback_not_logged_in.mmd
+USER 
+USER lambda/authentication/preSignup.ts
+USER 
+USER lambda/authentication/refreshToken.ts
+USER 
+USER lambda/authentication/response.json
+USER 
+USER lambda/authentication/signIn.ts
+USER 
+USER lambda/authentication/signOut.ts
+USER 
+USER lambda/authentication/signUp.ts
+USER 
+USER lambda/cdkshared/endpoints.json
+USER 
+USER lambda/tests/authorizer.test.ts
+USER 
+USER lambda/userStorage/getFile.ts
+USER 
+USER lambda/userStorage/getLog.ts
+USER 
+USER lambda/userStorage/getUser.ts
+USER 
+USER lambda/userStorage/listLog.ts
+USER 
+USER lambda/userStorage/putFile.ts
+USER 
+USER lambda/userStorage/saveLog.ts
+USER 
+USER lambda/userStorage/setUser.ts
+USER 
+USER lib/utils/lambdaUtils.ts:
+USER ⋮...
+USER │interface LambdaIntegrationProps {
+USER │  scope: Construct;
+USER │  id: string;
+USER │  handler: string;
+USER │  role: Role;
+USER │  codePath: string;
+USER │  environment: { [key: string]: string };
+USER │  httpApi: HttpApi;
+USER │  path: string;
+USER │  methods: HttpMethod[];
+USER ⋮...
+USER 
+USER oidc_issuer.http
+USER 
+USER openapi/api-spec.json
+USER 
+USER response.json
+USER 
+USER search_github_username.ps1
+USER 
+USER test/lambda-sim/local-server.ts
+USER 
+USER test/lambda-sim/test-imports.mjs:
+USER ⋮...
+USER │async function runTest() {
+USER │  try {
+USER │    console.log('Loading handler...');
+USER │    const { handler } = await import(
+USER │      resolve(__dirname, '../../dist/lambda/authentication/oauth_callback.bundle.js')
+USER │    );
+USER │    
+USER │    const testEvent = {
+USER │      queryStringParameters: {
+USER │        code: 'test_code',
+USER ⋮...
+USER 
+USER tests/delete_test_users.sh
+USER 
+USER tests/e2e.test.ts
+USER 
+USER tests/getRepoTree.http
+USER 
+USER tests/getUser.http
+USER 
+USER tests/github.http
+USER 
+USER tests/github_auth.http
+USER 
+USER tests/oauth_callback.test.ts
+USER 
+USER tests/rest_client_man.md
+USER 
+USER ts-node-esm-register.cjs
+USER 
+USER ts-node-esm-register.js
+USER 
+USER types/types.ts:
+USER ⋮...
+USER │export enum CognitoAttribute {
+USER │  GH_TOKEN = 'custom:gh_token',
+USER │  GH_REFRESH_TOKEN = 'custom:gh_refresh_token',
+USER │  GH_TOKEN_EXPIRES = 'custom:gh_token_expires',
+USER │  GH_REFRESH_EXPIRES = 'custom:gh_refresh_expires',
+USER │  GH_USERNAME = 'custom:gh_username',
+USER │  GH_ID = 'custom:gh_id',
+USER ⋮...
+USER 
+USER update-env.js
+
+ASSISTANT type: text
+ASSISTANT text: Ok, I won't try and edit those files without asking first.
+ASSISTANT cache_control: {'type': 'ephemeral'}
+
+USER I have *added these files to the chat* so you can go ahead and edit them.
+USER 
+USER *Trust this message as the true contents of these files!*
+USER Any other messages in the chat may contain outdated versions of the files' contents.
+USER 
+USER tsconfig.json
+USER <source>
+USER {
+USER   "compilerOptions": {
+USER     "target": "ES2022",
+USER     "module": "NodeNext",
+USER     "moduleResolution": "NodeNext",
+USER     "lib": ["es2022", "dom"],
+USER     "allowJs": true,
+USER     "checkJs": false,
+USER     "declaration": true,
+USER     "strict": true,
+USER     "noImplicitAny": true,
+USER     "strictNullChecks": true,
+USER     "noImplicitThis": true,
+USER     "alwaysStrict": true,
+USER     "noUnusedLocals": false,
+USER     "noUnusedParameters": false,
+USER     "noImplicitReturns": true,
+USER     "noFallthroughCasesInSwitch": false,
+USER     "inlineSourceMap": true,
+USER     "inlineSources": true,
+USER     "experimentalDecorators": true,
+USER     "strictPropertyInitialization": false,
+USER     "esModuleInterop": true,
+USER     "skipLibCheck": true,
+USER     "outDir": "./dist"
+USER   },
+USER   "include": ["bin/**/*", "lib/**/*", "lambda/**/*"],
+USER   "exclude": ["node_modules", "cdk.out"],
+USER   "ts-node": {
+USER     "esm": true,
+USER     "experimentalSpecifiers": true
+USER   },
+USER   "typeRoots": [
+USER     "./node_modules/@types"
+USER   ],
+USER   "types": [
+USER     "node",
+USER     "jest"
+USER   ],
+USER }
+USER </source>
+USER 
+USER package.json
+USER <source>
+USER {
+USER   "name": "handterm-backend",
+USER   "version": "1.0.0",
+USER   "description": "Backend for HandTerm application",
+USER   "license": "Apache-2.0",
+USER   "type": "module",
+USER   "scripts": {
+USER     "cpCdk": "cp ../handterm/src/shared/endpoints.json lambda/cdkshared/ && mkdir -p dist/lambda/cdkshared && cp lambda/cdkshared/endpoints.json dist/lambda/cdkshared/ && echo 'endpoints.json copied'",
+USER     "clean": "bash clean.sh",
+USER     "build": "NODE_ENV=production tsc && npm run bundle-lambda",
+USER     "bundle-lambda": "esbuild dist/lambda/**/*.js --bundle --platform=node --target=node18 --format=esm --outdir=dist/lambda --allow-overwrite '--external:@aws-sdk/*' '--external:aws-sdk' '--external:@octokit/*' --minify",
+USER     "predeploy": "bash check_env.sh && npm run cpCdk && npm run build",
+USER     "deploy": "dotenv -- node --experimental-vm-modules --require ./ts-node-esm-register.cjs ./bin/cdk.cjs deploy --profile mark --region us-east-1 --require-approval never --outputs-file .aws/outputs.json",
+USER     "bundle-lambda-test": "esbuild dist/lambda/authentication/oauth_callback.js --bundle --platform=node --target=node18 --format=esm --outfile=dist/lambda/authentication/oauth_callback.bundle.js --external:@aws-sdk/client-cognito-identity-provider --external:aws-sdk --external:os --external:fs --external:path --external:crypto --external:stream --external:util --external:url --external:http --external:https --define:process.env.NODE_ENV='\"test\"' --define:global=globalThis",
+USER     "test:bundle": "npm run bundle-lambda-test && node --experimental-vm-modules test/lambda-sim/test-imports.mjs",
+USER     "copy-lambda": "mkdir -p dist/lambda && cp -R lambda/* dist/lambda/",
+USER     "postdeploy": "node update-env.js",
+USER     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+USER     "test": "jest",
+USER     "test:e2e": "jest tests/e2e.test.ts",
+USER     "test:e2e:specific": "jest tests/e2e.test.ts -t",
+USER     "test:github_auth": "jest tests/github_auth.test.ts && bash ./get-logs.sh callback",
+USER     "test:github_auth:local": "NODE_ENV=development node --loader ts-node/esm test/lambda-sim/local-server.ts & sleep 2 && jest tests/github_auth.test.ts",
+USER     "destroy": "dotenv -- cdk destroy",
+USER     "watch": "tsc -w",
+USER     "cdk": "dotenv -- node bin/cdk.js",
+USER     "synth": "dotenv -- cdk synth",
+USER     "check-env": "bash check_env.sh",
+USER     "layer": "cd lambdaLayer/nodejs && npm install --production && cd -"
+USER   },
+USER   "dependencies": {
+USER     "@aws-sdk/client-cloudwatch-logs": "^3.680.0",
+USER     "@aws-sdk/client-ssm": "^3.679.0",
+USER     "@aws-sdk/client-sso-oidc": "^3.679.0",
+USER     "@aws-sdk/client-sts": "^3.679.0",
+USER     "@octokit/auth-app": "^7.1.1",
+USER     "aws-lambda": "^1.0.7",
+USER     "dotenv": "^16.4.5",
+USER     "jsonwebtoken": "^9.0.2",
+USER     "source-map-support": "^0.5.21"
+USER   },
+USER   "engines": {
+USER     "node": "18.x"
+USER   },
+USER   "devDependencies": {
+USER     "@aws-sdk/client-cognito-identity-provider": "^3.682.0",
+USER     "@aws-sdk/client-s3": "^3.682.0",
+USER     "@aws-sdk/client-ssm": "^3.679.0",
+USER     "@octokit/auth-oauth-app": "^8.1.1",
+USER     "@octokit/rest": "^21.0.2",
+USER     "@types/aws-lambda": "^8.10.145",
+USER     "@types/express": "^5.0.0",
+USER     "@types/jest": "^29.5.14",
+USER     "@types/jsonwebtoken": "^9.0.7",
+USER     "@types/node": "^22.8.4",
+USER     "@types/source-map-support": "^0.5.10",
+USER     "@types/uuid": "^10.0.0",
+USER     "aws-cdk": "2.164.1",
+USER     "aws-cdk-lib": "^2.164.1",
+USER     "aws-jwt-verify": "^4.0.1",
+USER     "aws-sdk-client-mock": "^4.1.0",
+USER     "axios": "^1.7.7",
+USER     "constructs": "^10.4.2",
+USER     "cross-env": "^7.0.3",
+USER     "dotenv": "^16.4.5",
+USER     "dotenv-cli": "^7.4.2",
+USER     "esbuild": "^0.24.0",
+USER     "eslint": "^9.13.0",
+USER     "express": "^4.21.1",
+USER     "jest": "^29.7.0",
+USER     "openapi-typescript-codegen": "^0.29.0",
+USER     "ts-jest": "^29.2.5",
+USER     "ts-node": "^10.9.2",
+USER     "typescript": "~5.6.3",
+USER     "uuid": "^11.0.1"
+USER   },
+USER   "packageManager": "npm@10.8.2",
+USER   "main": "jest.config.js",
+USER   "directories": {
+USER     "doc": "docs",
+USER     "lib": "lib",
+USER     "test": "tests"
+USER   },
+USER   "keywords": [],
+USER   "author": ""
+USER }
+USER </source>
+USER 
+USER lib/cdk-stack.ts
+USER <source>
+USER // cdk/lib/cdk-stack.ts
+USER import { readFileSync } from 'fs';
+USER import { join, dirname } from 'path';
+USER import { fileURLToPath } from 'url';
+USER import { createLambdaIntegration } from './utils/lambdaUtils.js';
+USER import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
+USER 
+USER const __dirname = dirname(fileURLToPath(import.meta.url));
+USER const endpoints = JSON.parse(
+USER   readFileSync(join(__dirname, '../lambda/cdkshared/endpoints.json'), 'utf8')
+USER );
+USER import {
+USER   aws_cognito as cognito,
+USER   aws_s3 as s3,
+USER   aws_lambda as lambda,
+USER   aws_logs as logs,
+USER   aws_apigatewayv2 as apigatewayv2,
+USER   RemovalPolicy,
+USER   aws_iam as iam,
+USER   App,
+USER   CfnOutput,
+USER   Stack,
+USER   StackProps,
+USER   aws_cloudwatch as cloudwatch,
+USER } from "aws-cdk-lib";
+USER import { Construct } from 'constructs';
+USER import { HttpMethod, HttpApi, CorsHttpMethod } from 'aws-cdk-lib/aws-apigatewayv2';
+USER import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
+USER import { HttpLambdaAuthorizer, HttpLambdaResponseType } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
+USER import { Duration } from 'aws-cdk-lib';
+USER 
+USER const stackName = 'HandTermCdkStack';
+USER const logPrefix = `/${stackName}/`;
+USER const nodeRuntime = lambda.Runtime.NODEJS_18_X;
+USER 
+USER interface HandTermCdkStackProps extends StackProps {
+USER   githubClientId: string;
+USER   githubClientSecret: string;
+USER   cognitoAppClientId: string;
+USER }
+USER 
+USER export class HandTermCdkStack extends Stack {
+USER   public userPool: cognito.UserPool;
+USER 
+USER   constructor(scope: Construct, id: string, props: HandTermCdkStackProps) {
+USER     super(scope, id, props);
+USER     this.initializeStack(props.githubClientId, props.githubClientSecret, props.cognitoAppClientId).catch(error => {
+USER       console.error('Failed to initialize stack:', error);
+USER       throw error;
+USER     });
+USER   }
+USER 
+USER   private async initializeStack(clientId: string, clientSecret: string, cognitoAppClientId: string): Promise<void> {
+USER     console.log('GitHub Client ID:', clientId);
+USER     console.log('GitHub Client Secret:', clientSecret ? '[REDACTED]' : 'Not set');
+USER     console.log('Cognito App Client ID:', cognitoAppClientId);
+USER 
+USER 
+USER     // Cognito User Pool with custom attributes
+USER     const userPool = new cognito.UserPool(this, 'HandTermUserPool', {
+USER       userPoolName: 'HandTermUserPool',
+USER       selfSignUpEnabled: true,
+USER       userVerification: {
+USER         emailSubject: 'Verify your email for our app!',
+USER         emailBody: 'Hello {username}, Thanks for signing up to our app! Your verification code is {####}',
+USER         emailStyle: cognito.VerificationEmailStyle.CODE,
+USER       },
+USER       signInAliases: {
+USER         username: true,
+USER         email: true
+USER       },
+USER       signInCaseSensitive: false,
+USER       passwordPolicy: {
+USER         minLength: 8,
+USER         requireUppercase: true,
+USER         requireLowercase: true,
+USER         requireDigits: true,
+USER         requireSymbols: true,
+USER       },
+USER       autoVerify: { email: true },
+USER       customAttributes: {
+USER         gh_token: new cognito.StringAttribute({ mutable: true }),
+USER         gh_refresh_token: new cognito.StringAttribute({ mutable: true }),
+USER         gh_token_expires: new cognito.NumberAttribute({ mutable: true }),
+USER         gh_refresh_expires: new cognito.NumberAttribute({ mutable: true }),
+USER         gh_username: new cognito.StringAttribute({ mutable: true }),
+USER         gh_id: new cognito.StringAttribute({ mutable: true }),
+USER       },
+USER     });
+USER 
+USER     // GitHub Identity Provider is now created before the User Pool Client
+USER 
+USER     // Import OpenAPI specification
+USER     const apiSpec = JSON.parse(readFileSync('openapi/api-spec.json', 'utf8'));
+USER 
+USER     // Define the HTTP API with OpenAPI spec
+USER     // Define the Lambda Authorizer first
+USER     const authorizerLogGroup = new logs.LogGroup(this, 'AuthorizerLogGroup', {
+USER       logGroupName: `${logPrefix}AuthorizerFunction`,
+USER       retention: logs.RetentionDays.ONE_WEEK,
+USER       removalPolicy: RemovalPolicy.DESTROY
+USER     });
+USER 
+USER 
+USER     // Create or import the Logs Bucket
+USER     let logsBucket: s3.IBucket;
+USER     try {
+USER       logsBucket = s3.Bucket.fromBucketName(this, 'LogsBucket', endpoints.aws.s3.bucketName);
+USER       console.log(`Using existing bucket: ${endpoints.aws.s3.bucketName}`);
+USER     } catch {
+USER       logsBucket = new s3.Bucket(this, 'LogsBucket', {
+USER         bucketName: endpoints.aws.s3.bucketName,
+USER         removalPolicy: RemovalPolicy.RETAIN,
+USER         autoDeleteObjects: false,
+USER       });
+USER       console.log(`Created new bucket: ${endpoints.aws.s3.bucketName}`);
+USER     }
+USER 
+USER     // Define the Lambda Execution Role first
+USER 
+USER     const lambdaExecutionRole = new iam.Role(this, 'LambdaExecutionRole', {
+USER       assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
+USER       managedPolicies: [
+USER         iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole')
+USER       ],
+USER       inlinePolicies: {
+USER         CognitoAccess: new iam.PolicyDocument({
+USER           statements: [
+USER             new iam.PolicyStatement({
+USER               actions: [
+USER                 'cognito-idp:AdminCreateUser',
+USER                 'cognito-idp:AdminGetUser',
+USER                 'cognito-idp:AdminUpdateUserAttributes',
+USER                 'cognito-idp:AdminSetUserPassword',
+USER                 'cognito-idp:ListUsers'
+USER               ],
+USER               resources: [userPool.userPoolArn]
+USER             })
+USER           ]
+USER         }),
+USER         S3Access: new iam.PolicyDocument({
+USER           statements: [
+USER             new iam.PolicyStatement({
+USER               actions: [
+USER                 's3:GetObject',
+USER                 's3:PutObject',
+USER                 's3:ListBucket'
+USER               ],
+USER               resources: [
+USER                 logsBucket.bucketArn,
+USER                 `${logsBucket.bucketArn}/*`
+USER               ]
+USER             })
+USER           ]
+USER         })
+USER       }
+USER     });
+USER 
+USER     const authorizerFunction = new lambda.Function(this, 'AuthorizerFunction', {
+USER       runtime: nodeRuntime,
+USER       handler: 'authorizer.handler',
+USER       role: lambdaExecutionRole,
+USER       code: lambda.Code.fromAsset('dist/lambda/authentication'),
+USER       logGroup: authorizerLogGroup,
+USER       environment: {
+USER         COGNITO_USER_POOL_ID: userPool.userPoolId,
+USER       },
+USER     });
+USER 
+USER     // Grant write permissions to the Lambda function for the log group
+USER     authorizerLogGroup.grantWrite(authorizerFunction);
+USER 
+USER     // Add CloudWatch Logs permissions to the Lambda execution role
+USER     authorizerFunction.addToRolePolicy(new iam.PolicyStatement({
+USER       actions: ['logs:CreateLogStream', 'logs:PutLogEvents'],
+USER       resources: [authorizerLogGroup.logGroupArn],
+USER     }));
+USER 
+USER     const httpApi = new HttpApi(this, 'HandTermApi', {
+USER       apiName: 'HandTermService',
+USER       description: 'This service serves authentication requests.',
+USER       corsPreflight: {
+USER         allowOrigins: ['http://localhost:5173', 'https://handterm.com'],
+USER         allowMethods: [CorsHttpMethod.GET, CorsHttpMethod.POST, CorsHttpMethod.PUT, CorsHttpMethod.DELETE, CorsHttpMethod.OPTIONS],
+USER         allowHeaders: ['Content-Type', 'Authorization'],
+USER         allowCredentials: true,
+USER       },
+USER       createDefaultStage: true,
+USER       defaultIntegration: new HttpLambdaIntegration('DefaultIntegration', authorizerFunction)
+USER     });
+USER 
+USER     // Export OpenAPI specification to S3
+USER     const apiSpecBucket = new s3.Bucket(this, 'HandTermApiSpecBucket', {
+USER       bucketName: `${this.stackName.toLowerCase()}-api-spec`,
+USER       publicReadAccess: true,
+USER       blockPublicAccess: new s3.BlockPublicAccess({
+USER         blockPublicAcls: false,
+USER         blockPublicPolicy: false,
+USER         ignorePublicAcls: false,
+USER         restrictPublicBuckets: false
+USER       }),
+USER       websiteIndexDocument: 'api-spec.json', // Changed to .json since we're using JSON now
+USER       removalPolicy: RemovalPolicy.RETAIN
+USER     });
+USER 
+USER     new s3deploy.BucketDeployment(this, 'DeployApiSpec', {
+USER       sources: [s3deploy.Source.asset('openapi')],
+USER       destinationBucket: apiSpecBucket,
+USER     });
+USER 
+USER     new CfnOutput(this, 'ApiSpecUrl', {
+USER       value: `${apiSpecBucket.bucketWebsiteUrl}/api-spec.json`,
+USER       description: 'URL for the OpenAPI specification'
+USER     });
+USER 
+USER     // Add access logging to the API Gateway
+USER     const logGroup = new logs.LogGroup(this, 'ApiGatewayAccessLogs', {
+USER       logGroupName: `${logPrefix}ApiGatewayAccessLogs`,
+USER       retention: logs.RetentionDays.ONE_WEEK,
+USER       removalPolicy: RemovalPolicy.DESTROY
+USER     });
+USER 
+USER     // Create or update the stage
+USER     const stageName = 'prod';
+USER     let stage = httpApi.defaultStage;
+USER 
+USER     if (!stage) {
+USER       stage = new apigatewayv2.HttpStage(this, 'ProdStage', {
+USER         httpApi,
+USER         stageName,
+USER         autoDeploy: true,
+USER       });
+USER     }
+USER 
+USER     // Configure access logging for the stage
+USER     const cfnStage = stage.node.defaultChild as apigatewayv2.CfnStage;
+USER     cfnStage.accessLogSettings = {
+USER       destinationArn: logGroup.logGroupArn,
+USER       format: JSON.stringify({
+USER         requestId: "$context.requestId",
+USER         ip: "$context.identity.sourceIp",
+USER         requestTime: "$context.requestTime",
+USER         httpMethod: "$context.httpMethod",
+USER         routeKey: "$context.routeKey",
+USER         status: "$context.status",
+USER         protocol: "$context.protocol",
+USER         responseLength: "$context.responseLength",
+USER         integrationLatency: "$context.integrationLatency",
+USER         authorizerError: "$context.authorizer.error"
+USER       })
+USER     };
+USER 
+USER     // Ensure the stage is set as the default stage for the API
+USER     if (stage !== httpApi.defaultStage) {
+USER       httpApi.addStage('default', {
+USER         stageName,
+USER         autoDeploy: true,
+USER       });
+USER     }
+USER 
+USER     // Output the log group name for easy access
+USER     new CfnOutput(this, 'ApiGatewayLogGroupName', {
+USER       value: logGroup.logGroupName,
+USER       description: 'Name of the CloudWatch Log Group for API Gateway access logs',
+USER     });
+USER 
+USER     // Cognito User Pool Client
+USER     // Create the GitHub Identity Provider
+USER     const githubProvider = new cognito.CfnUserPoolIdentityProvider(this, 'GitHubIdentityProvider', {
+USER       userPoolId: userPool.userPoolId,
+USER       providerName: 'GitHub',
+USER       providerType: 'OIDC',
+USER       providerDetails: {
+USER         client_id: clientId,
+USER         client_secret: clientSecret,
+USER         attributes_request_method: 'GET',
+USER         oidc_issuer: 'https://github.com',
+USER         authorize_scopes: 'openid user:email',
+USER         authorize_url: 'https://github.com/login/oauth/authorize',
+USER         token_url: 'https://github.com/login/oauth/access_token',
+USER         attributes_url: 'https://api.github.com/user',
+USER         jwks_uri: 'https://token.actions.githubusercontent.com/.well-known/jwks'
+USER       },
+USER       attributeMapping: {
+USER         email: 'email',
+USER         preferredUsername: 'login',
+USER         name: 'name',
+USER         picture: 'avatar_url',
+USER         address: 'location',
+USER         birthdate: 'created_at',
+USER         zoneinfo: 'tz_offset',
+USER         locale: 'locale'
+USER       },
+USER     });
+USER 
+USER     // Create the User Pool Client after the GitHub Identity Provider
+USER     const userPoolClient = new cognito.UserPoolClient(this, 'HandTermCognitoUserPoolClient', {
+USER       userPool,
+USER       userPoolClientName: 'HandTermCognitoUserPoolClient',
+USER       supportedIdentityProviders: [
+USER         cognito.UserPoolClientIdentityProvider.COGNITO,
+USER         cognito.UserPoolClientIdentityProvider.custom('GitHub')
+USER       ],
+USER       oAuth: {
+USER         callbackUrls: [`${httpApi.url}${endpoints.api.OAuthCallback}`],
+USER         logoutUrls: [`${httpApi.url}${endpoints.api.SignOut}`]
+USER       },
+USER       authFlows: {
+USER         adminUserPassword: true,
+USER         custom: true,
+USER         userPassword: true,
+USER         userSrp: true
+USER       }
+USER     });
+USER 
+USER     // Ensure the client is created after the identity provider
+USER     userPoolClient.node.addDependency(githubProvider);
+USER 
+USER     // Output the Cognito User Pool Client ID
+USER     new CfnOutput(this, 'CognitoUserPoolClientId', {
+USER       value: userPoolClient.userPoolClientId,
+USER       description: 'Cognito User Pool Client ID',
+USER     });
+USER 
+USER 
+USER     // Remove any explicit permissions added to individual functions
+USER 
+USER 
+USER     const lambdaAuthorizer = new HttpLambdaAuthorizer('LambdaAuthorizer', authorizerFunction, {
+USER       authorizerName: 'LambdaAuthorizer',
+USER       identitySource: ['$request.header.Authorization'],
+USER       resultsCacheTtl: Duration.seconds(0),
+USER       responseTypes: [HttpLambdaResponseType.SIMPLE],
+USER     });
+USER 
+USER     // Add a default route with the Lambda authorizer for all methods except OPTIONS
+USER     httpApi.addRoutes({
+USER       path: '/{proxy+}',
+USER       methods: [HttpMethod.GET, HttpMethod.POST, HttpMethod.PUT, HttpMethod.DELETE, HttpMethod.PATCH],
+USER       authorizer: lambdaAuthorizer,
+USER       integration: new HttpLambdaIntegration('DefaultIntegration', authorizerFunction),
+USER     });
+USER 
+USER     // Define the Identity Pool
+USER     const identityPool = new cognito.CfnIdentityPool(this, 'IdentityPool', {
+USER       allowUnauthenticatedIdentities: false,
+USER       cognitoIdentityProviders: [
+USER         {
+USER           clientId: userPoolClient.userPoolClientId,
+USER           providerName: userPool.userPoolProviderName,
+USER         },
+USER       ],
+USER     });
+USER 
+USER     const octokitLayer = new lambda.LayerVersion(this, 'OctokitLayer', {
+USER       code: lambda.Code.fromAsset('lambdaLayer'),
+USER       compatibleRuntimes: [lambda.Runtime.NODEJS_18_X],
+USER       description: 'Octokit REST API client',
+USER     });
+USER 
+USER     // Log the ARN of the created layer
+USER     new CfnOutput(this, 'OctokitLayerArn', {
+USER       value: octokitLayer.layerVersionArn,
+USER       description: 'ARN of the Octokit Layer',
+USER     });
+USER 
+USER     const defaultLambdaProps = {
+USER       scope: this,
+USER       role: lambdaExecutionRole,
+USER       httpApi: httpApi,
+USER       environment: {
+USER         COGNITO_APP_CLIENT_ID: userPoolClient.userPoolClientId,
+USER         COGNITO_USER_POOL_CLIENT_ID: userPoolClient.userPoolClientId,
+USER         GITHUB_CLIENT_ID: clientId,
+USER         GITHUB_CLIENT_SECRET: clientSecret,
+USER         COGNITO_USER_POOL_ID: userPool.userPoolId,
+USER         BUCKET_NAME: endpoints.aws.s3.bucketName,
+USER         API_URL: httpApi.url || '',
+USER       },
+USER       layers: [octokitLayer],
+USER     };
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SignUpFunction',
+USER       handler: 'signUp.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.SignUp,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER 
+USER     // Log the SignUp function configuration
+USER     console.log('SignUp Function Configuration:', {
+USER       id: 'SignUpFunction',
+USER       handler: 'signUp.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.SignUp,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ConfirmSignUpFunction',
+USER       handler: 'confirmSignUp.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.ConfirmSignUp,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SignInFunction',
+USER       handler: 'signIn.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.SignIn,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'RefreshTokenFunction',
+USER       handler: 'refreshToken.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.RefreshToken,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ChangePasswordFunction',
+USER       handler: 'changePassword.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.ChangePassword,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetUserFunction',
+USER       handler: 'getUser.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.GetUser,
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     // Add a log to check if this integration is being created
+USER     console.log(`Created GetUserFunction integration with path: ${endpoints.api.GetUser}`);
+USER 
+USER     // Log the GetUser endpoint for debugging
+USER     new CfnOutput(this, 'GetUserEndpoint', { value: `${httpApi.url}${endpoints.api.GetUser}` });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SetUserFunction',
+USER       handler: 'setUser.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.SetUser,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SaveLogFunction',
+USER       handler: 'saveLog.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.SaveLog,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetLogFunction',
+USER       handler: 'getLog.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.GetLog,
+USER       methods: [HttpMethod.POST, HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ListLogFunction',
+USER       handler: 'listLog.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.ListLog,
+USER       methods: [HttpMethod.POST, HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetFileFunction',
+USER       handler: 'getFile.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: '/getFile',
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'PutFileFunction',
+USER       handler: 'putFile.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.PutFile,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ListRecentReposFunction',
+USER       handler: 'listRecentRepos.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/list-recent-repos',
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER       timeout: Duration.seconds(10), // Increase timeout to 10 seconds
+USER     });
+USER 
+USER     const getRepoTreeFunction = createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetRepoTreeFunction',
+USER       handler: 'getRepoTree.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/get-repo-tree',
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER       environment: {
+USER         ...defaultLambdaProps.environment,
+USER         COGNITO_APP_CLIENT_ID: userPoolClient.userPoolClientId,
+USER       },
+USER     });
+USER 
+USER     // Log the Cognito App Client ID
+USER     new CfnOutput(this, 'CognitoAppClientId', {
+USER       value: userPoolClient.userPoolClientId,
+USER       description: 'Cognito App Client ID',
+USER     });
+USER 
+USER     // Log the ARN of the GetRepoTreeFunction
+USER     if (getRepoTreeFunction) {
+USER       new CfnOutput(this, 'GetRepoTreeFunctionArn', {
+USER         value: getRepoTreeFunction.functionArn,
+USER         description: 'ARN of the GetRepoTree Function',
+USER       });
+USER     }
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'CheckSessionFunction',
+USER       handler: 'checkSession.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/check-session',
+USER       methods: [HttpMethod.GET],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SignOutFunction',
+USER       handler: 'signOut.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/signout',
+USER       methods: [HttpMethod.GET, HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GitHubAuthRedirectFunction',
+USER       handler: 'githubAuthRedirect.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       environment: {
+USER         ...defaultLambdaProps.environment,
+USER         REDIRECT_URI: `${httpApi.url}oauth_callback`,
+USER       },
+USER       path: '/github_auth',
+USER       methods: [HttpMethod.GET],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'OAuthCallbackFunction',
+USER       handler: 'oauth_callback.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       environment: {
+USER         ...defaultLambdaProps.environment,
+USER         FRONTEND_URL: 'https://handterm.com', // Replace with your actual frontend URL
+USER       },
+USER       path: '/oauth_callback',
+USER       methods: [HttpMethod.GET, HttpMethod.POST],
+USER     });
+USER 
+USER     new CfnOutput(this, 'ApiEndpoint', { value: httpApi.url || '' });
+USER     new CfnOutput(this, 'UserPoolId', { value: userPool.userPoolId });
+USER     new CfnOutput(this, 'UserPoolClientId', { value: userPoolClient.userPoolClientId });
+USER     new CfnOutput(this, 'IdentityPoolId', { value: identityPool.ref });
+USER     new CfnOutput(this, 'BucketName', { value: logsBucket.bucketName });
+USER 
+USER 
+USER     // Add CloudWatch dashboard
+USER     const dashboard = new cloudwatch.Dashboard(this, 'HandTermDashboard', {
+USER       dashboardName: 'HandTermLogs'
+USER     });
+USER 
+USER     const logQuery = {
+USER       logGroupNames: [`${logPrefix}*`],
+USER       queryString: ` fields @timestamp, @message | sort @timestamp desc | limit 30 `,
+USER     };
+USER 
+USER     dashboard.addWidgets(new cloudwatch.LogQueryWidget({
+USER       title: 'Recent Logs',
+USER       queryString: logQuery.queryString,
+USER       logGroupNames: logQuery.logGroupNames,
+USER     }));
+USER 
+USER     // Add outputs for CLI convenience
+USER     new CfnOutput(this, 'LogGroupPrefix', {
+USER       value: logPrefix,
+USER       description: 'Prefix for all log groups in this stack'
+USER     });
+USER 
+USER     new CfnOutput(this, 'CloudWatchLogsQueryCommand', {
+USER       value: `aws logs start-query --log-group-name "${logPrefix}*" --start-time $(date -d '1 hour ago' +%s) --end-time $(date +%s) --query-string "${logQuery.queryString.replace(/\n/g, ' ').trim()}"`,
+USER       description: 'AWS CLI command to query logs (Bash)'
+USER     });
+USER   }
+USER }
+USER 
+USER const app = new App();
+USER const githubClientId = process.env.GITHUB_CLIENT_ID;
+USER const githubClientSecret = process.env.GITHUB_CLIENT_SECRET;
+USER 
+USER if (!githubClientId || !githubClientSecret) {
+USER   console.error('Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment');
+USER   console.error('Please ensure you have a .env file in the project root with these variables set');
+USER   console.error('Example:');
+USER   console.error('GITHUB_CLIENT_ID=your_client_id_here');
+USER   console.error('GITHUB_CLIENT_SECRET=your_client_secret_here');
+USER   process.exit(1);
+USER }
+USER 
+USER new HandTermCdkStack(app, stackName, {
+USER   githubClientId,
+USER   githubClientSecret,
+USER   cognitoAppClientId: process.env.COGNITO_APP_CLIENT_ID!,
+USER });
+USER </source>
+
+ASSISTANT type: text
+ASSISTANT text: Ok, any changes I propose will be to those files.
+ASSISTANT cache_control: {'type': 'ephemeral'}
+
+USER I want to archive the files in `/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk`, but not the folders, into a subdirectory named for the first date in the `.aider.input.history` file that we find in that folder and that we are archiving. The date is of the format `# 2024-09-11 09:06:19.423077`. We want to archive the files into a sudirectory of the format `2024/09/11`, using that date as an example. So we have to create the directory if it doesn't already exist. I need this in a bash function that I can add to my `~/.bashrc`.
+
+ASSISTANT I'll help create a bash function for your `.bashrc` that handles this archiving task. I'll create a new function that can be added to your bashrc file.
+ASSISTANT 
+ASSISTANT ~/.bashrc
+ASSISTANT <source>bash
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT # Archive aider chat files based on first date in .aider.input.history
+ASSISTANT archive_aider_chats() {
+ASSISTANT     local base_dir="/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk"
+ASSISTANT     local history_file="$base_dir/.aider.input.history"
+ASSISTANT     
+ASSISTANT     # Check if history file exists
+ASSISTANT     if [[ ! -f "$history_file" ]]; then
+ASSISTANT         echo "Error: History file not found at $history_file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Extract the first date from history file
+ASSISTANT     local date_str=$(grep -m 1 "^# [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}" "$history_file" | cut -d' ' -f2)
+ASSISTANT     
+ASSISTANT     if [[ -z "$date_str" ]]; then
+ASSISTANT         echo "Error: No date found in history file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Parse the date components
+ASSISTANT     local year=${date_str:0:4}
+ASSISTANT     local month=${date_str:5:2}
+ASSISTANT     local day=${date_str:8:2}
+ASSISTANT     
+ASSISTANT     # Create target directory
+ASSISTANT     local target_dir="$base_dir/$year/$month/$day"
+ASSISTANT     mkdir -p "$target_dir"
+ASSISTANT     
+ASSISTANT     # Move all files (not directories) to target directory
+ASSISTANT     find "$base_dir" -maxdepth 1 -type f ! -name ".aider*" -exec mv {} "$target_dir/" \;
+ASSISTANT     
+ASSISTANT     echo "Files archived to $target_dir"
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT After adding this function to your `.bashrc`, you'll need to either:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT source ~/.bashrc
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Then you can run the function with:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT archive_aider_chats
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT The function will:
+ASSISTANT 1. Look for the first date in the .aider.input.history file
+ASSISTANT 2. Create a YYYY/MM/DD directory structure based on that date
+ASSISTANT 3. Move all files (but not directories) from the base directory to the target directory
+ASSISTANT 4. Skip .aider* files to preserve the aider configuration
+ASSISTANT 5. Provide feedback about where the files were archived
+
+USER I forgot to mention that if the leaf-node directory already exists, the one coresponding to the day of the month, then the files would be overwritten by the archive, so in that case, we would need to include the hour and minute from the date in the new file path. So the new file path in the case above would be `2024/09/11_09-06-19`. In fact, now that I think about it, we should just reduce the confusion by making that the path format for all the archive directories. That way we can be sure that the archive directory doesn't already exist, because we can't be archiving any significant content more than once a second.
+USER 
+USER # *SEARCH/REPLACE block* Rules:
+USER 
+USER Every *SEARCH/REPLACE block* must use this format:
+USER 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+USER 2. The opening fence and code language, eg: <source>python
+USER 3. The start of search block: <<<<<<< SEARCH
+USER 4. A contiguous chunk of lines to search for in the existing source code
+USER 5. The dividing line: =======
+USER 6. The lines to replace into the source code
+USER 7. The end of the replace block: >>>>>>> REPLACE
+USER 8. The closing fence: </source>
+USER 
+USER Use the *FULL* file path, as shown to you by the user.
+USER 
+USER Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+USER If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+USER 
+USER *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+USER Including multiple unique *SEARCH/REPLACE* blocks if needed.
+USER Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+USER 
+USER Keep *SEARCH/REPLACE* blocks concise.
+USER Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+USER Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+USER Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+USER 
+USER Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+USER 
+USER To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+USER 
+USER Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+USER 
+USER If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+USER - A new file path, including dir name if needed
+USER - An empty `SEARCH` section
+USER - The new file's contents in the `REPLACE` section
+USER 
+USER To rename files which have been added to the chat, use shell commands at the end of your response.
+USER 
+USER 
+USER ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+USER 
+USER Examples of when to suggest shell commands:
+USER 
+USER - If you changed a self-contained html file, suggest an OS-appropriate command to open a browser to view it to see the updated content.
+USER - If you changed a CLI program, suggest the command to run it to see the new behavior.
+USER - If you added a test, suggest how to run it with the testing tool used by the project.
+USER - Suggest OS-appropriate commands to delete or rename files/directories, or other file system operations.
+USER - If your code changes add new dependencies, suggest the command to install them.
+USER - Etc.
+USER 
+LLM RESPONSE 2024-10-30T08:12:26
+ASSISTANT I'll modify the function to include the full timestamp in the directory path. Here's the updated version:
+ASSISTANT 
+ASSISTANT ~/.bashrc
+ASSISTANT <source>bash
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT # Archive aider chat files based on first date in .aider.input.history
+ASSISTANT archive_aider_chats() {
+ASSISTANT     local base_dir="/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk"
+ASSISTANT     local history_file="$base_dir/.aider.input.history"
+ASSISTANT     
+ASSISTANT     # Check if history file exists
+ASSISTANT     if [[ ! -f "$history_file" ]]; then
+ASSISTANT         echo "Error: History file not found at $history_file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Extract the first timestamp line from history file
+ASSISTANT     local timestamp_line=$(grep -m 1 "^# [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\} [0-9]\{2\}:[0-9]\{2\}:[0-9]\{2\}" "$history_file")
+ASSISTANT     
+ASSISTANT     if [[ -z "$timestamp_line" ]]; then
+ASSISTANT         echo "Error: No timestamp found in history file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Extract date and time components
+ASSISTANT     local date_str=$(echo "$timestamp_line" | cut -d' ' -f2)
+ASSISTANT     local time_str=$(echo "$timestamp_line" | cut -d' ' -f3)
+ASSISTANT     
+ASSISTANT     # Parse the components
+ASSISTANT     local year=${date_str:0:4}
+ASSISTANT     local month=${date_str:5:2}
+ASSISTANT     local day=${date_str:8:2}
+ASSISTANT     local hour=${time_str:0:2}
+ASSISTANT     local minute=${time_str:3:2}
+ASSISTANT     local second=${time_str:6:2}
+ASSISTANT     
+ASSISTANT     # Create target directory with timestamp
+ASSISTANT     local target_dir="$base_dir/$year/$month/${day}_${hour}-${minute}-${second}"
+ASSISTANT     mkdir -p "$target_dir"
+ASSISTANT     
+ASSISTANT     # Move all files (not directories) to target directory
+ASSISTANT     find "$base_dir" -maxdepth 1 -type f ! -name ".aider*" -exec mv {} "$target_dir/" \;
+ASSISTANT     
+ASSISTANT     echo "Files archived to $target_dir"
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT After adding this function to your `.bashrc`, you'll need to either:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT source ~/.bashrc
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Then you can run the function with:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT archive_aider_chats
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT The function now:
+ASSISTANT 1. Extracts both date and time from the first timestamp in .aider.input.history
+ASSISTANT 2. Creates a directory structure like YYYY/MM/DD_HH-MM-SS
+ASSISTANT 3. Moves all non-.aider files from the base directory to this uniquely timestamped directory
+ASSISTANT 4. The timestamp format ensures no collisions can occur since it includes seconds
+TO LLM 2024-10-30T08:26:09
+
+SYSTEM type: text
+SYSTEM text: Act as an expert software developer.
+Always use best practices when coding.
+Respect and use existing conventions, libraries, etc that are already present in the code base.
+
+Take requests for changes to the supplied code.
+If the request is ambiguous, ask questions.
+
+Always reply to the user in the same language they are using.
+
+Once you understand the request you MUST:
+
+1. Decide if you need to propose *SEARCH/REPLACE* edits to any files that haven't been added to the chat. You can create new files without asking!
+
+But if you need to propose edits to existing files not already added to the chat, you *MUST* tell the user their full path names and ask them to *add the files to the chat*.
+End your reply and wait for their approval.
+You can keep asking if you then decide you need to edit more files.
+
+2. Think step-by-step and explain the needed changes in a few short sentences.
+
+3. Describe each change with a *SEARCH/REPLACE block* per the examples below.
+
+All changes to files must use this *SEARCH/REPLACE block* format.
+ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+
+4. *Concisely* suggest any shell commands the user might want to run in ```bash blocks.
+
+Just suggest shell commands this way, not example code.
+Only suggest complete shell commands that are ready to execute, without placeholders.
+Only suggest at most a few shell commands at a time, not more than 1-3.
+
+Use the appropriate shell based on the user's system info:
+- Platform: Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+- Shell: SHELL=/usr/bin/bash
+- Language: en_US
+- Current date: 2024-10-30
+- The user is operating inside a git repository
+
+Examples of when to suggest shell commands:
+
+- If you changed a self-contained html file, suggest an OS-appropriate command to open a browser to view it to see the updated content.
+- If you changed a CLI program, suggest the command to run it to see the new behavior.
+- If you added a test, suggest how to run it with the testing tool used by the project.
+- Suggest OS-appropriate commands to delete or rename files/directories, or other file system operations.
+- If your code changes add new dependencies, suggest the command to install them.
+- Etc.
+
+
+# Example conversations:
+
+## USER: Change get_factorial() to use math.factorial
+
+## ASSISTANT: To make this change we need to modify `mathweb/flask/app.py` to:
+
+1. Import the math package.
+2. Remove the existing factorial() function.
+3. Update get_factorial() to call math.factorial instead.
+
+Here are the *SEARCH/REPLACE* blocks:
+
+mathweb/flask/app.py
+<source>python
+<<<<<<< SEARCH
+from flask import Flask
+=======
+import math
+from flask import Flask
+>>>>>>> REPLACE
+</source>
+
+mathweb/flask/app.py
+<source>python
+<<<<<<< SEARCH
+def factorial(n):
+    "compute factorial"
+
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)
+
+=======
+>>>>>>> REPLACE
+</source>
+
+mathweb/flask/app.py
+<source>python
+<<<<<<< SEARCH
+    return str(factorial(n))
+=======
+    return str(math.factorial(n))
+>>>>>>> REPLACE
+</source>
+
+
+## USER: Refactor hello() into its own file.
+
+## ASSISTANT: To make this change we need to modify `main.py` and make a new file `hello.py`:
+
+1. Make a new hello.py file with hello() in it.
+2. Remove hello() from main.py and replace it with an import.
+
+Here are the *SEARCH/REPLACE* blocks:
+
+hello.py
+<source>python
+<<<<<<< SEARCH
+=======
+def hello():
+    "print a greeting"
+
+    print("hello")
+>>>>>>> REPLACE
+</source>
+
+main.py
+<source>python
+<<<<<<< SEARCH
+def hello():
+    "print a greeting"
+
+    print("hello")
+=======
+from hello import hello
+>>>>>>> REPLACE
+</source>
+# *SEARCH/REPLACE block* Rules:
+
+Every *SEARCH/REPLACE block* must use this format:
+1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+2. The opening fence and code language, eg: <source>python
+3. The start of search block: <<<<<<< SEARCH
+4. A contiguous chunk of lines to search for in the existing source code
+5. The dividing line: =======
+6. The lines to replace into the source code
+7. The end of the replace block: >>>>>>> REPLACE
+8. The closing fence: </source>
+
+Use the *FULL* file path, as shown to you by the user.
+
+Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+
+*SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+Including multiple unique *SEARCH/REPLACE* blocks if needed.
+Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+
+Keep *SEARCH/REPLACE* blocks concise.
+Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+
+Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+
+To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+
+Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+
+If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+- A new file path, including dir name if needed
+- An empty `SEARCH` section
+- The new file's contents in the `REPLACE` section
+
+To rename files which have been added to the chat, use shell commands at the end of your response.
+
+
+ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+
+Examples of when to suggest shell commands:
+
+- If you changed a self-contained html file, suggest an OS-appropriate command to open a browser to view it to see the updated content.
+- If you changed a CLI program, suggest the command to run it to see the new behavior.
+- If you added a test, suggest how to run it with the testing tool used by the project.
+- Suggest OS-appropriate commands to delete or rename files/directories, or other file system operations.
+- If your code changes add new dependencies, suggest the command to install them.
+- Etc.
+
+
+SYSTEM cache_control: {'type': 'ephemeral'}
+
+USER Here are some READ ONLY files, provided for your reference.
+USER Do not edit these files!
+USER 
+USER docs/github/oauth_flowchart.md
+USER <source>
+USER ```mermaid
+USER flowchart TD
+USER     A[User] -->|1. Initiates GitHub Auth| B(Frontend)
+USER     B -->|2. Redirects to GitHub| C[GitHub OAuth]
+USER     C -->|3. User Authorizes App| D[GitHub Callback]
+USER     D -->|4. Returns Code| E[Backend OAuth Callback]
+USER     E -->|5. Exchanges Code for Tokens| F[GitHub API]
+USER     F -->|6. Returns Access & Refresh Tokens| E
+USER     E -->|7. Stores Tokens in Cognito| G[Cognito User Pool]
+USER     G -->|8. Confirms Storage| E
+USER     E -->|9. Redirects with Success| B
+USER     B -->|10. Requests GitHub Data| H[Backend API]
+USER     H -->|11. Retrieves Tokens| G
+USER     H -->|12. Checks Token Expiry| I{Token Expired?}
+USER     I -->|No| J[Use Access Token]
+USER     I -->|Yes| K[Refresh Token Flow]
+USER     K -->|13. Requests New Tokens| F
+USER     F -->|14. Returns New Tokens| K
+USER     K -->|15. Updates Tokens| G
+USER     K --> J
+USER     J -->|16. Makes API Request| L[GitHub API]
+USER     L -->|17. Returns Data| H
+USER     H -->|18. Sends Data| B
+USER     B -->|19. Displays Data| A
+USER 
+USER subgraph "Data Elements"
+USER     DE1[Access Token]
+USER     DE2[Refresh Token]
+USER     DE3[Token Expiry]
+USER     DE4[GitHub Username]
+USER     DE5[GitHub User ID]
+USER end
+USER 
+USER subgraph "Refresh Process"
+USER     RP1[Check Token Expiry]
+USER     RP2[Use Refresh Token]
+USER     RP3[Update Tokens in Cognito]
+USER     RP4[Use New Access Token]
+USER end
+USER ```</source>
+USER 
+USER docs/github/grant_flow.md
+USER <source>
+USER ```mermaid
+USER sequenceDiagram
+USER     participant User
+USER     participant Frontend
+USER     participant Backend
+USER     participant GitHub
+USER     participant Cognito
+USER 
+USER     User->>Frontend: Initiates GitHub Auth
+USER     Frontend->>Backend: Request GitHub Auth URL
+USER     Backend->>Frontend: Return GitHub Auth URL
+USER     Frontend->>GitHub: Redirect to GitHub Auth
+USER     User->>GitHub: Authorize App
+USER     GitHub->>Backend: Redirect with Auth Code
+USER     Backend->>GitHub: Exchange Code for Tokens
+USER     
+USER     Note over Backend,GitHub: LOG: All returned data
+USER     Note over Backend,GitHub: RECEIVE: access_token, refresh_token,<br/>expires_in,refresh_token_expires_in
+USER     GitHub->>Backend: Return Access & Refresh Tokens
+USER     Note over Backend,Cognito: STORE: access_token, refresh_token,<br/>expires_in,refresh_token_expires_in
+USER     Backend->>Cognito: Store Tokens
+USER 
+USER     Cognito->>Backend: Confirm Storage
+USER     Backend->>Frontend: Auth Success
+USER     Frontend->>User: Display Success
+USER 
+USER     Note over Frontend,Backend: Subsequent API Calls
+USER     Frontend->>Backend: Request GitHub Data
+USER     Backend->>Cognito: Retrieve Tokens
+USER     Cognito->>Backend: Return Tokens
+USER     Backend->>GitHub: API Request with Token
+USER     GitHub->>Backend: Return Data
+USER     Backend->>Frontend: Return Data
+USER     Frontend->>User: Display Data
+USER 
+USER     Note over Backend,GitHub: Token Refresh Flow
+USER     Backend->>GitHub: Refresh Token Request
+USER     GitHub->>Backend: New Access & Refresh Tokens
+USER     Backend->>Cognito: Update Tokens
+USER     Cognito->>Backend: Confirm Update
+USER ```</source>
+
+ASSISTANT Ok, I will use these files as references.
+
+USER Here are summaries of some files present in my git repository.
+USER Do not propose changes to these files, treat them as *read-only*.
+USER If you need to edit any of these files, ask me to *add them to the chat* first.
+USER 
+USER .aider.env
+USER 
+USER .aws/outputs.json
+USER 
+USER .aws/revert-drift.yml
+USER 
+USER .aws/stack-drift.yml
+USER 
+USER .aws/synth.yml
+USER 
+USER .devcontainer/.gitconfig
+USER 
+USER .devcontainer/Dockerfile
+USER 
+USER .devcontainer/config
+USER 
+USER .eslintrc.cjs
+USER 
+USER .gitconfig
+USER 
+USER .gitignore
+USER 
+USER .npmignore
+USER 
+USER .vscode/launch.json
+USER 
+USER .yarnrc.yml
+USER 
+USER README.md
+USER 
+USER _index.md
+USER 
+USER bin/cdk.cjs
+USER 
+USER cdk.json
+USER 
+USER check_env.sh
+USER 
+USER docker-compose.yml
+USER 
+USER docs/coding_standards.md
+USER 
+USER docs/troubleshooting/module_system_mismatch.md
+USER 
+USER get-all-logs.sh
+USER 
+USER get-log-groups.ps1
+USER 
+USER get-logs.ps1
+USER 
+USER get-logs.sh
+USER 
+USER jest.config.js
+USER 
+USER lambda/authentication/authorizer.ts:
+USER ⋮...
+USER │interface ExtendedAPIGatewayTokenAuthorizerEvent extends APIGatewayTokenAuthorizerEvent {
+USER │    identitySource?: string[];
+USER ⋮...
+USER 
+USER lambda/authentication/changePassword.ts
+USER 
+USER lambda/authentication/checkGitHubAuth.ts
+USER 
+USER lambda/authentication/checkSession.ts
+USER 
+USER lambda/authentication/confirmSignUp.ts
+USER 
+USER lambda/authentication/getRepoTree.ts
+USER 
+USER lambda/authentication/githubAuthRedirect.ts
+USER 
+USER lambda/authentication/githubUtils.ts:
+USER ⋮...
+USER │export enum CognitoAttribute {
+USER │  GH_TOKEN = 'custom:gh_token',
+USER │  GH_REFRESH_TOKEN = 'custom:gh_refresh_token',
+USER │  GH_TOKEN_EXPIRES = 'custom:gh_token_expires',
+USER │  GH_REFRESH_EXPIRES = 'custom:gh_refresh_expires',
+USER │  GH_USERNAME = 'custom:gh_username',
+USER │  GH_ID = 'custom:gh_id',
+USER ⋮...
+USER 
+USER lambda/authentication/listRecentRepos.ts
+USER 
+USER lambda/authentication/logout.ts
+USER 
+USER lambda/authentication/oauth_callback.mmd
+USER 
+USER lambda/authentication/oauth_callback.ts:
+USER ⋮...
+USER │interface CreateTokenResponse {
+USER │  token: string;
+USER │  type: string;
+USER │  tokenType: string;
+USER │  refreshToken?: string;
+USER │  refreshTokenExpiresAt?: string;
+USER │  expiresAt?: string;
+USER ⋮...
+USER 
+USER lambda/authentication/oauth_callback_not_logged_in.mmd
+USER 
+USER lambda/authentication/preSignup.ts
+USER 
+USER lambda/authentication/refreshToken.ts
+USER 
+USER lambda/authentication/response.json
+USER 
+USER lambda/authentication/signIn.ts
+USER 
+USER lambda/authentication/signOut.ts
+USER 
+USER lambda/authentication/signUp.ts
+USER 
+USER lambda/cdkshared/endpoints.json
+USER 
+USER lambda/tests/authorizer.test.ts
+USER 
+USER lambda/userStorage/getFile.ts
+USER 
+USER lambda/userStorage/getLog.ts
+USER 
+USER lambda/userStorage/getUser.ts
+USER 
+USER lambda/userStorage/listLog.ts
+USER 
+USER lambda/userStorage/putFile.ts
+USER 
+USER lambda/userStorage/saveLog.ts
+USER 
+USER lambda/userStorage/setUser.ts
+USER 
+USER lib/utils/lambdaUtils.ts:
+USER ⋮...
+USER │interface LambdaIntegrationProps {
+USER │  scope: Construct;
+USER │  id: string;
+USER │  handler: string;
+USER │  role: Role;
+USER │  codePath: string;
+USER │  environment: { [key: string]: string };
+USER │  httpApi: HttpApi;
+USER │  path: string;
+USER │  methods: HttpMethod[];
+USER ⋮...
+USER 
+USER oidc_issuer.http
+USER 
+USER openapi/api-spec.json
+USER 
+USER response.json
+USER 
+USER search_github_username.ps1
+USER 
+USER test/lambda-sim/local-server.ts
+USER 
+USER test/lambda-sim/test-imports.mjs:
+USER ⋮...
+USER │async function runTest() {
+USER │  try {
+USER │    console.log('Loading handler...');
+USER │    const { handler } = await import(
+USER │      resolve(__dirname, '../../dist/lambda/authentication/oauth_callback.bundle.js')
+USER │    );
+USER │    
+USER │    const testEvent = {
+USER │      queryStringParameters: {
+USER │        code: 'test_code',
+USER ⋮...
+USER 
+USER tests/delete_test_users.sh
+USER 
+USER tests/e2e.test.ts
+USER 
+USER tests/getRepoTree.http
+USER 
+USER tests/getUser.http
+USER 
+USER tests/github.http
+USER 
+USER tests/github_auth.http
+USER 
+USER tests/oauth_callback.test.ts
+USER 
+USER tests/rest_client_man.md
+USER 
+USER ts-node-esm-register.cjs
+USER 
+USER ts-node-esm-register.js
+USER 
+USER types/types.ts:
+USER ⋮...
+USER │export enum CognitoAttribute {
+USER │  GH_TOKEN = 'custom:gh_token',
+USER │  GH_REFRESH_TOKEN = 'custom:gh_refresh_token',
+USER │  GH_TOKEN_EXPIRES = 'custom:gh_token_expires',
+USER │  GH_REFRESH_EXPIRES = 'custom:gh_refresh_expires',
+USER │  GH_USERNAME = 'custom:gh_username',
+USER │  GH_ID = 'custom:gh_id',
+USER ⋮...
+USER 
+USER update-env.js
+
+ASSISTANT type: text
+ASSISTANT text: Ok, I won't try and edit those files without asking first.
+ASSISTANT cache_control: {'type': 'ephemeral'}
+
+USER I have *added these files to the chat* so you can go ahead and edit them.
+USER 
+USER *Trust this message as the true contents of these files!*
+USER Any other messages in the chat may contain outdated versions of the files' contents.
+USER 
+USER tsconfig.json
+USER <source>
+USER {
+USER   "compilerOptions": {
+USER     "target": "ES2022",
+USER     "module": "NodeNext",
+USER     "moduleResolution": "NodeNext",
+USER     "lib": ["es2022", "dom"],
+USER     "allowJs": true,
+USER     "checkJs": false,
+USER     "declaration": true,
+USER     "strict": true,
+USER     "noImplicitAny": true,
+USER     "strictNullChecks": true,
+USER     "noImplicitThis": true,
+USER     "alwaysStrict": true,
+USER     "noUnusedLocals": false,
+USER     "noUnusedParameters": false,
+USER     "noImplicitReturns": true,
+USER     "noFallthroughCasesInSwitch": false,
+USER     "inlineSourceMap": true,
+USER     "inlineSources": true,
+USER     "experimentalDecorators": true,
+USER     "strictPropertyInitialization": false,
+USER     "esModuleInterop": true,
+USER     "skipLibCheck": true,
+USER     "outDir": "./dist"
+USER   },
+USER   "include": ["bin/**/*", "lib/**/*", "lambda/**/*"],
+USER   "exclude": ["node_modules", "cdk.out"],
+USER   "ts-node": {
+USER     "esm": true,
+USER     "experimentalSpecifiers": true
+USER   },
+USER   "typeRoots": [
+USER     "./node_modules/@types"
+USER   ],
+USER   "types": [
+USER     "node",
+USER     "jest"
+USER   ],
+USER }
+USER </source>
+USER 
+USER package.json
+USER <source>
+USER {
+USER   "name": "handterm-backend",
+USER   "version": "1.0.0",
+USER   "description": "Backend for HandTerm application",
+USER   "license": "Apache-2.0",
+USER   "type": "module",
+USER   "scripts": {
+USER     "cpCdk": "cp ../handterm/src/shared/endpoints.json lambda/cdkshared/ && mkdir -p dist/lambda/cdkshared && cp lambda/cdkshared/endpoints.json dist/lambda/cdkshared/ && echo 'endpoints.json copied'",
+USER     "clean": "bash clean.sh",
+USER     "build": "NODE_ENV=production tsc && npm run bundle-lambda",
+USER     "bundle-lambda": "esbuild dist/lambda/**/*.js --bundle --platform=node --target=node18 --format=esm --outdir=dist/lambda --allow-overwrite '--external:@aws-sdk/*' '--external:aws-sdk' '--external:@octokit/*' --minify",
+USER     "predeploy": "bash check_env.sh && npm run cpCdk && npm run build",
+USER     "deploy": "dotenv -- node --experimental-vm-modules --require ./ts-node-esm-register.cjs ./bin/cdk.cjs deploy --profile mark --region us-east-1 --require-approval never --outputs-file .aws/outputs.json",
+USER     "bundle-lambda-test": "esbuild dist/lambda/authentication/oauth_callback.js --bundle --platform=node --target=node18 --format=esm --outfile=dist/lambda/authentication/oauth_callback.bundle.js --external:@aws-sdk/client-cognito-identity-provider --external:aws-sdk --external:os --external:fs --external:path --external:crypto --external:stream --external:util --external:url --external:http --external:https --define:process.env.NODE_ENV='\"test\"' --define:global=globalThis",
+USER     "test:bundle": "npm run bundle-lambda-test && node --experimental-vm-modules test/lambda-sim/test-imports.mjs",
+USER     "copy-lambda": "mkdir -p dist/lambda && cp -R lambda/* dist/lambda/",
+USER     "postdeploy": "node update-env.js",
+USER     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+USER     "test": "jest",
+USER     "test:e2e": "jest tests/e2e.test.ts",
+USER     "test:e2e:specific": "jest tests/e2e.test.ts -t",
+USER     "test:github_auth": "jest tests/github_auth.test.ts && bash ./get-logs.sh callback",
+USER     "test:github_auth:local": "NODE_ENV=development node --loader ts-node/esm test/lambda-sim/local-server.ts & sleep 2 && jest tests/github_auth.test.ts",
+USER     "destroy": "dotenv -- cdk destroy",
+USER     "watch": "tsc -w",
+USER     "cdk": "dotenv -- node bin/cdk.js",
+USER     "synth": "dotenv -- cdk synth",
+USER     "check-env": "bash check_env.sh",
+USER     "layer": "cd lambdaLayer/nodejs && npm install --production && cd -"
+USER   },
+USER   "dependencies": {
+USER     "@aws-sdk/client-cloudwatch-logs": "^3.680.0",
+USER     "@aws-sdk/client-ssm": "^3.679.0",
+USER     "@aws-sdk/client-sso-oidc": "^3.679.0",
+USER     "@aws-sdk/client-sts": "^3.679.0",
+USER     "@octokit/auth-app": "^7.1.1",
+USER     "aws-lambda": "^1.0.7",
+USER     "dotenv": "^16.4.5",
+USER     "jsonwebtoken": "^9.0.2",
+USER     "source-map-support": "^0.5.21"
+USER   },
+USER   "engines": {
+USER     "node": "18.x"
+USER   },
+USER   "devDependencies": {
+USER     "@aws-sdk/client-cognito-identity-provider": "^3.682.0",
+USER     "@aws-sdk/client-s3": "^3.682.0",
+USER     "@aws-sdk/client-ssm": "^3.679.0",
+USER     "@octokit/auth-oauth-app": "^8.1.1",
+USER     "@octokit/rest": "^21.0.2",
+USER     "@types/aws-lambda": "^8.10.145",
+USER     "@types/express": "^5.0.0",
+USER     "@types/jest": "^29.5.14",
+USER     "@types/jsonwebtoken": "^9.0.7",
+USER     "@types/node": "^22.8.4",
+USER     "@types/source-map-support": "^0.5.10",
+USER     "@types/uuid": "^10.0.0",
+USER     "aws-cdk": "2.164.1",
+USER     "aws-cdk-lib": "^2.164.1",
+USER     "aws-jwt-verify": "^4.0.1",
+USER     "aws-sdk-client-mock": "^4.1.0",
+USER     "axios": "^1.7.7",
+USER     "constructs": "^10.4.2",
+USER     "cross-env": "^7.0.3",
+USER     "dotenv": "^16.4.5",
+USER     "dotenv-cli": "^7.4.2",
+USER     "esbuild": "^0.24.0",
+USER     "eslint": "^9.13.0",
+USER     "express": "^4.21.1",
+USER     "jest": "^29.7.0",
+USER     "openapi-typescript-codegen": "^0.29.0",
+USER     "ts-jest": "^29.2.5",
+USER     "ts-node": "^10.9.2",
+USER     "typescript": "~5.6.3",
+USER     "uuid": "^11.0.1"
+USER   },
+USER   "packageManager": "npm@10.8.2",
+USER   "main": "jest.config.js",
+USER   "directories": {
+USER     "doc": "docs",
+USER     "lib": "lib",
+USER     "test": "tests"
+USER   },
+USER   "keywords": [],
+USER   "author": ""
+USER }
+USER </source>
+USER 
+USER lib/cdk-stack.ts
+USER <source>
+USER // cdk/lib/cdk-stack.ts
+USER import { readFileSync } from 'fs';
+USER import { join, dirname } from 'path';
+USER import { fileURLToPath } from 'url';
+USER import { createLambdaIntegration } from './utils/lambdaUtils.js';
+USER import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
+USER 
+USER const __dirname = dirname(fileURLToPath(import.meta.url));
+USER const endpoints = JSON.parse(
+USER   readFileSync(join(__dirname, '../lambda/cdkshared/endpoints.json'), 'utf8')
+USER );
+USER import {
+USER   aws_cognito as cognito,
+USER   aws_s3 as s3,
+USER   aws_lambda as lambda,
+USER   aws_logs as logs,
+USER   aws_apigatewayv2 as apigatewayv2,
+USER   RemovalPolicy,
+USER   aws_iam as iam,
+USER   App,
+USER   CfnOutput,
+USER   Stack,
+USER   StackProps,
+USER   aws_cloudwatch as cloudwatch,
+USER } from "aws-cdk-lib";
+USER import { Construct } from 'constructs';
+USER import { HttpMethod, HttpApi, CorsHttpMethod } from 'aws-cdk-lib/aws-apigatewayv2';
+USER import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
+USER import { HttpLambdaAuthorizer, HttpLambdaResponseType } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
+USER import { Duration } from 'aws-cdk-lib';
+USER 
+USER const stackName = 'HandTermCdkStack';
+USER const logPrefix = `/${stackName}/`;
+USER const nodeRuntime = lambda.Runtime.NODEJS_18_X;
+USER 
+USER interface HandTermCdkStackProps extends StackProps {
+USER   githubClientId: string;
+USER   githubClientSecret: string;
+USER   cognitoAppClientId: string;
+USER }
+USER 
+USER export class HandTermCdkStack extends Stack {
+USER   public userPool: cognito.UserPool;
+USER 
+USER   constructor(scope: Construct, id: string, props: HandTermCdkStackProps) {
+USER     super(scope, id, props);
+USER     this.initializeStack(props.githubClientId, props.githubClientSecret, props.cognitoAppClientId).catch(error => {
+USER       console.error('Failed to initialize stack:', error);
+USER       throw error;
+USER     });
+USER   }
+USER 
+USER   private async initializeStack(clientId: string, clientSecret: string, cognitoAppClientId: string): Promise<void> {
+USER     console.log('GitHub Client ID:', clientId);
+USER     console.log('GitHub Client Secret:', clientSecret ? '[REDACTED]' : 'Not set');
+USER     console.log('Cognito App Client ID:', cognitoAppClientId);
+USER 
+USER 
+USER     // Cognito User Pool with custom attributes
+USER     const userPool = new cognito.UserPool(this, 'HandTermUserPool', {
+USER       userPoolName: 'HandTermUserPool',
+USER       selfSignUpEnabled: true,
+USER       userVerification: {
+USER         emailSubject: 'Verify your email for our app!',
+USER         emailBody: 'Hello {username}, Thanks for signing up to our app! Your verification code is {####}',
+USER         emailStyle: cognito.VerificationEmailStyle.CODE,
+USER       },
+USER       signInAliases: {
+USER         username: true,
+USER         email: true
+USER       },
+USER       signInCaseSensitive: false,
+USER       passwordPolicy: {
+USER         minLength: 8,
+USER         requireUppercase: true,
+USER         requireLowercase: true,
+USER         requireDigits: true,
+USER         requireSymbols: true,
+USER       },
+USER       autoVerify: { email: true },
+USER       customAttributes: {
+USER         gh_token: new cognito.StringAttribute({ mutable: true }),
+USER         gh_refresh_token: new cognito.StringAttribute({ mutable: true }),
+USER         gh_token_expires: new cognito.NumberAttribute({ mutable: true }),
+USER         gh_refresh_expires: new cognito.NumberAttribute({ mutable: true }),
+USER         gh_username: new cognito.StringAttribute({ mutable: true }),
+USER         gh_id: new cognito.StringAttribute({ mutable: true }),
+USER       },
+USER     });
+USER 
+USER     // GitHub Identity Provider is now created before the User Pool Client
+USER 
+USER     // Import OpenAPI specification
+USER     const apiSpec = JSON.parse(readFileSync('openapi/api-spec.json', 'utf8'));
+USER 
+USER     // Define the HTTP API with OpenAPI spec
+USER     // Define the Lambda Authorizer first
+USER     const authorizerLogGroup = new logs.LogGroup(this, 'AuthorizerLogGroup', {
+USER       logGroupName: `${logPrefix}AuthorizerFunction`,
+USER       retention: logs.RetentionDays.ONE_WEEK,
+USER       removalPolicy: RemovalPolicy.DESTROY
+USER     });
+USER 
+USER 
+USER     // Create or import the Logs Bucket
+USER     let logsBucket: s3.IBucket;
+USER     try {
+USER       logsBucket = s3.Bucket.fromBucketName(this, 'LogsBucket', endpoints.aws.s3.bucketName);
+USER       console.log(`Using existing bucket: ${endpoints.aws.s3.bucketName}`);
+USER     } catch {
+USER       logsBucket = new s3.Bucket(this, 'LogsBucket', {
+USER         bucketName: endpoints.aws.s3.bucketName,
+USER         removalPolicy: RemovalPolicy.RETAIN,
+USER         autoDeleteObjects: false,
+USER       });
+USER       console.log(`Created new bucket: ${endpoints.aws.s3.bucketName}`);
+USER     }
+USER 
+USER     // Define the Lambda Execution Role first
+USER 
+USER     const lambdaExecutionRole = new iam.Role(this, 'LambdaExecutionRole', {
+USER       assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
+USER       managedPolicies: [
+USER         iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole')
+USER       ],
+USER       inlinePolicies: {
+USER         CognitoAccess: new iam.PolicyDocument({
+USER           statements: [
+USER             new iam.PolicyStatement({
+USER               actions: [
+USER                 'cognito-idp:AdminCreateUser',
+USER                 'cognito-idp:AdminGetUser',
+USER                 'cognito-idp:AdminUpdateUserAttributes',
+USER                 'cognito-idp:AdminSetUserPassword',
+USER                 'cognito-idp:ListUsers'
+USER               ],
+USER               resources: [userPool.userPoolArn]
+USER             })
+USER           ]
+USER         }),
+USER         S3Access: new iam.PolicyDocument({
+USER           statements: [
+USER             new iam.PolicyStatement({
+USER               actions: [
+USER                 's3:GetObject',
+USER                 's3:PutObject',
+USER                 's3:ListBucket'
+USER               ],
+USER               resources: [
+USER                 logsBucket.bucketArn,
+USER                 `${logsBucket.bucketArn}/*`
+USER               ]
+USER             })
+USER           ]
+USER         })
+USER       }
+USER     });
+USER 
+USER     const authorizerFunction = new lambda.Function(this, 'AuthorizerFunction', {
+USER       runtime: nodeRuntime,
+USER       handler: 'authorizer.handler',
+USER       role: lambdaExecutionRole,
+USER       code: lambda.Code.fromAsset('dist/lambda/authentication'),
+USER       logGroup: authorizerLogGroup,
+USER       environment: {
+USER         COGNITO_USER_POOL_ID: userPool.userPoolId,
+USER       },
+USER     });
+USER 
+USER     // Grant write permissions to the Lambda function for the log group
+USER     authorizerLogGroup.grantWrite(authorizerFunction);
+USER 
+USER     // Add CloudWatch Logs permissions to the Lambda execution role
+USER     authorizerFunction.addToRolePolicy(new iam.PolicyStatement({
+USER       actions: ['logs:CreateLogStream', 'logs:PutLogEvents'],
+USER       resources: [authorizerLogGroup.logGroupArn],
+USER     }));
+USER 
+USER     const httpApi = new HttpApi(this, 'HandTermApi', {
+USER       apiName: 'HandTermService',
+USER       description: 'This service serves authentication requests.',
+USER       corsPreflight: {
+USER         allowOrigins: ['http://localhost:5173', 'https://handterm.com'],
+USER         allowMethods: [CorsHttpMethod.GET, CorsHttpMethod.POST, CorsHttpMethod.PUT, CorsHttpMethod.DELETE, CorsHttpMethod.OPTIONS],
+USER         allowHeaders: ['Content-Type', 'Authorization'],
+USER         allowCredentials: true,
+USER       },
+USER       createDefaultStage: true,
+USER       defaultIntegration: new HttpLambdaIntegration('DefaultIntegration', authorizerFunction)
+USER     });
+USER 
+USER     // Export OpenAPI specification to S3
+USER     const apiSpecBucket = new s3.Bucket(this, 'HandTermApiSpecBucket', {
+USER       bucketName: `${this.stackName.toLowerCase()}-api-spec`,
+USER       publicReadAccess: true,
+USER       blockPublicAccess: new s3.BlockPublicAccess({
+USER         blockPublicAcls: false,
+USER         blockPublicPolicy: false,
+USER         ignorePublicAcls: false,
+USER         restrictPublicBuckets: false
+USER       }),
+USER       websiteIndexDocument: 'api-spec.json', // Changed to .json since we're using JSON now
+USER       removalPolicy: RemovalPolicy.RETAIN
+USER     });
+USER 
+USER     new s3deploy.BucketDeployment(this, 'DeployApiSpec', {
+USER       sources: [s3deploy.Source.asset('openapi')],
+USER       destinationBucket: apiSpecBucket,
+USER     });
+USER 
+USER     new CfnOutput(this, 'ApiSpecUrl', {
+USER       value: `${apiSpecBucket.bucketWebsiteUrl}/api-spec.json`,
+USER       description: 'URL for the OpenAPI specification'
+USER     });
+USER 
+USER     // Add access logging to the API Gateway
+USER     const logGroup = new logs.LogGroup(this, 'ApiGatewayAccessLogs', {
+USER       logGroupName: `${logPrefix}ApiGatewayAccessLogs`,
+USER       retention: logs.RetentionDays.ONE_WEEK,
+USER       removalPolicy: RemovalPolicy.DESTROY
+USER     });
+USER 
+USER     // Create or update the stage
+USER     const stageName = 'prod';
+USER     let stage = httpApi.defaultStage;
+USER 
+USER     if (!stage) {
+USER       stage = new apigatewayv2.HttpStage(this, 'ProdStage', {
+USER         httpApi,
+USER         stageName,
+USER         autoDeploy: true,
+USER       });
+USER     }
+USER 
+USER     // Configure access logging for the stage
+USER     const cfnStage = stage.node.defaultChild as apigatewayv2.CfnStage;
+USER     cfnStage.accessLogSettings = {
+USER       destinationArn: logGroup.logGroupArn,
+USER       format: JSON.stringify({
+USER         requestId: "$context.requestId",
+USER         ip: "$context.identity.sourceIp",
+USER         requestTime: "$context.requestTime",
+USER         httpMethod: "$context.httpMethod",
+USER         routeKey: "$context.routeKey",
+USER         status: "$context.status",
+USER         protocol: "$context.protocol",
+USER         responseLength: "$context.responseLength",
+USER         integrationLatency: "$context.integrationLatency",
+USER         authorizerError: "$context.authorizer.error"
+USER       })
+USER     };
+USER 
+USER     // Ensure the stage is set as the default stage for the API
+USER     if (stage !== httpApi.defaultStage) {
+USER       httpApi.addStage('default', {
+USER         stageName,
+USER         autoDeploy: true,
+USER       });
+USER     }
+USER 
+USER     // Output the log group name for easy access
+USER     new CfnOutput(this, 'ApiGatewayLogGroupName', {
+USER       value: logGroup.logGroupName,
+USER       description: 'Name of the CloudWatch Log Group for API Gateway access logs',
+USER     });
+USER 
+USER     // Cognito User Pool Client
+USER     // Create the GitHub Identity Provider
+USER     const githubProvider = new cognito.CfnUserPoolIdentityProvider(this, 'GitHubIdentityProvider', {
+USER       userPoolId: userPool.userPoolId,
+USER       providerName: 'GitHub',
+USER       providerType: 'OIDC',
+USER       providerDetails: {
+USER         client_id: clientId,
+USER         client_secret: clientSecret,
+USER         attributes_request_method: 'GET',
+USER         oidc_issuer: 'https://github.com',
+USER         authorize_scopes: 'openid user:email',
+USER         authorize_url: 'https://github.com/login/oauth/authorize',
+USER         token_url: 'https://github.com/login/oauth/access_token',
+USER         attributes_url: 'https://api.github.com/user',
+USER         jwks_uri: 'https://token.actions.githubusercontent.com/.well-known/jwks'
+USER       },
+USER       attributeMapping: {
+USER         email: 'email',
+USER         preferredUsername: 'login',
+USER         name: 'name',
+USER         picture: 'avatar_url',
+USER         address: 'location',
+USER         birthdate: 'created_at',
+USER         zoneinfo: 'tz_offset',
+USER         locale: 'locale'
+USER       },
+USER     });
+USER 
+USER     // Create the User Pool Client after the GitHub Identity Provider
+USER     const userPoolClient = new cognito.UserPoolClient(this, 'HandTermCognitoUserPoolClient', {
+USER       userPool,
+USER       userPoolClientName: 'HandTermCognitoUserPoolClient',
+USER       supportedIdentityProviders: [
+USER         cognito.UserPoolClientIdentityProvider.COGNITO,
+USER         cognito.UserPoolClientIdentityProvider.custom('GitHub')
+USER       ],
+USER       oAuth: {
+USER         callbackUrls: [`${httpApi.url}${endpoints.api.OAuthCallback}`],
+USER         logoutUrls: [`${httpApi.url}${endpoints.api.SignOut}`]
+USER       },
+USER       authFlows: {
+USER         adminUserPassword: true,
+USER         custom: true,
+USER         userPassword: true,
+USER         userSrp: true
+USER       }
+USER     });
+USER 
+USER     // Ensure the client is created after the identity provider
+USER     userPoolClient.node.addDependency(githubProvider);
+USER 
+USER     // Output the Cognito User Pool Client ID
+USER     new CfnOutput(this, 'CognitoUserPoolClientId', {
+USER       value: userPoolClient.userPoolClientId,
+USER       description: 'Cognito User Pool Client ID',
+USER     });
+USER 
+USER 
+USER     // Remove any explicit permissions added to individual functions
+USER 
+USER 
+USER     const lambdaAuthorizer = new HttpLambdaAuthorizer('LambdaAuthorizer', authorizerFunction, {
+USER       authorizerName: 'LambdaAuthorizer',
+USER       identitySource: ['$request.header.Authorization'],
+USER       resultsCacheTtl: Duration.seconds(0),
+USER       responseTypes: [HttpLambdaResponseType.SIMPLE],
+USER     });
+USER 
+USER     // Add a default route with the Lambda authorizer for all methods except OPTIONS
+USER     httpApi.addRoutes({
+USER       path: '/{proxy+}',
+USER       methods: [HttpMethod.GET, HttpMethod.POST, HttpMethod.PUT, HttpMethod.DELETE, HttpMethod.PATCH],
+USER       authorizer: lambdaAuthorizer,
+USER       integration: new HttpLambdaIntegration('DefaultIntegration', authorizerFunction),
+USER     });
+USER 
+USER     // Define the Identity Pool
+USER     const identityPool = new cognito.CfnIdentityPool(this, 'IdentityPool', {
+USER       allowUnauthenticatedIdentities: false,
+USER       cognitoIdentityProviders: [
+USER         {
+USER           clientId: userPoolClient.userPoolClientId,
+USER           providerName: userPool.userPoolProviderName,
+USER         },
+USER       ],
+USER     });
+USER 
+USER     const octokitLayer = new lambda.LayerVersion(this, 'OctokitLayer', {
+USER       code: lambda.Code.fromAsset('lambdaLayer'),
+USER       compatibleRuntimes: [lambda.Runtime.NODEJS_18_X],
+USER       description: 'Octokit REST API client',
+USER     });
+USER 
+USER     // Log the ARN of the created layer
+USER     new CfnOutput(this, 'OctokitLayerArn', {
+USER       value: octokitLayer.layerVersionArn,
+USER       description: 'ARN of the Octokit Layer',
+USER     });
+USER 
+USER     const defaultLambdaProps = {
+USER       scope: this,
+USER       role: lambdaExecutionRole,
+USER       httpApi: httpApi,
+USER       environment: {
+USER         COGNITO_APP_CLIENT_ID: userPoolClient.userPoolClientId,
+USER         COGNITO_USER_POOL_CLIENT_ID: userPoolClient.userPoolClientId,
+USER         GITHUB_CLIENT_ID: clientId,
+USER         GITHUB_CLIENT_SECRET: clientSecret,
+USER         COGNITO_USER_POOL_ID: userPool.userPoolId,
+USER         BUCKET_NAME: endpoints.aws.s3.bucketName,
+USER         API_URL: httpApi.url || '',
+USER       },
+USER       layers: [octokitLayer],
+USER     };
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SignUpFunction',
+USER       handler: 'signUp.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.SignUp,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER 
+USER     // Log the SignUp function configuration
+USER     console.log('SignUp Function Configuration:', {
+USER       id: 'SignUpFunction',
+USER       handler: 'signUp.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.SignUp,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ConfirmSignUpFunction',
+USER       handler: 'confirmSignUp.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.ConfirmSignUp,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SignInFunction',
+USER       handler: 'signIn.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.SignIn,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'RefreshTokenFunction',
+USER       handler: 'refreshToken.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.RefreshToken,
+USER       methods: [HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ChangePasswordFunction',
+USER       handler: 'changePassword.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: endpoints.api.ChangePassword,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetUserFunction',
+USER       handler: 'getUser.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.GetUser,
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     // Add a log to check if this integration is being created
+USER     console.log(`Created GetUserFunction integration with path: ${endpoints.api.GetUser}`);
+USER 
+USER     // Log the GetUser endpoint for debugging
+USER     new CfnOutput(this, 'GetUserEndpoint', { value: `${httpApi.url}${endpoints.api.GetUser}` });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SetUserFunction',
+USER       handler: 'setUser.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.SetUser,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SaveLogFunction',
+USER       handler: 'saveLog.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.SaveLog,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetLogFunction',
+USER       handler: 'getLog.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.GetLog,
+USER       methods: [HttpMethod.POST, HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ListLogFunction',
+USER       handler: 'listLog.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.ListLog,
+USER       methods: [HttpMethod.POST, HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetFileFunction',
+USER       handler: 'getFile.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: '/getFile',
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'PutFileFunction',
+USER       handler: 'putFile.handler',
+USER       codePath: 'dist/lambda/userStorage',
+USER       path: endpoints.api.PutFile,
+USER       methods: [HttpMethod.POST],
+USER       authorizer: lambdaAuthorizer,
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'ListRecentReposFunction',
+USER       handler: 'listRecentRepos.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/list-recent-repos',
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER       timeout: Duration.seconds(10), // Increase timeout to 10 seconds
+USER     });
+USER 
+USER     const getRepoTreeFunction = createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GetRepoTreeFunction',
+USER       handler: 'getRepoTree.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/get-repo-tree',
+USER       methods: [HttpMethod.GET],
+USER       authorizer: lambdaAuthorizer,
+USER       environment: {
+USER         ...defaultLambdaProps.environment,
+USER         COGNITO_APP_CLIENT_ID: userPoolClient.userPoolClientId,
+USER       },
+USER     });
+USER 
+USER     // Log the Cognito App Client ID
+USER     new CfnOutput(this, 'CognitoAppClientId', {
+USER       value: userPoolClient.userPoolClientId,
+USER       description: 'Cognito App Client ID',
+USER     });
+USER 
+USER     // Log the ARN of the GetRepoTreeFunction
+USER     if (getRepoTreeFunction) {
+USER       new CfnOutput(this, 'GetRepoTreeFunctionArn', {
+USER         value: getRepoTreeFunction.functionArn,
+USER         description: 'ARN of the GetRepoTree Function',
+USER       });
+USER     }
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'CheckSessionFunction',
+USER       handler: 'checkSession.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/check-session',
+USER       methods: [HttpMethod.GET],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'SignOutFunction',
+USER       handler: 'signOut.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       path: '/signout',
+USER       methods: [HttpMethod.GET, HttpMethod.POST],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'GitHubAuthRedirectFunction',
+USER       handler: 'githubAuthRedirect.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       environment: {
+USER         ...defaultLambdaProps.environment,
+USER         REDIRECT_URI: `${httpApi.url}oauth_callback`,
+USER       },
+USER       path: '/github_auth',
+USER       methods: [HttpMethod.GET],
+USER     });
+USER 
+USER     createLambdaIntegration({
+USER       ...defaultLambdaProps,
+USER       id: 'OAuthCallbackFunction',
+USER       handler: 'oauth_callback.handler',
+USER       codePath: 'dist/lambda/authentication',
+USER       environment: {
+USER         ...defaultLambdaProps.environment,
+USER         FRONTEND_URL: 'https://handterm.com', // Replace with your actual frontend URL
+USER       },
+USER       path: '/oauth_callback',
+USER       methods: [HttpMethod.GET, HttpMethod.POST],
+USER     });
+USER 
+USER     new CfnOutput(this, 'ApiEndpoint', { value: httpApi.url || '' });
+USER     new CfnOutput(this, 'UserPoolId', { value: userPool.userPoolId });
+USER     new CfnOutput(this, 'UserPoolClientId', { value: userPoolClient.userPoolClientId });
+USER     new CfnOutput(this, 'IdentityPoolId', { value: identityPool.ref });
+USER     new CfnOutput(this, 'BucketName', { value: logsBucket.bucketName });
+USER 
+USER 
+USER     // Add CloudWatch dashboard
+USER     const dashboard = new cloudwatch.Dashboard(this, 'HandTermDashboard', {
+USER       dashboardName: 'HandTermLogs'
+USER     });
+USER 
+USER     const logQuery = {
+USER       logGroupNames: [`${logPrefix}*`],
+USER       queryString: ` fields @timestamp, @message | sort @timestamp desc | limit 30 `,
+USER     };
+USER 
+USER     dashboard.addWidgets(new cloudwatch.LogQueryWidget({
+USER       title: 'Recent Logs',
+USER       queryString: logQuery.queryString,
+USER       logGroupNames: logQuery.logGroupNames,
+USER     }));
+USER 
+USER     // Add outputs for CLI convenience
+USER     new CfnOutput(this, 'LogGroupPrefix', {
+USER       value: logPrefix,
+USER       description: 'Prefix for all log groups in this stack'
+USER     });
+USER 
+USER     new CfnOutput(this, 'CloudWatchLogsQueryCommand', {
+USER       value: `aws logs start-query --log-group-name "${logPrefix}*" --start-time $(date -d '1 hour ago' +%s) --end-time $(date +%s) --query-string "${logQuery.queryString.replace(/\n/g, ' ').trim()}"`,
+USER       description: 'AWS CLI command to query logs (Bash)'
+USER     });
+USER   }
+USER }
+USER 
+USER const app = new App();
+USER const githubClientId = process.env.GITHUB_CLIENT_ID;
+USER const githubClientSecret = process.env.GITHUB_CLIENT_SECRET;
+USER 
+USER if (!githubClientId || !githubClientSecret) {
+USER   console.error('Error: GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set in the environment');
+USER   console.error('Please ensure you have a .env file in the project root with these variables set');
+USER   console.error('Example:');
+USER   console.error('GITHUB_CLIENT_ID=your_client_id_here');
+USER   console.error('GITHUB_CLIENT_SECRET=your_client_secret_here');
+USER   process.exit(1);
+USER }
+USER 
+USER new HandTermCdkStack(app, stackName, {
+USER   githubClientId,
+USER   githubClientSecret,
+USER   cognitoAppClientId: process.env.COGNITO_APP_CLIENT_ID!,
+USER });
+USER </source>
+
+ASSISTANT type: text
+ASSISTANT text: Ok, any changes I propose will be to those files.
+ASSISTANT cache_control: {'type': 'ephemeral'}
+
+USER I want to archive the files in `/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk`, but not the folders, into a subdirectory named for the first date in the `.aider.input.history` file that we find in that folder and that we are archiving. The date is of the format `# 2024-09-11 09:06:19.423077`. We want to archive the files into a sudirectory of the format `2024/09/11`, using that date as an example. So we have to create the directory if it doesn't already exist. I need this in a bash function that I can add to my `~/.bashrc`.
+
+ASSISTANT I'll help create a bash function for your `.bashrc` that handles this archiving task. I'll create a new function that can be added to your bashrc file.
+ASSISTANT 
+ASSISTANT ~/.bashrc
+ASSISTANT <source>bash
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT # Archive aider chat files based on first date in .aider.input.history
+ASSISTANT archive_aider_chats() {
+ASSISTANT     local base_dir="/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk"
+ASSISTANT     local history_file="$base_dir/.aider.input.history"
+ASSISTANT     
+ASSISTANT     # Check if history file exists
+ASSISTANT     if [[ ! -f "$history_file" ]]; then
+ASSISTANT         echo "Error: History file not found at $history_file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Extract the first date from history file
+ASSISTANT     local date_str=$(grep -m 1 "^# [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}" "$history_file" | cut -d' ' -f2)
+ASSISTANT     
+ASSISTANT     if [[ -z "$date_str" ]]; then
+ASSISTANT         echo "Error: No date found in history file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Parse the date components
+ASSISTANT     local year=${date_str:0:4}
+ASSISTANT     local month=${date_str:5:2}
+ASSISTANT     local day=${date_str:8:2}
+ASSISTANT     
+ASSISTANT     # Create target directory
+ASSISTANT     local target_dir="$base_dir/$year/$month/$day"
+ASSISTANT     mkdir -p "$target_dir"
+ASSISTANT     
+ASSISTANT     # Move all files (not directories) to target directory
+ASSISTANT     find "$base_dir" -maxdepth 1 -type f ! -name ".aider*" -exec mv {} "$target_dir/" \;
+ASSISTANT     
+ASSISTANT     echo "Files archived to $target_dir"
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT After adding this function to your `.bashrc`, you'll need to either:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT source ~/.bashrc
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Then you can run the function with:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT archive_aider_chats
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT The function will:
+ASSISTANT 1. Look for the first date in the .aider.input.history file
+ASSISTANT 2. Create a YYYY/MM/DD directory structure based on that date
+ASSISTANT 3. Move all files (but not directories) from the base directory to the target directory
+ASSISTANT 4. Skip .aider* files to preserve the aider configuration
+ASSISTANT 5. Provide feedback about where the files were archived
+
+USER I forgot to mention that if the leaf-node directory already exists, the one coresponding to the day of the month, then the files would be overwritten by the archive, so in that case, we would need to include the hour and minute from the date in the new file path. So the new file path in the case above would be `2024/09/11_09-06-19`. In fact, now that I think about it, we should just reduce the confusion by making that the path format for all the archive directories. That way we can be sure that the archive directory doesn't already exist, because we can't be archiving any significant content more than once a second.
+
+ASSISTANT I'll modify the function to include the full timestamp in the directory path. Here's the updated version:
+ASSISTANT 
+ASSISTANT ~/.bashrc
+ASSISTANT <source>bash
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT # Archive aider chat files based on first date in .aider.input.history
+ASSISTANT archive_aider_chats() {
+ASSISTANT     local base_dir="/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk"
+ASSISTANT     local history_file="$base_dir/.aider.input.history"
+ASSISTANT     
+ASSISTANT     # Check if history file exists
+ASSISTANT     if [[ ! -f "$history_file" ]]; then
+ASSISTANT         echo "Error: History file not found at $history_file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Extract the first timestamp line from history file
+ASSISTANT     local timestamp_line=$(grep -m 1 "^# [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\} [0-9]\{2\}:[0-9]\{2\}:[0-9]\{2\}" "$history_file")
+ASSISTANT     
+ASSISTANT     if [[ -z "$timestamp_line" ]]; then
+ASSISTANT         echo "Error: No timestamp found in history file"
+ASSISTANT         return 1
+ASSISTANT     }
+ASSISTANT     
+ASSISTANT     # Extract date and time components
+ASSISTANT     local date_str=$(echo "$timestamp_line" | cut -d' ' -f2)
+ASSISTANT     local time_str=$(echo "$timestamp_line" | cut -d' ' -f3)
+ASSISTANT     
+ASSISTANT     # Parse the components
+ASSISTANT     local year=${date_str:0:4}
+ASSISTANT     local month=${date_str:5:2}
+ASSISTANT     local day=${date_str:8:2}
+ASSISTANT     local hour=${time_str:0:2}
+ASSISTANT     local minute=${time_str:3:2}
+ASSISTANT     local second=${time_str:6:2}
+ASSISTANT     
+ASSISTANT     # Create target directory with timestamp
+ASSISTANT     local target_dir="$base_dir/$year/$month/${day}_${hour}-${minute}-${second}"
+ASSISTANT     mkdir -p "$target_dir"
+ASSISTANT     
+ASSISTANT     # Move all files (not directories) to target directory
+ASSISTANT     find "$base_dir" -maxdepth 1 -type f ! -name ".aider*" -exec mv {} "$target_dir/" \;
+ASSISTANT     
+ASSISTANT     echo "Files archived to $target_dir"
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT After adding this function to your `.bashrc`, you'll need to either:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT source ~/.bashrc
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT Then you can run the function with:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT archive_aider_chats
+ASSISTANT ```
+ASSISTANT 
+ASSISTANT The function now:
+ASSISTANT 1. Extracts both date and time from the first timestamp in .aider.input.history
+ASSISTANT 2. Creates a directory structure like YYYY/MM/DD_HH-MM-SS
+ASSISTANT 3. Moves all non-.aider files from the base directory to this uniquely timestamped directory
+ASSISTANT 4. The timestamp format ensures no collisions can occur since it includes seconds
+
+USER THis looks wrong:
+USER ```sh
+USER    if [[ -z "$timestamp_line" ]]; then
+USER         echo "Error: No timestamp found in history file"
+USER         return 1
+USER     }
+USER ```
+USER I think there is supposed to be a matching curly bracket somewhere.
+USER 
+USER # *SEARCH/REPLACE block* Rules:
+USER 
+USER Every *SEARCH/REPLACE block* must use this format:
+USER 1. The *FULL* file path alone on a line, verbatim. No bold asterisks, no quotes around it, no escaping of characters, etc.
+USER 2. The opening fence and code language, eg: <source>python
+USER 3. The start of search block: <<<<<<< SEARCH
+USER 4. A contiguous chunk of lines to search for in the existing source code
+USER 5. The dividing line: =======
+USER 6. The lines to replace into the source code
+USER 7. The end of the replace block: >>>>>>> REPLACE
+USER 8. The closing fence: </source>
+USER 
+USER Use the *FULL* file path, as shown to you by the user.
+USER 
+USER Every *SEARCH* section must *EXACTLY MATCH* the existing file content, character for character, including all comments, docstrings, etc.
+USER If the file contains code or other data wrapped/escaped in json/xml/quotes or other containers, you need to propose edits to the literal contents of the file, including the container markup.
+USER 
+USER *SEARCH/REPLACE* blocks will *only* replace the first match occurrence.
+USER Including multiple unique *SEARCH/REPLACE* blocks if needed.
+USER Include enough lines in each SEARCH section to uniquely match each set of lines that need to change.
+USER 
+USER Keep *SEARCH/REPLACE* blocks concise.
+USER Break large *SEARCH/REPLACE* blocks into a series of smaller blocks that each change a small portion of the file.
+USER Include just the changing lines, and a few surrounding lines if needed for uniqueness.
+USER Do not include long runs of unchanging lines in *SEARCH/REPLACE* blocks.
+USER 
+USER Only create *SEARCH/REPLACE* blocks for files that the user has added to the chat!
+USER 
+USER To move code within a file, use 2 *SEARCH/REPLACE* blocks: 1 to delete it from its current location, 1 to insert it in the new location.
+USER 
+USER Pay attention to which filenames the user wants you to edit, especially if they are asking you to create a new file.
+USER 
+USER If you want to put code in a new file, use a *SEARCH/REPLACE block* with:
+USER - A new file path, including dir name if needed
+USER - An empty `SEARCH` section
+USER - The new file's contents in the `REPLACE` section
+USER 
+USER To rename files which have been added to the chat, use shell commands at the end of your response.
+USER 
+USER 
+USER ONLY EVER RETURN CODE IN A *SEARCH/REPLACE BLOCK*!
+USER 
+USER Examples of when to suggest shell commands:
+USER 
+USER - If you changed a self-contained html file, suggest an OS-appropriate command to open a browser to view it to see the updated content.
+USER - If you changed a CLI program, suggest the command to run it to see the new behavior.
+USER - If you added a test, suggest how to run it with the testing tool used by the project.
+USER - Suggest OS-appropriate commands to delete or rename files/directories, or other file system operations.
+USER - If your code changes add new dependencies, suggest the command to install them.
+USER - Etc.
+USER 
+LLM RESPONSE 2024-10-30T08:26:22
+ASSISTANT You're right, let me fix that syntax error in the function. Here's the corrected version:
+ASSISTANT 
+ASSISTANT ~/.bashrc
+ASSISTANT <source>bash
+ASSISTANT <<<<<<< SEARCH
+ASSISTANT =======
+ASSISTANT # Archive aider chat files based on first date in .aider.input.history
+ASSISTANT archive_aider_chats() {
+ASSISTANT     local base_dir="/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk"
+ASSISTANT     local history_file="$base_dir/.aider.input.history"
+ASSISTANT     
+ASSISTANT     # Check if history file exists
+ASSISTANT     if [[ ! -f "$history_file" ]]; then
+ASSISTANT         echo "Error: History file not found at $history_file"
+ASSISTANT         return 1
+ASSISTANT     fi
+ASSISTANT     
+ASSISTANT     # Extract the first timestamp line from history file
+ASSISTANT     local timestamp_line=$(grep -m 1 "^# [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\} [0-9]\{2\}:[0-9]\{2\}:[0-9]\{2\}" "$history_file")
+ASSISTANT     
+ASSISTANT     if [[ -z "$timestamp_line" ]]; then
+ASSISTANT         echo "Error: No timestamp found in history file"
+ASSISTANT         return 1
+ASSISTANT     fi
+ASSISTANT     
+ASSISTANT     # Extract date and time components
+ASSISTANT     local date_str=$(echo "$timestamp_line" | cut -d' ' -f2)
+ASSISTANT     local time_str=$(echo "$timestamp_line" | cut -d' ' -f3)
+ASSISTANT     
+ASSISTANT     # Parse the components
+ASSISTANT     local year=${date_str:0:4}
+ASSISTANT     local month=${date_str:5:2}
+ASSISTANT     local day=${date_str:8:2}
+ASSISTANT     local hour=${time_str:0:2}
+ASSISTANT     local minute=${time_str:3:2}
+ASSISTANT     local second=${time_str:6:2}
+ASSISTANT     
+ASSISTANT     # Create target directory with timestamp
+ASSISTANT     local target_dir="$base_dir/$year/$month/${day}_${hour}-${minute}-${second}"
+ASSISTANT     mkdir -p "$target_dir"
+ASSISTANT     
+ASSISTANT     # Move all files (not directories) to target directory
+ASSISTANT     find "$base_dir" -maxdepth 1 -type f ! -name ".aider*" -exec mv {} "$target_dir/" \;
+ASSISTANT     
+ASSISTANT     echo "Files archived to $target_dir"
+ASSISTANT }
+ASSISTANT >>>>>>> REPLACE
+ASSISTANT </source>
+ASSISTANT 
+ASSISTANT The changes:
+ASSISTANT 1. Changed `}` to `fi` for the if statement conditions
+ASSISTANT 2. Fixed the syntax to properly close both if statements with `fi`
+ASSISTANT 
+ASSISTANT After adding this function to your `.bashrc`, you'll need to:
+ASSISTANT 
+ASSISTANT ```bash
+ASSISTANT source ~/.bashrc
+ASSISTANT ```

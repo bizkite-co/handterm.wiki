@@ -1,0 +1,9 @@
+
+# 2024-10-24 18:27:53.471770
++y
+
+# 2024-10-24 18:35:59.829426
++Yes, I think we discarded the `initiateGitHubAuth` in `useAuth`, for instance. It looked like this:kj/initiate
+
+# 2024-10-24 18:36:42.161945
++/exit

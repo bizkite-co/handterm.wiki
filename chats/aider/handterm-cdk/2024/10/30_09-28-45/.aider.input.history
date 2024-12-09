@@ -1,0 +1,33 @@
+
+# 2024-10-30 09:28:45.917681
++/exit
+
+# 2024-10-30 10:42:44.675167
++/add .devcontainer/devcontainer.json
+
+# 2024-10-30 10:48:03.051075
++I want to try using devcontainers to mitigate some of the consistency and compatability problems I have been running in to in this AWS CDK project when I try to deploy it to AWS. Can you guide me through setting that up to make sure I am reducing the environment variation as much as possible? One of the problems I have been having is with dependencies that have ES modules and those with CommonJS. I don't know which one I have more of, but I have had a lot of dificulty getting those two module systems to work together. I think that if I am working in a devcontainer with the same version of Node that is used on the server, I might be able to reduce one source of variability.
+
+# 2024-10-30 10:51:24.629943
++n
+
+# 2024-10-30 10:51:32.033755
++y
+
+# 2024-10-30 10:51:32.038730
++/run npm install --save-dev cross-env
+
+# 2024-10-30 10:51:34.192855
++/run docker compose down
+
+# 2024-10-30 11:06:50.504216
++/run docker compose build --no-cache
+
+# 2024-10-30 11:08:43.226854
++/run docker compose up -d
+
+# 2024-10-30 11:47:59.810858
++How do I use the devcontainer now? I am using VS Code to work on the project. 
+
+# 2024-10-30 11:53:15.998798
++/exit

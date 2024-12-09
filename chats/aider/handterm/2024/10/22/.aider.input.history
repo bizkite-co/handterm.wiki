@@ -1,0 +1,708 @@
+
+# 2024-10-17 20:35:37.701863
++I have done some major refactors to use Preact signals-react and react-router for state-in-url handling of `ActivityType`. Now I need to get my tests working again. Right now they are not working. I would like to reduce current tests to one only, to test something simple, like URL navigation in `useActivityMediator`. From there, we can try to to add one test at a time, but we have to get at least one working first. Can you help me with that?
+
+# 2024-10-17 20:37:38.965940
++y
+
+# 2024-10-17 20:38:29.223891
++n
+
+# 2024-10-17 20:38:36.553635
++y
+
+# 2024-10-17 20:38:36.559346
++/run yarn test src/__tests__/useActivityMediator.test.tsx
+
+# 2024-10-17 20:43:34.390364
++The error regarding this line `'testing-library__jest-dom'`is something you've tried to fix at least 50 times. I don't want to keep trying the same back-and-forth fixes again. We need to ignore it or figure out another way to test it's validity and change something in the broader environment or I can do a web search but we are not going to just flip the library back and fort and pretend that's going to fix something.
+
+# 2024-10-17 20:44:25.981186
++y
+
+# 2024-10-17 20:47:37.909606
++/run yarn install
+
+# 2024-10-17 20:47:41.475439
++/run yarn test src/__tests__/useActivityMediator.test.tsx
+
+# 2024-10-17 20:47:58.820052
++/run yarn install
+
+# 2024-10-17 20:48:01.968740
++/run yarn add -D @types/jest
+
+# 2024-10-17 20:48:05.211057
++/run yarn test src/__tests__/useActivityMediator.test.tsx
+
+# 2024-10-18 17:38:56.087732
++/undo
+
+# 2024-10-19 08:43:54.040687
++/add src/hooks/useCustomLocation.ts
+
+# 2024-10-19 08:55:31.430902
++I am using `useCustomCommand` in `useActivityMediator`, but the data in it is stale compared to `window.location`. I want to use a custom location provider or object or signal, but i need it to be always up-to-date. It might be nice if I could also execute the router navigation in it, like I do with `routerNavigate()` in `setActivityNav()` in `useActivityMediator`. I'm using the URL do provide applicatoin state, so I need it to be live data always. What is the most React-friendly and modern way to do that? I'm using `@preact/signals-react` in this project. I think I might also be able to make use of `XState`, but that is not a requirement. That is completely optional, but if it helps decide how to implement the navigator, it's an option. Any other useful React or Node libraries are also an option.
+
+# 2024-10-19 08:58:36.582914
++y
+
+# 2024-10-19 08:59:36.411735
++n
+
+# 2024-10-19 09:21:26.316534
++I think that looks like a good implementation but I have a question about this: I still have to assemble URLs like this:
++```
++        navTo = `/game/${encodedId}${queryString}`;
++```
++It seems like I should be able to change each segment, like the activity segment or the one that is rendered as the `group` querystring param. There are canses where I want to just change the second and third properties, let's call them `phraseKey` and `groupKey`, without changeing the first, let's call it `activityKey`.
+
+# 2024-10-19 09:28:59.861940
++n
+
+# 2024-10-19 09:38:35.084932
++That is an interesting solution but I was thinking there might be a way to include in `useReactiveLocation` a location type object, but custom for this app, where we could do something like `reactiveLocation.phraseKey = 'first-phrase-key'` and then `navigateTo(reactiveLocation.getPath())` or something like that. Maybe if we move the `setActivityNav` type of function but maybe with a different name into the `reactiveLocation` hook. I'm not sure the best React-friendly way of doing this, but if the `useReactiveLocation` is supposed to be a unified way of writing and reading the current location, then wewould probably want to move the functionality of `setActivityNav` into there.
+
+# 2024-10-19 11:11:21.446937
++n
+
+# 2024-10-19 11:28:18.804336
++I think we are using `ActivityType` as the type for `activity` now in the `useReactiveLocation`. I'm having a little trouble converting the parsed string to an `ActivityType` though
++```typescript
++  const parsedLocation = useComputed<ParsedLocation>(() => {
++    const [, activity, id] = pathSignal.value.split('/');
++    const parsedActivity = ActivityType[activity.toString().toUpperCase()];
++    return {
++      activity: (parsedActivity || ActivityType.NORMAL),
++      phraseId: id || undefined,
++      tutorialGroup: searchParams.get('group') || undefined
++    };
++  });
++```
+
+# 2024-10-19 11:29:28.195417
++n
+
+# 2024-10-19 22:58:19.176047
++/chat-mode ask
+
+# 2024-10-19 23:00:33.131288
++I keep getting this error: 
++```log
++react-router-dom.js?v=92dc4c75:4011 Error handled by React Router default ErrorBoundary: 
++ErrorResponseImpl {status: 404, statusText: 'Not Found', internal: true, data: 'Error: No route matches URL "/tutorial/%0D"', error: Error: No route matches URL "/tutorial/%0D"
++    at getInternalRouterError (http://localhost:5173/no…}
++```
++because I have a tutorial phrase for `\r`, which must url-encode to `%0D`. Is there a way to update the routes in `main.tsx` to allow it?
+
+# 2024-10-19 23:00:35.988379
++y
+
+# 2024-10-19 23:00:38.824202
++n
+
+# 2024-10-19 23:05:38.831340
++I am still getting this:
++```
++4Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/%0D 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at updateLocation (/src/hooks/useReactiveLocation.ts:64:12)
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++4Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/%0D 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at updateLocation (/src/hooks/useReactiveLocation.ts:64:12)
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++react-router-dom.js?v=92dc4c75:214 No routes matched location "/tutorial/%0D" 
++warning @ react-router-dom.js?v=92dc4c75:214
++useRoutesImpl @ react-router-dom.js?v=92dc4c75:3964
++DataRoutes @ react-router-dom.js?v=92dc4c75:5192
++renderWithHooks @ chunk-6BKLQ22S.js?v=92dc4c75:11548
++updateFunctionComponent @ chunk-6BKLQ22S.js?v=92dc4c75:14582
++updateSimpleMemoComponent @ chunk-6BKLQ22S.js?v=92dc4c75:14463
++beginWork @ chunk-6BKLQ22S.js?v=92dc4c75:15980
++beginWork$1 @ chunk-6BKLQ22S.js?v=92dc4c75:19753
++performUnitOfWork @ chunk-6BKLQ22S.js?v=92dc4c75:19198
++workLoopSync @ chunk-6BKLQ22S.js?v=92dc4c75:19137
++renderRootSync @ chunk-6BKLQ22S.js?v=92dc4c75:19116
++performConcurrentWorkOnRoot @ chunk-6BKLQ22S.js?v=92dc4c75:18678
++workLoop @ chunk-6BKLQ22S.js?v=92dc4c75:197
++flushWork @ chunk-6BKLQ22S.js?v=92dc4c75:176
++performWorkUntilDeadline @ chunk-6BKLQ22S.js?v=92dc4c75:384
++Show 15 more frames
++Show less
++hook.js:332 No routes matched location "/tutorial/%0D" 
++overrideMethod @ hook.js:332
++warning @ react-router-dom.js?v=92dc4c75:214
++useRoutesImpl @ react-router-dom.js?v=92dc4c75:3964
++DataRoutes @ react-router-dom.js?v=92dc4c75:5192
++renderWithHooks @ chunk-6BKLQ22S.js?v=92dc4c75:11548
++updateFunctionComponent @ chunk-6BKLQ22S.js?v=92dc4c75:14587
++updateSimpleMemoComponent @ chunk-6BKLQ22S.js?v=92dc4c75:14463
++beginWork @ chunk-6BKLQ22S.js?v=92dc4c75:15980
++beginWork$1 @ chunk-6BKLQ22S.js?v=92dc4c75:19753
++performUnitOfWork @ chunk-6BKLQ22S.js?v=92dc4c75:19198
++workLoopSync @ chunk-6BKLQ22S.js?v=92dc4c75:19137
++renderRootSync @ chunk-6BKLQ22S.js?v=92dc4c75:19116
++performConcurrentWorkOnRoot @ chunk-6BKLQ22S.js?v=92dc4c75:18678
++workLoop @ chunk-6BKLQ22S.js?v=92dc4c75:197
++flushWork @ chunk-6BKLQ22S.js?v=92dc4c75:176
++performWorkUntilDeadline @ chunk-6BKLQ22S.js?v=92dc4c75:384
++Show 16 more frames
++Show less
++react-router-dom.js?v=92dc4c75:4011 Error handled by React Router default ErrorBoundary: ErrorResponseImpl
++DefaultErrorComponent @ react-router-dom.js?v=92dc4c75:4011
++renderWithHooks @ chunk-6BKLQ22S.js?v=92dc4c75:11548
++mountIndeterminateComponent @ chunk-6BKLQ22S.js?v=92dc4c75:14926
++beginWork @ chunk-6BKLQ22S.js?v=92dc4c75:15914
++beginWork$1 @ chunk-6BKLQ22S.js?v=92dc4c75:19753
++performUnitOfWork @ chunk-6BKLQ22S.js?v=92dc4c75:19198
++workLoopSync @ chunk-6BKLQ22S.js?v=92dc4c75:19137
++renderRootSync @ chunk-6BKLQ22S.js?v=92dc4c75:19116
++performConcurrentWorkOnRoot @ chunk-6BKLQ22S.js?v=92dc4c75:18678
++workLoop @ chunk-6BKLQ22S.js?v=92dc4c75:197
++flushWork @ chunk-6BKLQ22S.js?v=92dc4c75:176
++performWorkUntilDeadline @ chunk-6BKLQ22S.js?v=92dc4c75:384
++Show 12 more frames
++Show less
++hook.js:332 Error handled by React Router default ErrorBoundary: ErrorResponseImpl
++overrideMethod @ hook.js:332
++DefaultErrorComponent @ react-router-dom.js?v=92dc4c75:4011
++renderWithHooks @ chunk-6BKLQ22S.js?v=92dc4c75:11548
++mountIndeterminateComponent @ chunk-6BKLQ22S.js?v=92dc4c75:14976
++beginWork @ chunk-6BKLQ22S.js?v=92dc4c75:15914
++beginWork$1 @ chunk-6BKLQ22S.js?v=92dc4c75:19753
++performUnitOfWork @ chunk-6BKLQ22S.js?v=92dc4c75:19198
++workLoopSync @ chunk-6BKLQ22S.js?v=92dc4c75:19137
++renderRootSync @ chunk-6BKLQ22S.js?v=92dc4c75:19116
++performConcurrentWorkOnRoot @ chunk-6BKLQ22S.js?v=92dc4c75:18678
++workLoop @ chunk-6BKLQ22S.js?v=92dc4c75:197
++flushWork @ chunk-6BKLQ22S.js?v=92dc4c75:176
++performWorkUntilDeadline @ chunk-6BKLQ22S.js?v=92dc4c75:384
++Show 13 more frames
++Show less
++```
+
+# 2024-10-19 23:13:16.353331
++Ok, now I have another question. The function in `useActivityMediator` is being called far too many times.
+
+# 2024-10-19 23:14:57.106444
++I errored when trying to include this in my previous question:
++```
++4Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at updateLocation (/src/hooks/useReactiveLocation.ts:64:12)
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++4Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at updateLocation (/src/hooks/useReactiveLocation.ts:64:12)
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++```
++This might provide more context about why it is being called so many times (8).
+
+# 2024-10-19 23:35:21.571840
++Some of my code reads the location to deterime activity, phrase, and group state. If we put a debouncer in there, I'll have to wait to read that state, which will cause further debouncing requirments. I think I better look at how the activity mediator and reactive location work together to see if we can reduce the chatter between the two, maybe by combining some funtionality. Or maybe I should only read the state from the signal?
+
+# 2024-10-20 10:24:01.338068
++Before we commit to such a significant refactor, I think we should look more closely at the current `useReactiveLocation` code. With the current code, I'm getting this, and I think it means that the `parsedLocation` is running at the wrong time:
++```
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++4Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: /tutorial/_r 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at updateLocation (/src/hooks/useReactiveLocation.ts:58:12)
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: /tutorial/_r 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at updateLocation (/src/hooks/useReactiveLocation.ts:58:12)
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: /tutorial/_r 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at updateLocation (/src/hooks/useReactiveLocation.ts:58:12)
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: /tutorial/_r 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at updateLocation (/src/hooks/useReactiveLocation.ts:58:12)
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: /tutorial/_r 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at updateLocation (/src/hooks/useReactiveLocation.ts:58:12)
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: /tutorial/_r parsedActivity: 1 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: /tutorial/_r parsedActivity: 1 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: /tutorial/_r parsedActivity: 1 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSIgnal.value: /tutorial/_r parsedActivity: 1 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:20:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++```
+
+# 2024-10-20 10:55:51.316974
++You said "you might want to add a check in components using this hook to ensure they only render when the location is fully initialized." I think I probably want to do that wherever the `useReactiveLocation` is used, wouldn't I? Is there a way to put that check in the `useReactiveLocation.ts` or is that something that's better to put in all the places where it is used?
+
+# 2024-10-20 11:12:35.021437
++I am still getting this when the application first loads after I hit F5:
++```log
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: / 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at /src/hooks/useReactiveLocation.ts:69:12
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: / 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at /src/hooks/useReactiveLocation.ts:69:12
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: / 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at /src/hooks/useReactiveLocation.ts:69:12
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: / 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at /src/hooks/useReactiveLocation.ts:69:12
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++4Logger.ts:28 [useReactiveLocation] [DEBUG] path: /tutorial/_r pathSignal: / 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at /src/hooks/useReactiveLocation.ts:69:12
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
++    at /src/hooks/useActivityMediator.ts:91:7
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: / parsedActivity: 0 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
++6proxy.js:1 Uncaught Error: Attempting to use a disconnected port object
++    at handleMessageFromPage (proxy.js:1:779)
++handleMessageFromPage @ proxy.js:1
++postMessage
++send @ backendManager.js:1
++(anonymous) @ bridge.js:387
++setTimeout
++send @ bridge.js:329
++Agent @ agent.js:240
++activateBackend @ backendManager.js:1
++(anonymous) @ backendManager.js:1
++(anonymous) @ hook.js:433
++emit @ hook.js:433
++setup @ backend.js:33
++(anonymous) @ backend.js:19
++(anonymous) @ react_devtools_backend_compact.js:16525
++```
++Why did you remove the line in `updateLocation` where I was assigning the new path to `pathSignal.value`? When I log the value out, I can see that it is not the updated path. We don't we assign the updated path there? 
+
+# 2024-10-20 12:06:17.963911
++It looks like right at the tail end of the load, it checks `isInitialized.value`, finds that it's false, and errrases the `phraseId` from the path:
+
+# 2024-10-20 12:06:48.829915
++Logger.ts:28 [useReactiveLocation] [DEBUG] Updating path: /tutorial/_r Current pathSignal: /tutorial/_r 
+
+# 2024-10-20 12:07:05.031912
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:21.246774
++    at /src/hooks/useReactiveLocation.ts:70:12
+
+# 2024-10-20 12:07:21.300454
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
+
+# 2024-10-20 12:07:21.321464
++    at /src/hooks/useActivityMediator.ts:91:7
+
+# 2024-10-20 12:07:21.358576
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: / parsedActivity: 0 
+
+# 2024-10-20 12:07:21.379442
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:21.404598
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
+
+# 2024-10-20 12:07:21.429495
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
+
+# 2024-10-20 12:07:21.450952
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
+
+# 2024-10-20 12:07:21.477234
++Logger.ts:28 [useReactiveLocation] [DEBUG] Updating path: /tutorial/_r Current pathSignal: /tutorial/_r 
+
+# 2024-10-20 12:07:21.516200
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:21.539048
++    at /src/hooks/useReactiveLocation.ts:70:12
+
+# 2024-10-20 12:07:21.597926
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
+
+# 2024-10-20 12:07:21.624706
++    at /src/hooks/useActivityMediator.ts:91:7
+
+# 2024-10-20 12:07:21.649007
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: / parsedActivity: 0 
+
+# 2024-10-20 12:07:21.678961
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:21.700733
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
+
+# 2024-10-20 12:07:21.723902
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
+
+# 2024-10-20 12:07:21.745610
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
+
+# 2024-10-20 12:07:21.772318
++Logger.ts:28 [useReactiveLocation] [DEBUG] Updating path: /tutorial/_r Current pathSignal: /tutorial/_r 
+
+# 2024-10-20 12:07:21.798308
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:21.819367
++    at /src/hooks/useReactiveLocation.ts:70:12
+
+# 2024-10-20 12:07:21.850800
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:126:7)
+
+# 2024-10-20 12:07:21.879465
++    at /src/hooks/useActivityMediator.ts:91:7
+
+# 2024-10-20 12:07:21.906886
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: /tutorial/_r parsedActivity: 1 
+
+# 2024-10-20 12:07:21.930968
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:21.950975
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
+
+# 2024-10-20 12:07:21.995655
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
+
+# 2024-10-20 12:07:22.026006
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
+
+# 2024-10-20 12:07:22.079104
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: /tutorial/_r parsedActivity: 1 
+
+# 2024-10-20 12:07:22.113172
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:22.145708
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
+
+# 2024-10-20 12:07:22.177790
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
+
+# 2024-10-20 12:07:22.202535
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
+
+# 2024-10-20 12:07:22.227634
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: /tutorial/_r parsedActivity: 1 
+
+# 2024-10-20 12:07:22.246976
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:22.270285
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
+
+# 2024-10-20 12:07:22.300144
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
+
+# 2024-10-20 12:07:22.327778
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
+
+# 2024-10-20 12:07:22.364162
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: /tutorial/_r parsedActivity: 1 
+
+# 2024-10-20 12:07:22.384725
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:22.410550
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
+
+# 2024-10-20 12:07:22.440029
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)
+
+# 2024-10-20 12:07:22.471200
++    at y.h (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:361:19)
+
+# 2024-10-20 12:07:22.498670
++Logger.ts:28 [useReactiveLocation] [DEBUG] pathSignal.value: / parsedActivity: 0 
+
+# 2024-10-20 12:07:22.518257
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
+
+# 2024-10-20 12:07:22.538697
++    at Object.current (/src/hooks/useReactiveLocation.ts:33:12)
+
+# 2024-10-20 12:08:32.611314
++    at y.x (/node_modules/.vite/deps/@preact_signals-react.js?v=92dc4c75:602:17)n
+
+# 2024-10-20 12:08:34.489117
++n
+
+# 2024-10-20 12:36:43.201347
++I am using this in `HandTermWrapper`: `  const {parsedLocation, reactiveLocation} = useReactiveLocation();`. When I try to use `reactiveLocation` in the `return` in `HandTermWrapper`, it never shows the updated values that the console logging in `useReactiveLocation` is returning. Is it possible to log from the `return` section of a `.tsx` file? Why is the `reactiveLocation` not up to date?
+
+# 2024-10-20 12:49:18.900344
++I can just use this: `window.location.pathname.includes('/tutorial/')` and get the latest information. I don't undersand why the React tools, which are recommended and take significant extra time to create and maintain, work _so much worse_ than the built-in `window.location`. The React version is supposed to work _better_ in a React project, not worse.
+
+# 2024-10-20 21:16:05.945728
++I want to decode a URL element like this: ```decodeURI(phraseKey)
++'jkl%3B'```. The last character is a semicolon, in this case. How can I decode that?
+
+# 2024-10-21 09:00:15.591666
++I've reduced `useReactiveLocation` a bit from the functionality we originally had in it, to work around all the problems we were having when we tried to use it to manage URL state. Now, I'm just using `parseLocation()` to read the latest `window.location.pathname` into the `ParsedLocation` type and return it. All updates are now made _only_ through the `updateLocation` batch process. My current problem is that I need to provide the ability to zero out a property. So, if I pass in a `null` groupKey, I don't want it to default the thy current groupKey. If I don't pass in a property, though, such as if I don't pass in an activityKey, then I do want to default to the current activytKey. I think that means if the property parameter is undefined, use the existing value, but if the propertly parameter is null, make it null or ''. Here is the current code: 
++```
++  const updateLocation = useCallback((options: {
++    activity?: ActivityType;
++    phraseKey?: string | null;
++    groupKey?: string | null;
++  }) => {
++    // TODO: use the null values to signal to zero out the values.
++    const newActivity = options.activity || parseLocation().activityKey;
++
++    const newPhraseKey = options.phraseKey !== undefined ? options.phraseKey?.replace('\r', '_r') : parseLocation().phraseKey;
++
++    const newGroupKey = options.groupKey !== undefined ? options.groupKey : parseLocation().groupKey;
++
++    const encodedId = newPhraseKey ? encodeURIComponent(newPhraseKey) : '';
++    const queryString = newGroupKey ? `?group=${encodeURIComponent(newGroupKey)}` : '';
++
++    const activityPath = newActivity === ActivityType.NORMAL ? '' : ActivityType[newActivity].toLowerCase();
++    const path = `/${activityPath}${encodedId ? `/${encodedId}` : ''}${queryString}`;
++
++    logger.debug('Updating path:', path, 'Current pathSignal:', pathSignal.value);
++    pathSignal.value = path; // Update the pathSignal immediately
++    navigate(path);
++  }, [navigate, window.location.pathname, pathSignal]);
++```
+
+# 2024-10-21 16:24:30.024386
++/exit
+
+# 2024-10-21 21:23:36.199541
++n
+
+# 2024-10-21 21:27:44.648935
++I have been using this script in PowerShell, but now I need it to work in bash. Can you help me rewrite it?
++```powershell
++function Move-GitForward () {
++    param(
++        [int]$commits
++    )
++    if (-not $commits -or $commits -lt 1) {
++        $commits = 1;
++    }
++    git rev-parse --short HEAD `
++    | Set-Variable head;
++
++    git log --pretty=format:'%h' --branches `
++    | Set-Variable allCommits;
++
++    $currentIndex = $allCommits.IndexOf($head);
++    if ($currentIndex -lt 1) {
++        throw 'No commits found';
++    }
++    # TO move towwards the top of the list, subtract from the current index.
++    $targetCommit = $allCommits[$currentIndex - $commits];
++
++    git checkout $targetCommit
++}
++```
+
+# 2024-10-21 21:29:30.798790
++n
+
+# 2024-10-21 21:56:40.957617
++/exit
+
+# 2024-10-21 21:59:48.515074
++I use this function in PowerShell to move forward in my git branch after I've checked out an older commit: 
++```ps1
++function Move-GitForward () {
++    param(
++        [int]$commits
++    )
++    if (-not $commits -or $commits -lt 1) {
++        $commits = 1;
++    }
++    git rev-parse --short HEAD `
++    | Set-Variable head;
++
++    git log --pretty=format:'%h' --branches `
++    | Set-Variable allCommits;
++
++    $currentIndex = $allCommits.IndexOf($head);
++    if ($currentIndex -lt 1) {
++        throw 'No commits found';
++    }
++    # TO move towwards the top of the list, subtract from the current index.
++    $targetCommit = $allCommits[$currentIndex - $commits];
++
++    git checkout $targetCommit
++}
++```
++Now, I need to create a `move_git_forward.sh` to do the same thing in my WSL environment.
+
+# 2024-10-21 22:44:34.201610
++/exit
+
+# 2024-10-22 08:59:04.084622
++I need a lauch config for Google Chrome to launch my Vite site in a new incognito window.
+
+# 2024-10-22 11:20:30.150703
++/add src/commands/editCommand.tsx
+
+# 2024-10-22 11:24:21.871836
++I am having some trouble re-creating the `edit` function that I used to have in this application. For now, I just want the `edit` command to open whatever content is in `localStorage.getItem('edit-content')` and feed it back to the `MonacoEditor` in `HandTermWrapper.tsx`, but I am having trouble using the `useReactiveLocation.ts` hook in the `editCommand.tsx`. I am getting this error: ```chunk-6BKLQ22S.js?v=a71676e0:11501 Uncaught (in promise) Error: Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
++1. You might have mismatching versions of React and the renderer (such as React DOM)
++2. You might be breaking the Rules of Hooks
++3. You might have more than one copy of React in the same app```
+
+# 2024-10-22 11:24:24.839873
++y
+
+# 2024-10-22 11:38:04.354597
++/add src/contexts/CommandContext.tsx
+
+# 2024-10-22 11:39:21.723577
++I think I am creating the `context` in `CommandContext.tsx`, but I don't know how to assign the `updateLocation` from `useReactiveLocation` to that property in that context creator.
+
+# 2024-10-22 11:47:42.964324
++y
+
+# 2024-10-22 13:50:38.243595
++/add src/utils/Logger.ts
+
+# 2024-10-22 13:51:47.014401
++I am using this `Logger.ts` to log out a standard debug trace of a few lines:
++```ts
++[useReactiveLocation] [DEBUG] Updating path: /tutorial/_r Current path: /tutorial/_r 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at /src/hooks/useReactiveLocation.ts:49:12
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:121:7)
++    at /src/hooks/useActivityMediator.ts:86:7
++2Logger.ts:28 [useReactiveLocation] [DEBUG] Location initialized: / 
++Called from: at Logger.debug (/src/utils/Logger.ts:24:10)
++    at /src/hooks/useReactiveLocation.ts:20:14
++    at commitHookEffectListMount (/node_modules/.vite/deps/chunk-6BKLQ22S.js?v=a71676e0:16915:34)
++    at commitPassiveMountOnFiber (/node_modules/.vite/deps/chunk-6BKLQ22S.js?v=a71676e0:18156:19)
++Logger.ts:28 [useReactiveLocation] [DEBUG] Updating path: /tutorial/_r Current path: /tutorial/_r `
+
+# 2024-10-22 13:57:49.968492
++No. My message got cut off by this chat app. What I don't like in the `Logger.ts` functionality is that every log item shows that it came from `Logger.ts:28`. That is useless and repetative information. It is not what I want the loger to report on. When I call `console.log()` it has a somewhat new and very nice feature that it tells me what file it was logged from. I don't recall seeing that in the older console log, but maybe it was always there. That's what I want my logger to do. If I can't do that with the `Logger.ts` utility, then I want to refactor that logger to maybe just be a static class or a hook that I can call that will just auto-parse the current trace from wherever the `console.log()` is called. Or I will just revert to hand-editing each log statement to include four lines of trace.
+
+# 2024-10-22 14:04:50.273297
++/exit

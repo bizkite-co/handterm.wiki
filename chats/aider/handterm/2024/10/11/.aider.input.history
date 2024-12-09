@@ -1,0 +1,2651 @@
+
+# 2024-10-03 20:21:51.860851
++/drop src/components/HandTerm.tsx src/hooks/useActivityMediator.ts
+
+# 2024-10-03 20:31:32.108342
++/add src/components/XtermAdapter.copy.tsx
+
+# 2024-10-03 20:40:24.515584
++/ask We have been trying to implement a more functional version of this repo. We recently moved a lot of functionality from an old class component that called the `XtermAdapter.tsx` to the newer functional `HandTermWrapper.tsx`, and it is mostly working. I can see the Terminal displayed in the web page, but when I try to type into the terminal, the characters never show up, and the Terminal loses focus after each character. I can tell that the characters are making it to the `commandLine` state variable in `HandTermWrapper`, but they are not rendered out. The browser log shows this: ```XtermAdapter: Prompt written, current buffer:                                                                                 
++XtermAdapter.tsx:191 XtermAdapter: Terminal element visibility: visible
++XtermAdapter.tsx:126 XtermAdapter: Prompt written, current buffer:                                                                                 
++XtermAdapter.tsx:71 Terminal received data: T
++XtermAdapter.tsx:108 XtermAdapter: Character written to terminal, current buffer: $ T                                                                                                                      
++XtermAdapter.tsx:109 XtermAdapter: Character input: T
++HandTermWrapper.tsx:179 prev  char T
++HandTermWrapper.tsx:183 HandTermWrapper: Character input: 
++XtermAdapter.tsx:42  XtermAdapter: Current command line: T
++XtermAdapter.tsx:126 XtermAdapter: Prompt written, current buffer:                                                                                 
++XtermAdapter.tsx:71 Terminal received data: e
++XtermAdapter.tsx:108 XtermAdapter: Character written to terminal, current buffer: $ e                                                                                                                      
++XtermAdapter.tsx:109 XtermAdapter: Character input: e
++HandTermWrapper.tsx:179 prev T char e
++HandTermWrapper.tsx:183 HandTermWrapper: Character input: 
++XtermAdapter.tsx:42  XtermAdapter: Current command line: e
++XtermAdapter.tsx:126 XtermAdapter: Prompt written, current buffer:                                                                                 
++XtermAdapter.tsx:71 Terminal received data: s
++XtermAdapter.tsx:108 XtermAdapter: Character written to terminal, current buffer: $ s                                                                                                                      
++XtermAdapter.tsx:109 XtermAdapter: Character input: s
++HandTermWrapper.tsx:179 prev Te char s
++HandTermWrapper.tsx:183 HandTermWrapper: Character input: 
++XtermAdapter.tsx:42  XtermAdapter: Current command line: s
++XtermAdapter.tsx:126 XtermAdapter: Prompt written, current buffer:                ```. I've added an `XtermAdapter.copy.tsx`, which is the older version of the `XtermAdapter` that was working most recently. I want to compare the two versions of `XtermAdapter`, focusing on the way the terminal is instantiated and initiated and how characters are passed to it, to see if we can make our non-working `XtermAdapter.tsx` work more like the fully functional `XtermAdapter.copy.tsx`. Can you help me with that?
+
+# 2024-10-03 20:42:42.033981
++/add src/components/XtermAdapter.tsx
+
+# 2024-10-03 20:43:46.227266
++/ask I've added the current, non-working `XtermAdapter.tsx` to the chat. Does that modify your analysis?
+
+# 2024-10-03 20:47:53.825027
++That looks well-reasoned. Let's give it a shot and I will let you know if it works, or what errors we get.
+
+# 2024-10-03 20:59:07.710211
++n
+
+# 2024-10-03 20:59:20.405153
++/chat-mode ask
+
+# 2024-10-03 21:14:13.234748
++I fixed several linting errors. Your edits failed, so it might be better to just write the intended code and I can make the updates. Be sure to check the file to see if that is what you intended. Currently, it is updating the prompt every second, but I don't see the prompt char. I am getting these errors ```Invalid renderer id "1"
++overrideMethod @ console.js:288
++(anonymous) @ agent.js:813
++(anonymous) @ hook.js:433
++emit @ hook.js:433
++flushOrQueueOperations @ renderer.js:1688
++flushPendingEvents @ renderer.js:1927
++(anonymous) @ renderer.js:2688
++flushInitialOperations @ renderer.js:2667
++(anonymous) @ index.js:52
++(anonymous) @ hook.js:433
++emit @ hook.js:433
++attachRenderer @ index.js:94
++(anonymous) @ index.js:106
++initBackend @ index.js:105
++activateBackend @ backendManager.js:1
++(anonymous) @ backendManager.js:1
++(anonymous) @ backendManager.js:1
++welcome @ backendManager.js:1
++postMessage
++handleMessageFromDevtools @ proxy.js:1
++Show 15 more frames
++Show less
++3HandTermWrapper.tsx:187 Warning: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.
++    at XtermAdapterComponent (http://localhost:5173/src/components/XtermAdapter.tsx?t=1728014517571:25:23)
++    at http://localhost:5173/src/components/HandTermWrapper.tsx?t=1728014517571:38:30
++    at div
++    at App (http://localhost:5173/src/App.tsx?t=1728014517571:28:53)```
+
+# 2024-10-03 21:14:16.044299
++n
+
+# 2024-10-03 21:18:52.905748
++It would be easier if you just told me the the parts of the file that should be changed.
+
+# 2024-10-03 21:31:01.188816
++/web https://github.com/Qovery/react-xtermjs
+
+# 2024-10-03 23:18:31.057987
++I think it might be better to just use the `useXTerm` hook provided by `react-xtermjs` directly in `HandTermWrapper`. I have already put it at the top of the `HandTermWrapper`. Maybe I should instantiate it in a `useEffect`. I've imported the `fitAddon` too and I want to call that. Where would I put all the `handleCharacter` and `handleCommand` code? I think I want to get rid of the `XtermAdapter` and just migrate those functions into the `HandTermWrapper` or hooks called from there. I want to do it in the most React-friendly way.
+
+# 2024-10-03 23:51:35.696576
++/add src/hooks.useCharacterHandler.ts
+
+# 2024-10-03 23:51:38.352213
++n
+
+# 2024-10-03 23:52:00.475419
++/add src/hooks/useCharacterHandler.ts
+
+# 2024-10-03 23:55:16.612540
++I am currently attempting to abstract out `handleCharacter` to a hook, but I don't know if I'm doing it right. I'm passing `setCommandLine` down to it but it doesn't seem to be updating the commandLine. Maybe there is a better way of arranging the code.
+
+# 2024-10-04 09:04:34.032830
++/add adr/choose-commandline-state-locus.md
+
+# 2024-10-04 09:04:40.338753
++n
+
+# 2024-10-04 09:05:04.109392
++/add adr/choose-commanline-state-locus.md
+
+# 2024-10-04 09:05:26.142358
++/drop adr/choose-commanline-state-locus.md
+
+# 2024-10-04 09:06:22.332106
++/drop adr/choose-commandline-state-locus.md
+
+# 2024-10-04 09:07:00.360713
++/add adr/choose-commandline-state-locus.md
+
+# 2024-10-04 09:23:53.476316
++/drop adr/choose-commandline-state-locus.md
+
+# 2024-10-04 09:24:14.070736
++/read adr/choose-commandline-state-locus.md
+
+# 2024-10-04 09:24:21.271282
++/read /home/mstouffer/repos/handterm-proj/console/libs/domains/services/feature/src/lib/service-terminal/service-terminal.tsx
+
+# 2024-10-04 09:45:16.454573
++I have added a `service-terminal.tsx`, which is an implementation of `react-xtermjs` created by the people who created `react-xtermjs`, so I think it's a good example to study. Our implementation will be a little different, because our app is a pure TUI with _no buttons_, but I think we can learn from their implementation within a large React TypeScript app.
++Currently, our implementation updates the time on the `prompt` every time I type a character, but no character appears. I think the problem might be because I have not implemented `useTerminalHandler.ts` as you suggested, yet. I am still using `useCharacterHandler`, but I think they both update the `commandLine` in `HandTermWrapper`, don't they? Won't that cause the rerender of the `prompt` timecode also? What is causing the terminal to be overwritten with blank text? When I had this in `HandTermWrapper`: ```  const { instance, ref: xtermRef } = useXTerm({options: XtermAdapterConfig});
++  instance?.writeln('Hello from react-xtermjs!')
++  instance?.onData((data) => instance?.write(data))```, it output every character to the terminal (although it didn't handle `ENTER`). Now we are using this and it won't even write to the terminal: ```const characterHandlerProps: UseCharacterHandlerProps = {
++    wpmCalculator,
++    setCommandLine,
++    setLastTypedCharacter,
++    isInSvgMode,
++    writeOutputInternal,
++    auth: props.auth,
++    setIsLoggedIn,
++    updateUserName,
++    terminalReset: terminalMethods.terminalReset,
++    prompt,
++    isInLoginProcess,
++    setIsInLoginProcess,
++  };
++
++  const { handleCharacter } = useCharacterHandler(characterHandlerProps);
++
++  useEffect(() => {
++    if (instance) {
++      instance.loadAddon(fitAddon.current);
++      instance.open(xtermRef.current);
++      fitAddon.current.fit();
++      instance.write('$ ');
++
++      const handleResize = () => {
++        fitAddon.current.fit();
++      };
++      window.addEventListener('resize', handleResize);
++
++      return () => {
++        window.removeEventListener('resize', handleResize);
++      };
++    }
++  }, [instance, xtermRef]);
++
++  useEffect(() => {
++    if (instance) {
++      const dataHandler = instance.onData(handleCharacter);
++      return () => {
++        dataHandler.dispose();
++      };
++    }
++  }, [instance, handleCharacter]);```. Can we learn anything helpful from the `service-terminal.tsx`? Are they providing the terminal as a `context`? I can't tell if that's what they are doing. 
+
+# 2024-10-04 09:56:17.719848
++From your example above, it looks like I should remove `const { handleCharacter } = useCharacterHandler(characterHandlerProps);` and related code from `HandTermWrapper.tsx`? It also looks like we are officially moving `commandLine` state into `useTerminal.ts`? I should update our `choose-commandline-state-locus.md` if that is the case. Can you give me a little more specifics details about the benefits of moving `commandLine` state into `useTerminal` so I can update the Architectural Decision Record properly?
+
+# 2024-10-04 10:13:27.831543
++I like this a lot better, so far, but when I type "Test" in the terminal I get this: "$ T$ e$ s$ t$ ", which is not what I want. When I hit `ENTER` at the end, I get this: "$ T$ e$ s$ t$ 
++$ $ ". The prompt chars `$ ` should only be rewritten once after the `ENTER`, and then the prompt should not be editable.
+
+# 2024-10-04 11:21:49.142923
++I am still able to backspace or arrow onto the prompt and edit it. Also, my application is somewhat unusual for a TUI in that I want to process every keystroke through the WPMCalcualator as is being done in `XtermAdapter.tsx` (which we will no longer be using now that we have `useTerminal.ts`), and when the command is entered by hitting the `ENTER` key, I want to reset the whole `xterm` to just the prompt, and store the command and response in HTML by using the `useCommandHistory` or one of the other history handlers that are already in the application. We can discuss what the best way of doing that should be, now that we have this improved `useTerminal` hook, which seems to handle `commandLine` state much better than what I had been doing before. How would we begin the process of integrating the WPMCalculator as in the `XtermAdapter`, clearing the `xterm` on `ENTER`, and integrating with a `commandHistory` processor?
+
+# 2024-10-04 11:35:36.888340
++/ls
+
+# 2024-10-04 11:36:43.733443
++/drop package.json src/App.tsx src/components/XtermAdapter.copy.tsx vite.config.ts tsconfig.json ../console/libs/domains/services/feature/src/lib/service-terminal/service-terminal.tsx
+
+# 2024-10-04 11:37:13.455268
++/add src/utils/commandUtils.ts
+
+# 2024-10-04 11:38:13.638081
++/add src/components/CommandOutput.tsx
+
+# 2024-10-04 11:38:42.639041
++/add src/commands/CommandProvider.tsx
+
+# 2024-10-04 11:39:11.790104
++/add src/hooks/useCommandHandler.ts
+
+# 2024-10-04 11:40:00.613059
++/add src/hooks/useCommandHistory.ts
+
+# 2024-10-04 11:41:13.349000
++/add src/commands/commandRegistry.ts
+
+# 2024-10-04 11:41:28.163697
++/add src/commands/CommandContext.tsx
+
+# 2024-10-04 11:48:09.586143
++Ok, now I have added several command-related files from earlier attemps at providing a coherent command-providing feature to my TUI. I want to consider those earlier attempts when we are trying to do this: ```export const HandTermWrapper = React.forwardRef<IHandTermWrapperMethods, IHandTermWrapperProps>((props, ref) => {
++  const commandHistoryHook = useCommandHistory(loadTutorials());
++  const { addToCommandHistory } = commandHistoryHook;
++  const { addToCommandHistory } = useCommandHistory(/* pass necessary params */);
++
++  const handleCommandExecuted = useCallback((command: string) => {
++    // Process the command                                                                          
++    const response = "Command executed successfully"; // Replace with actual command processing     
++    addToCommandHistory(command, response);
++    // You can add more logic here, like updating other parts of your UI                            
++  }, [addToCommandHistory]);
++
++  const wpmCalculator: IWPMCalculator = new WPMCalculator();
++  const { xtermRef, commandLine, writeToTerminal } = useTerminal({ wpmCalculator });```. I think we are on a much better track with our current `useTerminal` implementation, but there are particular command-handling functions in the earlier attempts that I will need to pick through and integrate into our current implementation. Also, the current implementation is throwing these errors: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2451",
++	"severity": 8,
++	"message": "Cannot redeclare block-scoped variable 'addToCommandHistory'.",
++	"source": "ts",
++	"startLineNumber": 59,
++	"startColumn": 11,
++	"endLineNumber": 59,
++	"endColumn": 30
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2451",
++	"severity": 8,
++	"message": "Cannot redeclare block-scoped variable 'addToCommandHistory'.",
++	"source": "ts",
++	"startLineNumber": 60,
++	"startColumn": 11,
++	"endLineNumber": 60,
++	"endColumn": 30
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 0.",
++	"source": "ts",
++	"startLineNumber": 60,
++	"startColumn": 35,
++	"endLineNumber": 60,
++	"endColumn": 52,
++	"relatedInformation": [
++		{
++			"startLineNumber": 4,
++			"startColumn": 35,
++			"endLineNumber": 4,
++			"endColumn": 59,
++			"message": "An argument for 'initialHistory' was not provided.",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/hooks/useCommandHistory.ts"
++		}
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 2.",
++	"source": "ts",
++	"startLineNumber": 65,
++	"startColumn": 34,
++	"endLineNumber": 65,
++	"endColumn": 42
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2345",
++	"severity": 8,
++	"message": "Argument of type '{ wpmCalculator: IWPMCalculator; }' is not assignable to parameter of type 'UseTerminalProps'.\n  Property 'onCommandExecuted' is missing in type '{ wpmCalculator: IWPMCalculator; }' but required in type 'UseTerminalProps'.",
++	"source": "ts",
++	"startLineNumber": 70,
++	"startColumn": 66,
++	"endLineNumber": 70,
++	"endColumn": 83,
++	"relatedInformation": [
++		{
++			"startLineNumber": 10,
++			"startColumn": 4,
++			"endLineNumber": 10,
++			"endColumn": 21,
++			"message": "'onCommandExecuted' is declared here.",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/hooks/useTerminal.ts"
++		}
++	]
++}]```
+
+# 2024-10-04 13:37:30.561648
++I like where you are going with this but I need some guidance. We already have a `useCommandHandler.ts` and it already has a bunch of command conditional logic, so I tried to implement your suggestion: ```// hooks/useCommandHandler.ts                                                                       
++ import { useCallback } from 'react';                                                                
++ import { commandRegistry } from '../commands/commandRegistry';                                      
++ import { parseCommand } from '../utils/commandUtils';                                               
++                                                                                                     
++ export const useCommandHandler = (writeToTerminal: (data: string) => void) => {                     
++   const handleCommand = useCallback((inputCmd: string) => {                                         
++     const { parsedCommand, args, switches } = parseCommand(inputCmd);                               
++     const command = commandRegistry.getCommand(parsedCommand);                                      
++                                                                                                     
++     if (command) {                                                                                  
++       const result = command.execute(parsedCommand, args, switches, { writeToTerminal });           
++       return result;                                                                                
++     } else {                                                                                        
++       writeToTerminal(`Command not found: ${parsedCommand}\n`);                                     
++       return { status: 404, message: `Command not found: ${parsedCommand}` };                       
++     }                                                                                               
++   }, [writeToTerminal]);                                                                            
++                                                                                                     
++   return { handleCommand };                                                                         
++ };``` in the existing file. A couple things I don't understand is what should I do with each of the existing command conditionals, and where does `inputCmd` come from in your code suggestion? I would like to handle commands in one way, which seems to be what you are trying to do. We don't have to use my existing code archetecture, because I want to move toward a unified, React-friendly approach. So if we don't need one of the files because we can integrage better without it, I would like that. The main requirements are that I have a way of processing many different commands, and I think we should be able to use React TSX to output the result of the commands to the HTML output element. I think I have updated each of the files to the best of my ability, except for `useCommandHandler.ts`, which is only partially updated. Please review it and suggest next steps.
+
+# 2024-10-04 13:54:22.855688
++I like that, but I think we might have to adjust `IHandTermWrapperMethods`: ```Object literal may only specify known properties, and 'writeOutput' does not exist in type 'RefObject<IHandTermWrapperMethods>'.ts(2353)```
+
+# 2024-10-04 14:05:49.379526
++I have this: ```export interface IHandTermWrapperMethods {
++  writeOutput: (output: React.ReactNode) => void;
++  prompt: () => void;
++  terminalReset: () => void;
++  saveCommandResponseHistory: (command: string, response: string, status: number) => string;
++  focusTerminal: () => void;
++  handleCommand: (cmd: string) => Promise<any>; // Adjust the return type as needed
++  handleCharacter: (character: string) => void;
++  toggleVideo: () => boolean;
++  refreshComponent: () => void;
++  setHeroSummersaultAction: () => void;
++  // Add other methods as needed
++}``` and this: ```// src/commands/ICommands.ts
++import { IHandTermWrapperMethods } from "../components/HandTermWrapper";
++
++export interface ICommandResponse {
++    status: number;
++    message: string;
++}
++
++export interface ICommand {
++    name: string;
++    description: string;
++    switches?: Record<string, string>; // Switches with their descriptions
++    execute: (
++        commandName: string, 
++        args?: string[], 
++        switches?: Record<string, boolean | string>,
++        handTerm?: React.RefObject<IHandTermWrapperMethods>
++    ) => ICommandResponse;
++}```, but I am getting this: ```Object literal may only specify known properties, and 'writeOutput' does not exist in type 'RefObject<IHandTermWrapperMethods>'.ts(2353)```
+
+# 2024-10-04 14:34:51.096484
++I have this at the top of my `HandTermWrapper`: ```export const HandTermWrapper = React.forwardRef<IHandTermWrapperMethods, IHandTermWrapperProps>((props, ref) => {
++  const { addToCommandHistory } = useCommandHistory(loadTutorials());
++
++  const commandHandlerProps: IUseCommandHandlerProps = {
++    handTermRef: ref,
++    // ... other props
++  };
++
++  const { handleCommand } = useCommandHandler(commandHandlerProps);
++
++  const handleCommandExecuted = useCallback((command: string) => {
++    // Process the command
++    handleCommand(command);
++    const response = "Command executed successfully"; // Replace with actual command processing
++    addToCommandHistory(command);
++    // You can add more logic here, like updating other parts of your UI
++  }, [addToCommandHistory]);
++
++  const wpmCalculator: IWPMCalculator = new WPMCalculator();
++  const { xtermRef, commandLine, writeToTerminal } = useTerminal({
++    wpmCalculator,
++    onCommandExecuted: handleCommandExecuted
++  });```, but I am getting this: ```Type 'ForwardedRef<IHandTermWrapperMethods>' is not assignable to type 'RefObject<IHandTermWrapperMethods>'.
++  Type '(instance: IHandTermWrapperMethods) => void' is not assignable to type 'RefObject<IHandTermWrapperMethods>'.ts(2322)```, and I am not sure how to instantiate the `commandHandlerProps`. Also, I like the command implementation you have above: ```// In a command implementation                                                                           
++ execute: (                                                                                               
++   commandName: string,                                                                                   
++   args?: string[],                                                                                       
++   switches?: Record<string, boolean | string>,                                                           
++   handTermRef?: RefObject<IHandTermWrapperMethods>                                                       
++ ) => {                                                                                                   
++   handTermRef?.current?.writeOutput("Command executed");                                                 
++   return { status: 200, message: "Success" };                                                            
++ }           ```, but I am not sure how to apply it to existing commands. How would I apply it to this: ```import React from 'react';
++import { Chord } from '../components/Chord';
++import ReactDOMServer from 'react-dom/server';
++
++interface HelpCommandProps {
++    command: string;
++}
++
++const HelpCommand: React.FC<HelpCommandProps> = ({ command }) => {
++    if (command === 'help' || command === '411') {
++        const commandChords = [
++            'DELETE (Backspace)', 
++            'Return (ENTER)', 
++            'UpArrow', 
++            'LeftArrow', 
++            'DownArrow', 
++            'RightArrow',
++            'ESCAPE',
++        ].map(c => {
++            return <Chord key={c} displayChar={c} />;
++        });
++        const commandChordsHtml = commandChords.map(element => {
++            return ReactDOMServer.renderToStaticMarkup(element);
++        }).join('');
++        const response = "<div class='chord-display-container'>" + commandChordsHtml + "</div>";
++        return <div dangerouslySetInnerHTML={{ __html: response }} />;
++    }
++    return null;
++};
++
++export default HelpCommand;
++```
+
+# 2024-10-04 15:28:21.397064
++Ok, but I don't seem to understand how to handle this: ```Type '{ handTermRef: MutableRefObject<IHandTermWrapperMethods>; auth: IAuthProps; }' is missing the following properties from type 'IUseCommandHandlerProps': setIsLoggedIn, updateUserName, writeOutput, setEditMode, and 7 more.ts(2740)
++⚠ Error (TS2740)  | 
++Type:
++is missing the following properties from type 
++ :
++setIsLoggedIn
++updateUserName
++writeOutput
++setEditMode
++and 7 more.```
++Also, currently, when I type "Test" into the terminal, I get this: ```$ T$ $ e$ $ s$ $ t$ $ 
++$ $ ``` 
+
+# 2024-10-04 15:54:30.173741
++When I type "Test" and then `ENTER`, I get this: ```$ T$ $ e$ $ s$ $ t$ $ 
++$ $ 
++```
+
+# 2024-10-04 17:04:57.597223
++I have this at the top of my `HandTermWrapper`: ```export const HandTermWrapper = React.forwardRef<IHandTermWrapperMethods, IHandTermWrapperProps>((props, ref) => {
++
++  const targetWPM = 10;
++  const wpmCalculator: IWPMCalculator = new WPMCalculator();
++  const mutableRef = React.useRef<IHandTermWrapperMethods | null>(null);
++  const gameHandleRef = useRef<IGameHandle>(null);
++  const nextCharsDisplayRef: React.RefObject<NextCharsDisplayHandle> = React.createRef();
++  const timestamp = new Date().toTimeString().split(' ')[0];
++  const zombie4StartPosition = { leftX: -70, topY: 0 };
++
++  const { addToCommandHistory } = useCommandHistory(loadTutorials());
++  const [domain] = useState<string>('handterm.com');
++  const [currentPhrase] = useState<GamePhrase | null>(null);
++  const [currentTutorial] = useState<Tutorial | null>(getNextTutorial());
++  const [currentActivity, setCurrentActivity] = useState<ActivityType>(ActivityType.NORMAL);
++  const initialCanvasHeight = localStorage.getItem('canvasHeight') || '100';
++  const [canvasHeight] = useState(parseInt(initialCanvasHeight));
++  const [lastTypedCharacter, setLastTypedCharacter] = useState<string | null>(null);
++  const [, setErrorCharIndex] = useState<number | undefined>(undefined);
++  const gamePhrasesAchieved = GamePhrases
++    .getGamePhrasesAchieved()
++    .map((phrase: { wpm: number; phraseName: string }) => phrase.phraseName);
++  const [phrasesAchieved, setPhrasesAchieved] = useState<string[]>(gamePhrasesAchieved);
++  const [phraseKey] = useState('');
++  const [, setTerminalSize] = useState<{ width: number; height: number } | undefined>();
++  const [githubAuthHandled, setGithubAuthHandled] = useState<boolean>(false);
++  const [githubUsername, setGithubUsername] = useState<string | null>(null);
++  const [isInSvgMode] = useState<boolean>(false);
++  const [isInLoginProcess, setIsInLoginProcess] = useState<boolean>(false);
++  const [, setIsLoggedIn] = useState<boolean>(false);
++  const [, setEditContent] = useState('');
++  const [, setEditFilePath] = useState('_index');
++  const [, setEditFileExtension] = useState('md');
++  const [userName, setUserName] = useState<string | null>(null);
++
++  const updateUserName = useCallback(() => {
++    const isLoggedIn = props.auth.isLoggedIn;
++    if (isLoggedIn) {
++      const userName = localStorage.getItem(LogKeys.Username);
++      setUserName(userName || null);
++    } else {
++      setUserName(null);
++    }
++  }, [props.auth.isLoggedIn]);
++
++  const handleFocusEditor = useCallback(() => {
++    // Implement focus editor logic here
++  }, []);
++
++  // Function to reset tutorial and refresh HandTerm
++  const onResetTutorial = useCallback(() => {
++    if (ref && 'current' in ref && ref.current) {
++      resetTutorial();
++      ref.current.refreshComponent(); // Call the new method to force a re - render
++    }
++  }, [ref]);
++
++  const startGame = useCallback(() => {
++    console.log("startGame called:", gameHandleRef);
++    if (gameHandleRef.current) gameHandleRef.current.startGame();
++  }, []);
++
++  const activityMediatorProps: IActivityMediatorProps = {
++    resetTutorial: onResetTutorial,
++    currentTutorial: getNextTutorial(),
++    currentActivity,
++    setCurrentActivity,
++    startGame,
++  }
++
++  // Initialize activityMediator with the appropriate initial values
++  const activityMediator = useActivityMediator(
++    activityMediatorProps,
++  );
++
++  const { handleCommand } = useCommandHandler(commandHandlerProps);
++```, but I can't figure out how to sort each block to avoid getting something like this: ```Block-scoped variable 'commandHandlerProps' used before its declaration.ts(2448)
++HandTermWrapper.tsx(143, 9): 'commandHandlerProps' is declared here.```. There seems to be a circular dependency loop that I can't seem to untie.
+
+# 2024-10-04 17:43:45.198742
++y
+
+# 2024-10-04 18:02:32.952523
++When I type "Test" in the TUI I get ```$ T$ e$ s$ t$ 
++$ $ $ ```. I don't want the extra `$`, and when I hit `ENTER`, I sant to clear the terminal to just the prompt, and I want to run the command and command response thought the command process and write it to the command history. It should end up displaying it in the HTML output elements, most of which is already available in code components.
+
+# 2024-10-04 18:03:59.179036
++n
+
+# 2024-10-04 18:08:03.689985
++I don't understand what you are trying to do with this: ```@@ -14,7 +15,7 @@ export const useTerminal = ({ wpmCalculator, onCommandExecute 
++ }: UseTerminalPro                                                               
++    const { instance, ref: xtermRef } = useXTerm({ options: XtermAdapterConfig } 
++    const [commandLine, setCommandLine] = useState('');                          
++    const fitAddon = useRef(new FitAddon());                                     
++ -  const promptLength = useRef(2); // Length of "$ "                            
++ +  const promptLength = useRef(2); // Length of "> "                            
++                                                                                 
++    const writeToTerminal = useCallback((data: string) => {                      
++      instance?.write(data);                                                     
++ @@ -28,8 +29,9 @@ export const useTerminal = ({ wpmCalculator, onCommandExecute 
++ }: UseTerminalPro                                                               
++                                                                                 
++    const resetPrompt = useCallback(() => {                                      
++      if (!instance) return;                                                     
++ -    instance.write('\r\n$ ');                                                  
++ +    instance.write('\r\n> ');                                                  
++      setCommandLine('');                                                        
++ +    instance.scrollToBottom();                                                 
++    }, [instance]);                               ``` 
++I said it's writing a prompt on every character, so you changed the prompt character?
++I had to revert some of your changes just to get the site to load. At least now it prints this: `$ $ t$ te$ tes$ test`, but that's still too many prompts. 
+
+# 2024-10-04 18:08:44.163923
++n
+
+# 2024-10-04 18:08:54.106927
++/chat-mode ask
+
+# 2024-10-04 18:11:19.309287
++Ok, your most recent change, changed the prompt again: `> t> e> s> t> `
++Can you explain to me what problem it is that you think you are solveing? 
+
+# 2024-10-04 22:00:26.890562
++I have the terminal working to the level that when I type a character, it shows up in the terminal, only one time per character, which is an improvement. `ENTER` submits the command, but with our new implementation, I have not implemented the function that writes the output to the `<MemoizedOutput/>` in the `App.tsx`. I think I need to pass it up to the `onOutputUpdate` in the `HandTermWrapper`. I was doing this when I was using the `HandTerm` class component: ```  public saveCommandResponseHistory(command: string, response: string, status: number): string {
++    const commandTime = new Date();
++    const timeCode = createTimeCode(commandTime).join(':');
++    let commandText = this.createCommandRecord(command, commandTime);
++    // TODO: Render this with JSX instead.
++    const commandElement = createHTMLElementFromHTML(commandText);
++    const commandResponseElement = document.createElement('div');
++    commandResponseElement.dataset.status = status.toString();
++    commandResponseElement.appendChild(commandElement);
++    commandResponseElement.appendChild(createHTMLElementFromHTML(`<div class="response">${response}</div>`));
++
++    // Only keep the latest this.commandHistoryLimit number of commands
++    const { wpmAverage, charWpms } = this.wpmCalculator.getWPMs();
++    this.wpmCalculator.saveKeystrokes(timeCode);
++    this.wpmCalculator.clearKeystrokes();
++    commandResponseElement.innerHTML = commandResponseElement
++      .innerHTML
++      .replace(/{{wpm}}/g, wpmAverage.toFixed(0));
++
++    commandText = commandText.replace(/\{\{wpm\}\}/g, wpmAverage.toFixed(0));
++
++    const commandResponse = commandResponseElement.outerHTML;
++    const characterAverages = this.averageWpmByCharacter(charWpms.filter(wpm => wpm.durationMilliseconds > 1));
++    const slowestCharactersHTML = ReactDOMServer.renderToStaticMarkup(
++      <WpmTable
++        wpms={characterAverages.sort((a, b) => a.wpm - b.wpm).slice(0, 5)}
++        name="slow-chars"
++      />
++    );
++
++    commandResponseElement.innerHTML += slowestCharactersHTML;
++    this.writeOutput(commandResponseElement.outerHTML);
++
++    // Now you can append slowestCharactersHTML as a string to your element's innerHTML
++    this._persistence.setItem(`${LogKeys.Command}_${timeCode}`, commandResponseElement.outerHTML);
++
++    return commandResponse;
++  }
++
++  writeOutput(output: string) {
++    this.commandHistoryHook.addToCommandHistory(output);
++    this.props.onOutputUpdate(output);
++  }
++
++  createCommandRecord(command: string, commandTime: Date): string {
++    const timeDisplay = ReactDOMServer.renderToString(<TimeDisplay time={commandTime} />);
++    return `
++      <div class="log-line">
++        <span class="log-time">[${timeDisplay}]</span>
++        <span class="wpm-label">WPM:</span>
++        <span class="wpm">{{wpm}}</span>
++        ${command}
++      </div>
++    `;
++  }
++```, but now we are using functional components and hooks. I'm not sure if I should integrate the above code as a functional component, so I can use TSX to render the HTML, or if I should use a hook. I am also not sure where it should go, among the `useTerminal.ts` and the `useCommandHandler`. Ultimately, I think it should integrate in some way with the `commandRegistry.ts`, and use that to process the command and render the output to the output elements in the `App.tsx`, but I need your React expertise to make sure I am doing this in the most React-friendly way.
+
+# 2024-10-04 22:36:28.747619
++Ok, I tried creating the `useCommandOutput.ts` but I got a bunch of linting errors until I changed it to `useCommandOutput.tsx`, but I think that might not work as a hook, will it?
+
+# 2024-10-04 23:01:56.218534
++I had to use the `React.cerateElement` implementation because none of the other ones worked. Now I am getting this: ```Property 'wpmCalculator' does not exist on type 'IUseCommandHandlerProps'.ts(2339)``` when I try to instantiate `useCommandOutput` in `useCommandHandler`. 
+
+# 2024-10-05 06:57:32.495601
++I've put this in the `HelpCommand.tsx`: ```      if(handTermRef && handTermRef.current){
++        handTermRef.current.writeOutput(<div dangerouslySetInnerHTML={{ __html: response }} />);
++      } else {
++        console.error("Failed to output command history");
++      }```. When I type the "help" command, it goes into the `else` condition. I want to review what these `ref` objects we are passing around are supposed to be and do. It seems like they are semi-global variables that we have to pass around. Is that right? They are supposed to give is access to parent objects, or objects from the parent that have to be accessed from called components? Our current implementation seems to allow some of them to be null, or uninstantiated and empty.
+
+# 2024-10-05 07:49:00.046276
++I already have this, but it looks like it might not be being used: ```// src/commands/CommandProvider.tsx
++import React, { useCallback, useMemo, useState } from 'react';
++import { CommandContext, ICommandContext } from './CommandContext';
++import { commandRegistry } from './commandRegistry';
++import { IHandTermWrapperMethods } from '../components/HandTermWrapper';
++
++interface CommandProviderProps {
++  children?: React.ReactNode;
++  handTermRef: React.RefObject<IHandTermWrapperMethods>;
++}
++
++export const CommandProvider: React.FC<CommandProviderProps> = ({ children, handTermRef }) => {
++
++  const [commandHistory] = useState<string[]>([]);
++
++  const executeCommand = useCallback((commandName: string, args?: string[], switches?: Record<string, boolean | string>) => {
++    const handTerm = handTermRef.current;
++    if (!handTerm) {
++      console.error('CommandProvider: handTermRef.current is NULL');
++      return {status: 404, message: 'CommandProvider: handTermRef.current is NULL'};
++    }
++    const command = commandRegistry.getCommand(commandName);
++    if (command) {
++      // Execute the command and return the result
++      return {status: 200, message: command.execute(commandName, args, switches, { current: handTerm }).message };
++    }
++    return { status: 404, message: `CommandProvider: Command not found: ${commandName}`};
++  }, [handTermRef]);
++
++  const appendToOutput = useCallback((element: React.ReactNode) => {
++    const handTerm = handTermRef.current;
++    if (!handTerm) {
++      console.error('CommandProvider: handTermRef.current is NULL');
++      return 'CommandProvider: handTermRef.current is NULL';
++    }
++    if(element && handTerm) handTerm.writeOutput(element.toString());
++  }, [handTermRef]);
++
++
++  // Provide the context with the necessary values
++  const contextValue = useMemo<ICommandContext>(() => ({
++    commandHistory,
++    executeCommand,
++    appendToOutput: appendToOutput,
++  }), [executeCommand]);
++
++  return (
++    <CommandContext.Provider value={contextValue}>
++      {children}
++    </CommandContext.Provider>
++  );
++};
++```, but I like your suggestion number 4, utiilize custom hooks. Does that make the context unecessary? From what I understand, hooks are the preferred React-friendly favored implementation, but I don't know if that is to the exclusion of `context`.
+
+# 2024-10-05 08:21:06.521931
++This: ```/** @jsxImportSource react */
++// src/hooks/useTerminalOutput.ts
++
++import { useCommand } from './useCommand';
++
++export const useTerminalOutput = () => {
++    const { appendToOutput } = useCommand();
++
++    return {
++        writeOutput: (output: React.ReactNode) => {
++            appendToOutput(output);
++        },
++        writeHelpOutput: (helpText: string) => {
++            appendToOutput(<div dangerouslySetInnerHTML={{ __html: helpText }} />);
++},
++     // Add other terminal output related functions here
++   };
++ };```, gives me this: `The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.ts(2362)` in red squiggles over the `return` block. Also, I think we might not be instantiating these correctly in `App.tsx`: ```  const auth = useAuth();
++  const handexTermWrapperRef = useRef<IHandTermWrapperMethods>(null);```
+
+# 2024-10-05 09:02:31.912161
++Can you review `HandTermWrapper.tsx` for how the `ref` items are handled? When I get here: ```   const commandHandlerProps: IUseCommandHandlerProps = {
++     handTermRef: mutableRef,
++     auth: props.auth,
++     setIsLoggedIn,
++     updateUserName,
++     writeOutput: writeToTerminal,
++     setEditContent,
++     setEditFilePath,
++     setEditFileExtension,
++     setTargetWPM: () => {}, // Implement this if needed
++     activityMediator,
++     setCurrentActivity,
++     wpmCalculator,
++     addToCommandHistory,
++     onOutputUpdate: props.onOutputUpdate,
++     handleFocusEditor
++   };
++
++   const { handleCommand } = useCommandHandler(commandHandlerProps);
++
++   const handleCommandExecuted = useCallback((command: string) => {
++     handleCommand(command);
++     addToCommandHistory(command);
++     // Any other logic you need after command execution
++   }, [handleCommand, addToCommandHistory]);```, the `mutableRef` is still not instantiated properly. I would like to have a way of ensuring that it's instantiated propperly by the time that code is run that works better and is more durable than just making sure the code blocks are in the right order. For instance, I would like to to throw an error, or better yet show me a linting error as I'm editing the code, if the object is bunk by the time I'm using it. Also, I thought that hooks and functional components should help us not have to pass `ref` objects around so much? Is there an opportunity for us to refactor the need for this `ref` out of the project here?
+
+# 2024-10-05 09:22:34.842100
++I think we might have to take a few iterations over this change. I changed `"strict": true` in the tsconfigs. I think you might not have mentioned that I have to remove the `handTermRef` from here, which I've done: ```export interface IUseCommandHandlerProps {
++  auth: IAuthProps;
++  setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
++  updateUserName: () => void;
++  writeOutput: (output: string) => void;
++  setEditContent: React.Dispatch<React.SetStateAction<string>>;
++  setEditFilePath: React.Dispatch<React.SetStateAction<string>>;
++  setEditFileExtension: React.Dispatch<React.SetStateAction<string>>;
++  setTargetWPM: React.Dispatch<React.SetStateAction<number>>;
++  handleFocusEditor: () => void;
++  activityMediator: useActivityMediatorReturn;
++  setCurrentActivity: React.Dispatch<React.SetStateAction<ActivityType>>;
++  wpmCalculator: IWPMCalculator;
++  addToCommandHistory: (output: React.ReactNode) => void;
++  onOutputUpdate: (output: React.ReactNode) => void;
++}```. I need some help with this: ```  // Expose methods via ref
++  useImperativeHandle(ref, () => ({
++    writeOutput: writeToTerminal,
++    prompt,
++    terminalReset: resetPrompt,
++    saveCommandResponseHistory,
++    handleCommand,
++    handleCharacter,
++    toggleVideo,
++    refreshComponent,
++    setHeroSummersaultAction,
++    focusTerminal: () => {
++      if (xtermRef.current) {
++        xtermRef.current.focus();
++      }
++    }
++  }));```. 
+
+# 2024-10-05 09:40:52.157476
++`handleCommand` is provided by this: `const { handleCommand } = useCommandHandler(commandHandlerProps);`, so I don't think we need to declare it as a callback, right? I am getting this when trying to instantiate `commandHandlerProps`: ```Type '(command: string) => void' is not assignable to type '(output: ReactNode) => void'.
++  Types of parameters 'command' and 'output' are incompatible.
++    Type 'ReactNode' is not assignable to type 'string'.
++      Type 'undefined' is not assignable to type 'string'.ts(2322)
++useCommandHandler.ts(25, 3): The expected type comes from property 'addToCommandHistory' which is declared here on type 'IUseCommandHandlerProps'```
+
+# 2024-10-05 10:03:11.693504
++I am getting this error: ```Type 'ForwardedRef<IHandTermWrapperMethods>' is not assignable to type 'MutableRefObject<any>'.
++  Type 'null' is not assignable to type 'MutableRefObject<any>'.ts(2322)
++useTerminal.ts(10, 3): The expected type comes from property 'handTermRef' which is declared here on type 'UseTerminalProps'```
+
+# 2024-10-05 11:31:52.155655
++I think we removed the `handTermRef` from the `IUseCommandHandlerProps`, but we are still trying to use it here: ```    if (command) {
++      const result = command.execute(parsedCommand, args, switches, props.handTermRef);
++      return result;
++    }```. How should we resolve that?
+
+# 2024-10-05 11:34:22.381274
++/add src/commands/ICommand.ts
+
+# 2024-10-05 11:41:48.074060
++We already have an `ICommand` interface. I removed the `handTermRef` from there, but now I have a lot of problems with commands. The `wrtCommand.tsx` has a lot of refs to handTerm, so it can set edit mode, `writeOutput`, and `handleEditSave`. I think you're saying I shoudl pass them in in the command args? Or how do I pass those functions in?
+
+# 2024-10-05 11:43:41.944554
++/ls
+
+# 2024-10-05 11:44:14.853215
++/drop tsconfig.json
+
+# 2024-10-05 11:44:31.652654
++/add src/commands/CommandContext.tsx
+
+# 2024-10-05 11:44:47.323890
++/add src/commands/CommandProvider.tsx
+
+# 2024-10-05 11:45:01.361320
++/add src/commands/CommandRegistry.tsx
+
+# 2024-10-05 11:45:05.434748
++n
+
+# 2024-10-05 11:45:09.603151
++/add src/commands/CommandRegistry.ts
+
+# 2024-10-05 11:45:11.245794
++n
+
+# 2024-10-05 11:45:20.870719
++/add src/commands/commandRegistry.ts
+
+# 2024-10-05 11:46:03.907589
++/add src/hooks/useCommand.ts
+
+# 2024-10-05 11:46:12.977117
++/add src/hooks/useCommandExecution.ts
+
+# 2024-10-05 11:46:22.440029
++/add src/hooks/useCommandHandler.ts
+
+# 2024-10-05 11:46:29.937609
++/add src/hooks/useCommandHistory.ts
+
+# 2024-10-05 11:46:42.267164
++/add src/hooks/useCommandOutput.ts
+
+# 2024-10-05 11:47:41.416057
++/add src/hooks/useTerminalOutput.ts
+
+# 2024-10-05 11:47:48.290421
++/ls
+
+# 2024-10-05 12:24:43.138110
++Our current `ICommandContext` already has a `appendToOutput`. Should I replace that? Also, please review the other command and output related files that you have access to. I think we may have created some duplication and I want to make sure that I remove the duplication _and_ that I remove the older, less React-friendly duplicates or overlapping code. I want to retain the newer, more React-friendly code.
+
+# 2024-10-05 13:10:35.842303
++Ok, can you review `wrtCommand.tsx`? I have partially applied your suggestions but I'm not sure what to do with the `auth` stuff and the `handleEditSave`. Also, we have a `src/hooks/useActivityMediator.ts`, which might affect how we are updating `edit` mode and other modes.
+
+# 2024-10-05 13:50:11.836348
++`activityMediator` is instantiated in `HandTermWrapper`: ```  const activityMediatorProps: IActivityMediatorProps = {
++    resetTutorial: onResetTutorial,
++    currentTutorial: getNextTutorial(),
++    currentActivity,
++    setCurrentActivity,
++    startGame,
++  }
++
++  // Initialize activityMediator with the appropriate initial values
++  const activityMediator = useActivityMediator(activityMediatorProps);```, but the `CommandContext` is created in the parent `App.tsx`: ```    <CommandProvider 
++      handTermRef={handexTermWrapperRef}
++      auth={auth} 
++      activityMediator={null}
++      >
++      <div ref={containerRef}>
++        <MemoizedOutput
++          elements={outputElements}
++          onTouchStart={handleTouchStart}
++          onTouchEnd={handleTouchEnd}
++        />
++        <HandTermWrapper
++          ref={handexTermWrapperRef}
++          auth={auth}
++          terminalWidth={containerWidth}
++          onOutputUpdate={handleOutputUpdate}
++        />
++      </div>
++    </CommandProvider>```. Should I move the `CommandProvider` down to `HandTermWrapper`? How would I reference the `<MemoizedOutput/>` then? I would like to avoid moving everything up to `App.tsx` if possible.
+
+# 2024-10-05 15:46:38.658310
++I like the idea of using an `activityMediator` context. The commands and the activities are closely related and they interact and they have to be widely available in many application areas. I think I might have skipped some of your suggestions though because I am getting this error: ```ActivityMediatorContext.tsx:11 Uncaught Error: useActivityMediatorContext must be used within an ActivityMediatorProvider
++    at useActivityMediatorContext (ActivityMediatorContext.tsx:11:15)
++    at CommandProvider (CommandProvider.tsx:19:28)
++    at renderWithHooks (react-dom_client.js?v=07026e0f:11548:26)
++    at mountIndeterminateComponent (react-dom_client.js?v=07026e0f:14926:21)
++    at beginWork (react-dom_client.js?v=07026e0f:15914:22)
++    at HTMLUnknownElement.callCallback2 (react-dom_client.js?v=07026e0f:3674:22)
++    at Object.invokeGuardedCallbackDev (react-dom_client.js?v=07026e0f:3699:24)
++    at invokeGuardedCallback (react-dom_client.js?v=07026e0f:3733:39)
++    at beginWork$1 (react-dom_client.js?v=07026e0f:19765:15)
++    at performUnitOfWork (react-dom_client.js?v=07026e0f:19198:20)```. Can you review the relavent files and see what I got wrong?
+
+# 2024-10-05 15:48:06.545919
++/add src/contexts/CommandContext.tsx
+
+# 2024-10-05 16:23:43.080311
++I am having some dificulty in the `CommandProvider.tsx` with this: ```  const contextValue = useMemo<ICommandContext>(() => ({
++    commandHistory,
++    auth,
++    activityMediator,
++    executeCommand,
++    appendToOutput,
++    setEditMode: (isEditMode: boolean) => {
++      // Implement this method using handTermRef
++    },
++    handleEditSave: (content: string) => {
++      // Implement this method using handTermRef
++    },
++    // Implement other methods as needed
++  }), [executeCommand, handTermRef, activityMediator]);
++
++  const executeCommand = useCallback((commandName: string, args?: string[], switches?: Record<string, boolean | string>) => {
++    const handTerm = handTermRef.current;
++    if (!handTerm) {
++      console.error('CommandProvider: handTermRef.current is NULL');
++      return { status: 404, message: 'CommandProvider: handTermRef.current is NULL' };
++    }
++    const command = commandRegistry.getCommand(commandName);
++    if (command) {
++      // Execute the command and return the result
++      return { status: 200, message: command.execute(commandName, args, switches).message };
++    }
++    return { status: 404, message: `CommandProvider: Command not found: ${commandName}` };
++  }, [handTermRef]);```. There seems to be a circular dependency between the two code blocks.
+
+# 2024-10-05 16:33:59.406639
++The problem is that I need the `contextValue` when I call `execute()` in here: ```  const executeCommand = useCallback((commandName: string, args?: string[],
++    switches?: Record<string, boolean | string>) => {
++    const handTerm = handTermRef.current;
++    if (!handTerm) {
++      console.error('CommandProvider: handTermRef.current is NULL');
++      return {
++        status: 404, message: 'CommandProvider: handTermRef.current is NULL'
++      };
++    }
++    const command = commandRegistry.getCommand(commandName);
++    if (command) {
++      // Execute the command and return the result
++      return command.execute(commandName, args, switches, {
++        auth,
++        activityMediator,
++        appendToOutput: handTerm.writeOutput,
++        // Add other necessary context properties here
++      });
++    }
++    return {
++      status: 404, message: `CommandProvider: Command not found: ${commandName}`
++    };
++  }, [handTermRef, auth, activityMediator]);```. Also, I am getting this: `Property 'setEditMode' does not exist on type 'IHandTermWrapperMethods'.ts(2339)`
+
+# 2024-10-05 16:56:20.821953
++The `App.tsx` still has a problem with the null: ```The expected type comes from property 'value' which is declared here on type 'IntrinsicAttributes & ActivityMediatorProviderProps'```, and I don't understand how `useCommandHandler` is supposed to produce a reference to `context` to call `execute()`: ```Argument of type 'string[]' is not assignable to parameter of type 'ICommandContext'.
++  Type 'string[]' is missing the following properties from type 'ICommandContext': commandHistory, appendToOutput, executeCommand, setEditMode, and 3 more.```
+
+# 2024-10-05 17:30:55.407362
++Mine looks like this: ```export interface ICommand {
++   name: string;
++   description: string;
++   switches?: Record<string, string>;
++   execute: (
++     commandName: string,
++     context: ICommandContext,
++     args?: string[],
++     switches?: Record<string, boolean | string>,
++   ) => ICommandResponse;
++ }```, because if I type it like your it says it can't put a required parameter after an optional one. I am getting these linting errors: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/hooks/useTerminalOutput.ts",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'appendToOutput' does not exist on type 'ICommandContext | null'.",
++	"source": "ts",
++	"startLineNumber": 6,
++	"startColumn": 13,
++	"endLineNumber": 6,
++	"endColumn": 27
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/hooks/useTerminalOutput.ts",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'commandHistory' does not exist on type 'ICommandContext | null'.",
++	"source": "ts",
++	"startLineNumber": 6,
++	"startColumn": 29,
++	"endLineNumber": 6,
++	"endColumn": 43
++}]``` and this browser error: ```ActivityMediatorContext.tsx:11 Uncaught Error: useActivityMediatorContext must be used within an ActivityMediatorProvider
++    at useActivityMediatorContext (ActivityMediatorContext.tsx:11:15)
++    at CommandProvider (CommandProvider.tsx:17:28)
++    at renderWithHooks (react-dom_client.js?v=07026e0f:11548:26)
++    at mountIndeterminateComponent (react-dom_client.js?v=07026e0f:14926:21)
++    at beginWork (react-dom_client.js?v=07026e0f:15914:22)
++    at HTMLUnknownElement.callCallback2 (react-dom_client.js?v=07026e0f:3674:22)
++    at Object.invokeGuardedCallbackDev (react-dom_client.js?v=07026e0f:3699:24)
++    at invokeGuardedCallback (react-dom_client.js?v=07026e0f:3733:39)
++    at beginWork$1 (react-dom_client.js?v=07026e0f:19765:15)
++    at performUnitOfWork (react-dom_client.js?v=07026e0f:19198:20)```
+
+# 2024-10-05 17:39:27.767685
++Ok, but we are bouncing back and forth on where to put the `<ActivityMediatorProvider>` now. You just had me take it out of `App.tsx` a few minutes ago. Sometimes that has to happen, but if we think ahead, we should be able to avoid flip-flopping like that. If I move it back up to `App.tsx` and we want to avoid the `"value"={null}` problem we had before by instantiating the the `activityMediator`, then we probably have to instantiate it like we are doing in `HandTermWrapper`: ```  const activityMediatorProps: IActivityMediatorProps = {
++    resetTutorial: onResetTutorial,
++    currentTutorial: getNextTutorial(),
++    currentActivity,
++    setCurrentActivity,
++    startGame,
++  }
++
++  // Initialize activityMediator with the appropriate initial values
++  const activityMediator = useActivityMediator(activityMediatorProps);```. If we look at that carefully, we can see that it is dependent on several other objects that are in `HandTermWrapper`. Think about that while I try it out.
+
+# 2024-10-05 18:25:00.024370
++y
+
+# 2024-10-05 18:41:11.986036
++/exit
+
+# 2024-10-05 18:51:07.152511
++We seem to be stuck in a bit of a loop. We are down to this one error: ```ActivityMediatorContext.tsx:11 Uncaught Error: useActivityMediatorContext must be used within an ActivityMediatorProvider
++    at useActivityMediatorContext (ActivityMediatorContext.tsx:11:15)
++    at CommandProvider (CommandProvider.tsx:18:30)
++    at renderWithHooks (react-dom_client.js?v=07026e0f:11548:26)
++    at mountIndeterminateComponent (react-dom_client.js?v=07026e0f:14926:21)
++    at beginWork (react-dom_client.js?v=07026e0f:15914:22)
++    at HTMLUnknownElement.callCallback2 (react-dom_client.js?v=07026e0f:3674:22)
++    at Object.invokeGuardedCallbackDev (react-dom_client.js?v=07026e0f:3699:24)
++    at invokeGuardedCallback (react-dom_client.js?v=07026e0f:3733:39)
++    at beginWork$1 (react-dom_client.js?v=07026e0f:19765:15)
++    at performUnitOfWork (react-dom_client.js?v=07026e0f:19198:20)```. We seem to be having significant trouble deciding weather to create the command context or the activity mediator context first. Could that indiate that they should be combined into a single context or something?
+
+# 2024-10-05 18:59:32.946979
++Should I remove the `<CommandProvider>` from the `App.tsx`? I think I might still have the problem of lifting these functions up out of `HandTermWrapper.tsx`: ```Type '{}' is missing the following properties from type 'IActivityMediatorProps': resetTutorial, setCurrentActivity, currentActivity, startGamets(2739)```. Can you see any more optimal way to proceed that I am not seeing?
+
+# 2024-10-05 19:12:54.432416
++/help
+
+# 2024-10-05 19:13:26.856940
++/exit
+
+# 2024-10-05 19:14:31.281154
++/add src/contexts/AppContext.tsx
+
+# 2024-10-05 19:15:22.954458
++So, in `AppContext.tsx`, should I implement the `handleEditSave` like this? ```        handleEditSave: (content: string) => {
++            useAppContext().handleEditSave(content);
++        },```
+
+# 2024-10-05 19:29:10.291399
++So, it looks like the `AppContext` would store a state for the current edit content if any file is edited? It's initial value would be ''? I am trying to estimate how many states and what type will end up in the `AppContext`, so as to better understand what we are doing right now.
+
+# 2024-10-05 19:43:26.446073
++Well, my intention was not just to list all the things we _could_ store in `AppContext`. We already have an editor component and a terminal component and a game component and an authentication component. It might be tempting to store all the state for all of them in the `AppContext`, but I've just spent a few weeks breaking a large file down into smaller components. I am wondering of all the edit content state should be pulled out of the `AppContext` and stored over in the `MonacoEditor.tsx` and related files. I think there might be some vistigial values that we have been copy-pasting from one older `interface` to a newer funcitonal one and just assuming it should be there. How can we prevent against that? Do we need a diagram or a component tree or some other architectual document or code?
+
+# 2024-10-05 20:23:37.326740
++/read adr/arrange-component-state-hierarchy.md
+
+# 2024-10-05 20:34:03.192173
++I have added that document as `arrange-component-state-hierarchy.md`, with slight modifications. Can you describe the difference between state and context? Is context just shared/global state? What does a "state management diagram" look like? Is there a Mermaid.js or PlantUML or similar text-based implementation?
+
+# 2024-10-06 00:22:07.951415
++I have updated the `arrange-component-state-hierarchy.md`. Does that provide any clarity, in addition to the code files you've already reviewed, to how we should proceed? Does `AppContext` seem like a better idea that separate `CommandContext` and `ActivityMediatorContext`? Does that clarify what should be in the interfaces? Should I creact a C4 document?
+
+# 2024-10-06 07:14:44.077331
++What about the interfaces? The `arrange-component-state-hierarchy.md` doesn't really specify the answer to the current issue we are having, the circular dependency between `CommandContext` and `ActivityMediatorContext`. Do you know why there is such a circular dependency? Are there specific states that are in both contexts? Or is there a specific circular state dependency? Should we try removing prop items from the interfaces that might not be neccessary to see if we can disentangle the two contexts? Am I heading down the wrong path? Is there something else I should be trying?
+
+# 2024-10-06 10:07:10.548177
++One of the overlapping concerns relates to executing commands. I am debugging the current commands in `src/commands/`. Most of them used to be passed a reference to the old `HandTerm` class component, and then they would be able to use that class component reference to call functions exposed by that class. So, they would call funcitons like `saveLog`, `writeOutput`, `saveCommandHistory`, `handleEditSave` (handle the saving of an edited file), etc. I think we may have renamed `writeOutput` to `appendToOutput` in some places, but if that is the same function we should reduce it to the better name.
++What I am noticing is that we might have commands that call other commands. That is a well understood practice in programming and TUI design, but we might not be doing it effectively in this app, and that might be leading to our overlap issue. When we add a command to the `src/commands/` and to the `commandRegistry`, like we do in `src/commands/index.ts`, it does not automatically add that command to the `CommandContext`, as far as I understand. Or maybe I just don't understand the `CommandContext` yet. If I am not mistaken, any command that needs to be called from another command, such as `handleEditSave`, that needs to be used by another command, would need to be added to the `ICommandContext`, which is passed in to each command as part of the `ICommand`. So if I add a command that could be used by other commands, I have to update the interface and I think I might have to update all the commands that use that interface? Maybe I would only need to update the ones that call the new command, which is not too bad. I think there might be some vestigial properties that are confusing. The `ICommandContext` has an `executeCommand` property that accepts something like an `ICommand`, but without the `ICommandContext` property. I think `executeCommand` should probably be removed. I think we should also resolve the several implementations of `addToCommandHistory`, `appendToOutput`, `writeOutput`, and the `useTerminalOutput.ts`. Resloving these command-related overlapping issues should simplify interactions if we do them in the most React-friendly manner. Do you have any suggestions? 
+
+# 2024-10-06 11:43:32.965015
++Ok, a few questions: I noticed that your `ICommandContext` still has a property that is called `executeCommand`, but that is not an `ICommand`: 
++   ```typescript
++   interface ICommandContext {
++     appendToOutput: (output: string | React.ReactNode) => void;
++     addToCommandHistory: (command: string) => void;
++     handleEditSave: (content: string, filePath: string) => void;
++     // Add other necessary methods here
++     executeCommand: (commandName: string, args: string[]) => Promise<void>;
++   }
++   ```
++That violates your item `4. Vestigial Properties:
++   Removing unnecessary properties like `executeCommand` from `ICommandContext` is a good idea.`.
++I also have a `useCommand.ts`: ```import React, { useContext, useState } from 'react';
++import { CommandContext } from '../contexts/CommandContext';
++
++export const useCommand = () => {
++    const [output, setOutput] = useState<React.ReactNode[]>([]);
++
++    const context = useContext(CommandContext);
++    if (context === undefined) {
++        throw new Error('useCommand must be used within a CommandProvider');
++    }
++    const appendToOutput=(newOutput:React.ReactNode)=>{
++        setOutput(prev => [...prev, newOutput]);
++    }
++
++    const resetOutput=()=>{
++        setOutput([]);
++    }
++    return {appendToOutput, resetOutput, output};
++};```
++I'm wondering if we could simplify our interface and our command processing with judicial use of hooks. Your code above adds a `CommandProvider` to `CommandContext` but we already have a `src/commands/CommandProvider.tsx`, but it hasn't been updated recently to reflect the latest changes in commands.
++
+
+# 2024-10-06 11:51:49.100619
++/ls
+
+# 2024-10-06 11:57:58.868035
++On reviewing your suggestions for the `useCommand.ts`, I noticed that we already have several `useCommandHandler.ts`, `useCommandHistory.ts`, and `useCommandOutput.ts`, each of which have some possibly overlapping functionality. Should we try to fold all that into `useCommand.ts`? Can you review the contents of those files and assess?
+
+# 2024-10-06 13:03:03.763603
++Ok. I made those changes and removed the redundant files. Then, I thought I should look at `useTerminal.ts` and `useTerminalOutput.ts`. We need the `useTerminal` to instantiate the `xterm` library, which is significantly different than processing commands, but I think there is some overlap with `useCommand`. `useTerminalOutput` was not used anywhere so I deleted it. I think maybe we should use `useCommand` in `useTerminal`? Am I thinking correctly about how React should work? At least, we should reduce any overlap, while keeping in mind how these will be used in the `CommandContext`.
+
+# 2024-10-06 13:46:23.194551
++I am having a little trouble instantiating this: ```  const useCommandProps:IUseCommandProps = {
++    wpmCalculator,
++    onOutputUpdate: ()=>{}
++  }
++  const {
++    executeCommand,
++    commandHistory,
++    addToCommandHistory
++  } = useCommand(useCommandProps);```, but then also I don't see where I should use it. Should I replace the call to `onCommandExecuted`? I thought that might be to pass the command handling back out as a callback. I also removed the reference to `handTermRef` in the `UseTerminalProps`.
+
+# 2024-10-06 14:42:00.239993
++It looks like `handleCommand` should not be wrapped inside it's own callback, according to your code above, but should be in a `useEffect` instead, as in your code above. Help me understand that please.
+
+# 2024-10-06 14:52:16.217403
++I don't think I fully understand. Currently I have this in the `useEffect`: ```  useEffect(() => {
++    if (!instance) return;
++
++    const handleData = (data: string) => {
++      if (!instance) return;
++      const cursorX = instance.buffer.active.cursorX;
++      if (data === '\r') { // Enter key
++        const currentCommand = getCurrentCommand();
++        instance.write('\r\n');
++        executeCommand(currentCommand);
++        resetPrompt();
++      } else if (data === '\x7F') { // Backspace
++        if (cursorX > promptLength) {
++          instance.write('\b \b');
++          setCommandLine(prev => prev.slice(0, -1));
++        }
++      } else if (data === '\x1b[D') { // Left arrow
++        if (cursorX > promptLength) {
++          instance.write(data);
++        }
++      } else {
++        setCommandLine(prev => prev + data);
++        instance.write(data);
++        wpmCalculator.addKeystroke(data);
++      }
++    }
++
++    instance.loadAddon(fitAddon.current);
++    fitAddon.current.fit();
++    instance.write(PROMPT);
++
++    const resizeHandler = () => { fitAddon.current.fit(); instance.scrollToBottom(); };
++    window.addEventListener('resize', resizeHandler);
++
++    const dataHandler = instance.onData(handleData);
++
++    return () => {
++      window.removeEventListener('resize', resizeHandler);
++      dataHandler.dispose();
++    };
++  }, [instance]);```
+
+# 2024-10-06 15:20:44.633417
++Ok, back to `useCommand`. We removed the `wpmCalculator` from the props, but I still need to use it in places like this: `wpmCalculator.getWPMs().wpmAverage.toFixed(0))`, to give me the words per minute for previous characters, to be used for the typing speed game and tutorial. Right now, the `src/utils/WPMCalculator.ts` is a class component, but I think it might integrate better as a hook. Then we could use that in the `useCommand`. 
+
+# 2024-10-06 16:13:19.847863
++I had to move these out to their own `useEffect` to prevent the prompt from running on every character: ```typescript
++  useEffect(() =>{
++    if(!instance) return;
++    instance.loadAddon(fitAddon.current);
++    fitAddon.current.fit();
++    instance.write(PROMPT);
++  }, [])
++```
++   
++Now, however, the prompt doesn't load on the first page load. Only after entering a command.
+
+# 2024-10-06 19:44:03.528470
++Ok, I added this to `useCommand`:
++
++```typescript
++  const _updateOutput = useEffect(()=>{
++    console.log("useEffect of output:", output);
++  }, [output])
++```
++
++It logs the object out to the console and I can see they accumulate, but it doesn't render it into the `<MemoizedOutput>` in the `App.tsx`, so we have made _a lot_ of improvements, but we haven't completed the refactor to `CommandContext` and everything. I think we have to review what we had in `arrange-component-state-hierarchy.md` to see if that needs to be updated with our latest decisions, and then review and adjust `AppContext` so that it can update the `<MemoizedOutput>`. I see that `App.tsx` has no reference to `CommandContext` or `AppContext`. I should wrap the `render` with `<AppContext>` I think, but we also need to update the `AppContext` with the decisions we've made.   
+
+# 2024-10-06 19:58:24.194833
++Ok, I am in the process of doing that. I just want to verify that I should remove `<ActivityMediatorProvider>` from `HandTermWrapper` `return`?
+
+# 2024-10-06 20:17:08.896543
++I am not sure how to handle this in `HandTermWrapper`: ```Type '(data: string) => void' is not assignable to type '(output: ReactNode) => void'.
++  Types of parameters 'data' and 'output' are incompatible.
++    Type 'ReactNode' is not assignable to type 'string'.
++      Type 'undefined' is not assignable to type 'string'.ts(2322)
++HandTermWrapper.tsx(40, 3): The expected type comes from property 'writeOutput' which is declared here on type 'IHandTermWrapperMethods'
++⚠ Error (TS2322)  | 
++Type 
++ is not assignable to type 
++ .
++   
++
++Types of parameters data and output are incompatible.
++          	Type 
++ is not assignable to type 
++ .
++                	Type 
++ is not assignable to type 
++ .
++(property) IHandTermWrapperMethods.writeOutput: (output: React.ReactNode) => void```I am also getting this when I try to add `<CommandProvider>` to the `return` in `App.tsx`: ```Type '{ children: Element; }' is missing the following properties from type 'CommandProviderProps': handTermRef, authts(2739)
++⚠ Error (TS2739)  | 
++Type 
++ is missing the following properties from type 
++ :
++handTermRef
++auth```
+
+# 2024-10-06 20:30:58.517665
++Can you review `CommandProvider`? I thought we had removed dependencies on `auth` and `handTermRef` but they are still being used a bit within the component. Also, when it tries to `WriteOutput` it throws this error: ```Argument of type 'ReactNode' is not assignable to parameter of type 'string'.
++  Type 'undefined' is not assignable to type 'string'.ts(2345)```. 
+
+# 2024-10-06 20:48:13.528005
++I didn't understand your code above because my `CommandProvider` is in a different file than the `CommandContext` and a few other things didn't line up, _but_, I was able to add the `auth` and `handTermRef` values in the mean time while we get that worked out. Should I move the `CommandProvider` into the `CommandContext` file?
++Now I am getting this problem: ```Type 'null' is not assignable to type 'IActivityMediatorReturn'.ts(2322)
++ActivityMediatorContext.tsx(18, 5): The expected type comes from property 'value' which is declared here on type 'IntrinsicAttributes & ActivityMediatorProviderProps'``` 
+
+# 2024-10-06 21:22:27.185030
++Ok, I thnk everything is updated. I renamed `CommandContextType` to `ICommandContext` and exported it because that's what it was named and it is an `interface` and I was using it in multiple locations. 
++
++Everything seems to be working. Commands are executing. But the output is not being written into the `<MemoizedOutput>`. How can we troubleshoot this?
+
+# 2024-10-06 21:26:12.455399
++/chat-mode udiff
+
+# 2024-10-06 21:26:50.350589
++Ok, I think you have access to each of those files. Can you make the updates?
+
+# 2024-10-06 21:27:32.106596
++y
+
+# 2024-10-06 21:29:24.265826
++n
+
+# 2024-10-06 21:31:24.197153
++I had to revert your changes to `CommandProvider` and another one, because they caused so many errors and I could see many duplicate lines. I kept your changes to `Ouput.tsx` and `AppContext.tsx`. Can you read the latest code and try again?
+
+# 2024-10-06 21:33:09.948912
++n
+
+# 2024-10-06 21:33:17.924151
++/chat-mode ask
+
+# 2024-10-06 21:38:17.214705
++Ok, that is better, but I still see this error: ```Cannot find name 'timeCode'.```. I removed it as a dependency becuase it's generated inside the function. Now, the output is being rendered, so that is a huge improvement.
++
+
+# 2024-10-06 21:54:53.515635
++Now, I am noticing that `handleCommandExecuted` in `useActivityMediator` is never called. I don't see where it is called in `ActivityMediatorContext.tsx`. I think it's supposed to be passed in from `AppContext`, if I am not mistaken.
++
+
+# 2024-10-06 22:18:35.399282
++I'm getting this error: `Property 'appendToOutput' does not exist on type '{ output: ReactNode[]; resetOutput: () => void; commandHistory: string[]; addToCommandHistory: (command: string) => void; getCommandResponseHistory: () => string[]; executeCommand: (inputCmd: string) => Promise<...>; commandHistoryIndex: number; setCommandHistoryIndex: Dispatch<...>; commandHistoryFilter: string | n...'.` and this error: `Property 'appendToOutput' does not exist on type '{ output: ReactNode[]; resetOutput: () => void; commandHistory: string[]; addToCommandHistory: (command: string) => void; getCommandResponseHistory: () => string[]; executeCommand: (inputCmd: string) => Promise<...>; commandHistoryIndex: number; setCommandHistoryIndex: Dispatch<...>; commandHistoryFilter: string | n...'.`
++
++I think we may have dropped an object. I can recover it from `git`, but I think we might not be storiing all the WPM data that a user generates when they are typing, and the response data from commands. I'll look through `git` history and recover that, or we can remake it to the updated specs and maybe optimize it, but we can do that later. 
++
++The main thing we need to do now is get the `activityMediator` linked back in.  
+
+# 2024-10-06 22:40:41.010413
++Yes, we need to get the basic functionality working first. At the moment, I think I have updated the code changes you mentioned but the `handleCommandExecuted` in `useActivityMediator` breakpoint is still not being hit.
+
+# 2024-10-06 22:41:27.659160
++/chat-mode diff
+
+# 2024-10-06 22:42:33.065476
++I don't see the exact changes you are refering to. Can you carefully review the files you think we should change and update them?
+
+# 2024-10-06 23:12:40.075913
++n
+
+# 2024-10-06 23:16:24.659973
++I am getting this in the browser log:
++
++```
++Rendering Output component, outputElements: []
++Output.tsx:12 []
++Output.tsx:11 Rendering Output component, outputElements: []
++Output.tsx:12 []
++useCommand.ts:98 useCommand: executeCommand called with: 
++AppContext.tsx:37 AppContext: appendToOutput called with {$$typeof: Symbol(react.element), type: 'div', key: null, ref: null, props: {…}, …}
++AppContext.tsx:46 AppContext: Calling handleCommandExecuted with: 
++ActivityMediatorContext.tsx:29 ActivityMediatorContext: handleCommandExecuted called with: 
++useCommand.ts:94 Command output for command_2024-10-07T06:13:02.884Z: {$$typeof: Symbol(react.element), type: 'div', key: null, ref: null, props: {…}, …}
++useCommand.ts:108 useCommand: Calling handleCommandExecuted with: 
++ActivityMediatorContext.tsx:29 ActivityMediatorContext: handleCommandExecuted called with: 
++Output.tsx:11 Rendering Output component, outputElements: [{…}]
++Output.tsx:12 [{…}]
++useCommand.ts:98 useCommand: executeCommand called with: tut
++AppContext.tsx:37 AppContext: appendToOutput called with {$$typeof: Symbol(react.element), type: 'div', key: null, ref: null, props: {…}, …}
++AppContext.tsx:46 AppContext: Calling handleCommandExecuted with: tut
++ActivityMediatorContext.tsx:29 ActivityMediatorContext: handleCommandExecuted called with: tut
++useCommand.ts:94 Command output for command_2024-10-07T06:13:19.197Z: {$$typeof: Symbol(react.element), type: 'div', key: null, ref: null, props: {…}, …}
++useCommand.ts:108 useCommand: Calling handleCommandExecuted with: tut
++ActivityMediatorContext.tsx:29 ActivityMediatorContext: handleCommandExecuted called with: tut
++Output.tsx:11 Rendering Output component, outputElements: (2) [{…}, {…}]
++Output.tsx:12 (2) [{…}, {…}]
++```
++But, the breakpoint in `handleCommandExecuted` in `useActivityMediator` is never hit.  
+
+# 2024-10-06 23:17:34.504692
++n
+
+# 2024-10-06 23:17:49.030212
++y
+
+# 2024-10-06 23:17:49.034889
++/run ls src/hooks/useActivityMediator.ts
+
+# 2024-10-06 23:24:13.751988
++ok, now, `handleCommandExecuted` is getting hit, but there was some code that would check if the user was in `TUTORIAL` mode and then it would run `checkTutorialProgress`. I'm not sure where that command router is now. I think I might have to recover it also from the git history.
+
+# 2024-10-07 07:55:38.464689
++y
+
+# 2024-10-07 07:57:02.120141
++n
+
+# 2024-10-07 08:14:50.839026
++I am not sure where you were going with those edits but you duplicated a few existing functions with empty functions, so I removed the dupes. I also inspected the code and found that `HandTermWrapper` is currently rendering the `<TutorialManager>` because it has this: ```      {currentTutorial && (
++        <TutorialManager
++          isInTutorial={currentActivity === ActivityType.TUTORIAL}
++          achievement={currentTutorial}
++        />)}```. It gets the `currentTutorial` like this: `  const [currentTutorial] = useState<Tutorial | null>(getNextTutorial());`, and it gets the `currentActivity` like this: `const { currentActivity, setCurrentActivity } = useAppContext();`. Somewhere, while processing a command, probably in `executeCommand` in `useCommand` or in `AppContext`, it would check the `currentActivty` to see if it's `TUTORIAL`, and then call `checkTutorialProgress` if it is in `TUTORIAL`. Have your findings been similar or different?
+
+# 2024-10-07 08:20:23.231038
++n
+
+# 2024-10-07 08:20:57.418319
++I am getting quite a few linting errors: ```Type '(command: string, _args: string[], switches: Record<string, string | boolean>) => boolean' is not assignable to type '(command: string) => void'.
++  Target signature provides too few arguments. Expected 3 or more, but got 1.```
+
+# 2024-10-07 08:22:34.513715
++y
+
+# 2024-10-07 08:23:23.980449
++n
+
+# 2024-10-07 08:25:14.689415
++/chat-mode ask
+
+# 2024-10-07 08:33:02.221367
++I had to revert your changes because of the number of errors. Also, the logs are showing that when a command is recieved by the activity mediator, the `switches` are null. I think we have some problems in the intervening interfaces and function signatures: `const executeCommand = useCallback(async (inputCmd: string)`. When we parse the command, we break it down into the command, the args and the switches. Maybe we should create a type for that? Or whatever is the optimal TypeScript data structure to contain the parsed command, so we don't have to keep reparsing it.
+
+# 2024-10-07 08:55:20.483868
++Is an interface the optimal type to enforce the `ParsedCommand`? Does it prevent modification of the type? What about `type` with `as const`? Also, sometimes a use types a command without args or switches. Would it be better to make those optional, null, or empty?
+
+# 2024-10-07 09:31:51.865899
++Using your suggestion, I get this error: ```This expression is not callable.
++  Type 'Readonly<{ command: string; args: readonly string[]; switches: Readonly<Record<string, string | boolean>>; }>' has no call signatures.ts(2349)
++Block-scoped variable 'parseCommand' used before its declaration.ts(2448)```
+
+# 2024-10-07 09:55:00.782223
++I think that was my error. I was doing `const parseCommand:ParsedCommand = parseCommand(inputCmd);`, and I corrected it to: `const parsedCommand:ParsedCommand = parseCommand(inputCmd);`. Now I need to find all the places where the `command` parameter needs to be updated. I've done some of them. Can you help me find the other ones?
+
+# 2024-10-07 10:18:16.650420
++I am getting these linging errors: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/ActivityMediatorContext.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'setCurrentActivity' does not exist on type 'IActivityMediatorReturn'.",
++	"source": "ts",
++	"startLineNumber": 35,
++	"startColumn": 30,
++	"endLineNumber": 35,
++	"endColumn": 48
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/hooks/useCharacterHandler.ts",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type 'void' is not assignable to type 'number | CharDuration'.",
++	"source": "ts",
++	"startLineNumber": 82,
++	"startColumn": 5,
++	"endLineNumber": 82,
++	"endColumn": 11
++}]```
+
+# 2024-10-07 10:31:28.874573
++I am still at the part about adding `setCurrentActivty`. That would allow other components to directly update the state of the `activityMediator`. I know that we are going to want to do something _like_ that, but I think it is prefereable for the `useActivityMediator` to decide how to update its internal state, so the state updates should be _mediated_. For that reason, I have provided the `determinActivityState` function. Maybe we should just replace that in the places that are trying to use `setCurrentActivity`?
+
+# 2024-10-07 10:50:39.215076
++What about this: ```export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
++  const [currentActivity, setCurrentActivity] = useState<ActivityType>(ActivityType.NORMAL);
++  const [isLoggedIn, setIsLoggedIn] = useState(false);
++  const [userName, setUserName] = useState<string | null>(null);
++  const [outputElements, setOutputElements] = useState<React.ReactNode[]>([]);
++
++  const { handleCommandExecuted } = useActivityMediatorContext();
++
++  const appendToOutput = useCallback((element: React.ReactNode) => {
++    console.log('AppContext: appendToOutput called with', element);
++    if (Array.isArray(element)) {
++      setOutputElements(prev => [...prev, ...element]);
++    } else {
++      setOutputElements(prev => [...prev, element]);
++    }
++    // Call handleCommandExecuted if the element is a command output
++    if (React.isValidElement(element) && element.props['data-status'] !== undefined) {
++      const commandString = element.props.children[0].props.children[3]; // Assuming the command is the fourth child of the first child
++      const parsedCommand:ParsedCommand = parseCommand(commandString)
++      console.log('AppContext: Calling handleCommandExecuted with:', parsedCommand);
++      handleCommandExecuted(parsedCommand);
++    }
++  }, [handleCommandExecuted]);
++
++  const value = {
++    currentActivity,
++    setCurrentActivity,
++    isLoggedIn,
++    setIsLoggedIn,
++    userName,
++    setUserName,
++    outputElements,
++    appendToOutput,
++  };
++
++  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
++};```. Should I leave that as is?
+
+# 2024-10-07 10:55:07.287737
++I like where that's going, but I have a few of this: `const { currentActivity, setCurrentActivity } = useAppContext();`. That's in `HandTermWrapper`.
+
+# 2024-10-07 11:01:35.493766
++Wait, I am mildly confused now. `currentActivity` is no longer a state in `useActivityMediator`, but is passed in as a prop: ```export interface IActivityMediatorProps {
++  resetTutorial: () => void;
++  currentTutorial?: Tutorial | null;
++  tutorialGroupPhrase?: GamePhrase;
++  setCurrentActivity: (currentActivity: ActivityType) => void;
++  currentActivity: ActivityType;
++  startGame: () => void;
++}```. Where is it a state?
+
+# 2024-10-07 11:56:36.091452
++I may have gotten a little lost in the updates. I am getting this error: ```Cannot find name 'setCurrentActivity'. Did you mean 'currentActivity'?``` in here: ```  const activityMediatorProps: IActivityMediatorProps = {
++    resetTutorial: onResetTutorial,
++    currentTutorial: getNextTutorial(),
++    currentActivity,
++    setCurrentActivity,
++    startGame,
++  }```, before I call `useActivityMediator()` in `HandTermWrapper`
++What are my remaining corrections?
+
+# 2024-10-07 12:26:25.360719
++Should we be accessing the updating the `setCurrentActivity` in the `useActivityMediatorContext` directly in the `HandTermWrapper`? You recommendation says `const { currentActivity, determineActivityState } = useActivityMediatorContext();`, but `determinActivityState` is exposed by `useActivityMediator`. We spoke above about not exposing direct editing of the state from external components.
++Also, I often get errors like this: ```[plugin:vite:import-analysis] Failed to resolve import "src/contexts/ActivityMediatorContext" from "src/components/HandTermWrapper.tsx". Does the file exist?
++/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTermWrapper.tsx:20:43
++32 |  import { useWPMCalculator } from "../hooks/useWPMCaculator";
++33 |  import { useCommand } from "../hooks/useCommand";
++34 |  import { useActivityMediatorContext } from "src/contexts/ActivityMediatorContext";
++   |                                              ^```, even though the file is there. I end up having to replace the `src/` with `../`, but I have to do that every time the linter auto-imports.
+
+# 2024-10-07 13:11:45.561275
++I must have missed something because I'm getting this error: ```ActivityMediatorContext.tsx:17 Uncaught Error: useActivityMediatorContext must be used within an ActivityMediatorProvider
++    at useActivityMediatorContext (ActivityMediatorContext.tsx:17:15)
++    at useActivityMediator (useActivityMediator.ts:39:32)
++    at ActivityMediatorProvider (ActivityMediatorContext.tsx:36:63)
++    at renderWithHooks (react-dom_client.js?v=d30c6b4f:11548:26)
++    at mountIndeterminateComponent (react-dom_client.js?v=d30c6b4f:14926:21)
++    at beginWork (react-dom_client.js?v=d30c6b4f:15914:22)
++    at HTMLUnknownElement.callCallback2 (react-dom_client.js?v=d30c6b4f:3674:22)
++    at Object.invokeGuardedCallbackDev (react-dom_client.js?v=d30c6b4f:3699:24)
++    at invokeGuardedCallback (react-dom_client.js?v=d30c6b4f:3733:39)
++    at beginWork$1 (react-dom_client.js?v=d30c6b4f:19765:15)```
+
+# 2024-10-07 13:23:33.221746
++Ok, I might have missed a couple of steps there, but the site is running and I want to report the output: ```Rendering Output component, outputElements: []
++Output.tsx:12 []
++useCommand.ts:99 useCommand: executeCommand called with: tut
++AppContext.tsx:36 AppContext: appendToOutput called with {$$typeof: Symbol(react.element), type: 'div', key: null, ref: null, props: {…}, …}
++AppContext.tsx:46 AppContext: Calling handleCommandExecuted with: {command: 'tut', args: Array(0), switches: {…}}
++ActivityMediatorContext.tsx:35 Command executed: {command: 'tut', args: Array(0), switches: {…}}
++useCommand.ts:95 Command output for command_2024-10-07T20:21:08.352Z: {$$typeof: Symbol(react.element), type: 'div', key: null, ref: null, props: {…}, …}
++useCommand.ts:109 useCommand: Calling handleCommandExecuted with: tut
++ActivityMediatorContext.tsx:35 Command executed: {command: 'tut', args: Array(0), switches: {…}}
++Output.tsx:11 Rendering Output component, outputElements: [{…}]
++Output.tsx:12 [{…}]```. Now we can loop back and see what is not happening. On thing is that when I enter "tut", it doesn't go into `TUTORIAL` mode.
+
+# 2024-10-07 13:46:06.312549
++/chat-mode diff
+
+# 2024-10-07 13:47:26.897079
++Can you review the code and make those changes? Make the changes in small intervals and then check the results.
+
+# 2024-10-07 16:35:11.938840
++Ok, now "tut" takes me into `TUTORIAL` mode and displays the tutorial phrase and SVG image. That's good, but then when I type the tutorial phrase it doesn't compare it and store the phrase in the `localStorage` as an achievement, like it was doing before. Can you help me find that code that will enable that process? It must have gotten shuffled somewhere during our refactoring to functional components and hooks.
+
+# 2024-10-07 16:41:02.932405
++/add src/utils/tutorialUtils.ts
+
+# 2024-10-07 16:41:18.367468
++/add src/types/Types.ts
+
+# 2024-10-07 16:44:12.882101
++I think the function may have been, and might still be in, `tutorialUtils`, and it uses the `Tutorials` in `Type.ts`. It's supposed to check if `localStorage` contains the names of any achieved tutorials. If it doesn't, the user is supposed to start right at the first tutorial. I wonder if we should convert the `tutorialUtils` to a hook, and we might be able to improve the `Tutorials` object.
+
+# 2024-10-07 17:50:59.811364
++I think my `id` and `phrase` fields will always be the same, so I would prefer to to have two properties and to copy them everywhere. Do I need to change `phrase` to `id`?
+
+# 2024-10-08 08:25:07.888016
++With the current code, the browser is giving me an infinite loop warning in this block: ```    useEffect(() => {
++        const loadedTutorials = getCompletedTutorials();
++        setCompletedTutorials(loadedTutorials);
++        setCurrentTutorial(getNextTutorial());
++    }, [getCompletedTutorials, getNextTutorial]);```
++I am also getting an error on this line: `const { setCurrentActivity } = useActivityMediatorContext();`. I may have not implemented each of your code suggestions properly, perhaps from mistake. Is there a way to indicate our recent code decisions about where `currentActivity` state is located in our `arrange-component-state-hierarchy` document? What is the best way to store this kind of documentation for a React project? We are still in a state of many-changes in the project, so we should choose documentation which is very easily editable.
+
+# 2024-10-08 10:11:29.222367
++Ok, can you create a diagram of your understanding of where the `currentActivity` state is located and the process for updating it, including the `determineActivityState()` in the `useActivityMediator.ts`? I want to add it to the ADR and use it to implement the code properly, so really think about this.
+
+# 2024-10-08 10:29:01.294042
++It kind of looks like we are just moving everything we did have in the `useActivityMediator` into the `ActivityMediatorContext`. The `determinActivityState` you have in your `ActivityMediatorContext` includes none of the code or logic or anything that's in the `determineActivityState` in the `useActivityMediator`, so I will have to move that into the context. Same for your `handleCommandExecuted`. I can't use those functions in the hook because the context functions whould override the hook functions. If I kept the functions in the hook, then the context would only provide a location for the `curentActivity` state, and render the wrapper context HTML. Should the hook be replaced with the context?
+
+# 2024-10-08 10:50:37.703078
++Wait, if we remove `useActivityMediator`, I think we have to handle all it's props: ```export interface IActivityMediatorProps {
++  resetTutorial: () => void;
++  currentTutorial?: Tutorial | null;
++  tutorialGroupPhrase?: GamePhrase;
++  currentActivity: ActivityType;
++  startGame: () => void;
++}``` and everything it returns: ```  return {
++    currentActivity: props.currentActivity,
++    isInGameMode: props.currentActivity === ActivityType.GAME,
++    isInTutorial: props.currentActivity === ActivityType.TUTORIAL,
++    isInEdit: props.currentActivity === ActivityType.EDIT,
++    isInNormal: props.currentActivity === ActivityType.NORMAL,
++    determineActivityState,
++    checkTutorialProgress,
++    heroAction,
++    zombie4Action,
++    gameHandleRef,
++    handleCommandExecuted,
++    setHeroAction,
++    setZombie4Action,
++    checkGameProgress,
++  };```, unless I am not understanding something. For the moment, I am going to try to leave the `currentActivity` state in the context and just arrange the functions to properly update it from `useActivityMediator` by moving minimal functionality into the context.
+
+# 2024-10-08 12:24:24.498093
++I am able to load the tutorial by typing "tut" now. So that is good. But once I am in the tutorial, the tutorial phrase never gets processed. It should call this code: ```    const unlockTutorial = useCallback((command: string): boolean => {
++        if (!currentTutorial) return false;
++        if (command === '') command = 'Return (ENTER)';
++        if (currentTutorial.phrase.join('') === command) {
++            saveTutorial(command);
++            setCurrentTutorial(getNextTutorial());
++            return true;
++        }
++        return false;
++    }, [currentTutorial, saveTutorial, getNextTutorial]);``` in `useTutorials`, and I'm not sure where that is supposed to be called from, in our current design decisions.
+
+# 2024-10-08 12:33:20.641026
++I was looking for your help on the "or wherever you handle user input" parenthetical phrase in your description. I can see that we call `executeCommand()` in `useTerminal`. Let's track down that flow, think about how it should work, and update the diagram in the ADR doc.
+
+# 2024-10-08 12:39:23.727920
++/add docs/adr/arrange-component-state-hierarchy.md
+
+# 2024-10-08 12:39:27.908167
++/ls
+
+# 2024-10-08 12:39:45.804854
++/drop adr/arrange-component-state-hierarchy.md
+
+# 2024-10-08 12:39:54.383840
++/drop docs/adr/arrange-component-state-hierarchy.md
+
+# 2024-10-08 12:39:59.951810
++/read docs/adr/arrange-component-state-hierarchy.md
+
+# 2024-10-08 13:10:50.398782
++Ok, the command is being handled, and it goes into the tutorial, but when it calls `unlockTutorial` it can save the same tutorial multiple times, and it does that because when it gets the next tutorial and uses `setNextTutorial()`, the new tutorial is not displayed. The old one is still dispplayed. And, it shouldn't write duplicates to the `localStorage`. How do we fix all that?
+
+# 2024-10-08 15:30:46.128481
++This is in `useTerminal`: `      if (data === '\r') { // Enter key`. in that block, I call `useCommand.handleCommand()`. I renamed your `handleInput` to `handleCommand` because I will have another function that handles individual characters to update Game state. The tutorial completion is being handled properly now, but it doesn't proceed to the next tutorial. One thing that might simplify things is that I would like the first incomplete tutorial to be run for any user who visits the site and does not have any complete tutorials. That should mean that any page refresh should put the user into tutorial mode and have them prompted to complete the next tutorial, for any tutorial they haven't yet completed, according to the list of completed tutorials they have in `localStorage`. I think that should simplify the tutorial completion refresh. I have this in `HandTermWrapper`: ```      {getNextTutorial() && (
++        <TutorialManager
++          isInTutorial={currentActivity === ActivityType.TUTORIAL}
++          achievement={getNextTutorial()}
++        />)}```. I've updated several files.
+
+# 2024-10-08 15:33:47.280181
++I don't think so. The `useActivityMediator` should update the activity to `TUTORIAL` based on the `getNextTutorial`. It already has a `determineActivityState` for that purpose. Am I wrong?
+
+# 2024-10-08 19:08:48.731205
++Can you analyze `useTutorial`, particularly with respect to how I set the `currentTutorial` in the `useEffect`? I am trying to get it to set the latest incomplete tutorial as `currentTutorial` whenever there is a change, and on load. Also, you suggested that I call `determineActivityState` from a `useEffect` in `handTermWrapper`, but I am getting this error that I can't explain: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2305",
++	"severity": 8,
++	"message": "Module '\"src/hooks/useActivityMediator\"' has no exported member 'determineActivityState'.",
++	"source": "ts",
++	"startLineNumber": 3,
++	"startColumn": 10,
++	"endLineNumber": 3,
++	"endColumn": 32```
++}]```
+
+# 2024-10-08 19:39:33.522378
++I was hoping you would actually _look at_ `useActivityMediator`. Did you look at it? Can you tell me if it is or isn't exporting `determineActivityState` _after you look at it_?
+
+# 2024-10-08 20:02:05.915822
++Ok, it's now mostly working. Tutorials are loading on launch and saving when completed, but the display is not refreshing after a tutorial is completed. I had to modify some of your changes. for instance, I absolutely am using `resetTutorial` in `useActivityMediator` so I don't want to delete it, and I didn't want to decompose `activityMediator` in `HandTermWrapper` because I noticed I was already using it as an object in several locations.
++I think this is the place we are supposed to refresh the UI after a tutorial is completed: ```    const handleCommand = useCallback((input: string) => {
++        executeCommand(input);
++        if (currentActivity === ActivityType.TUTORIAL) {
++            const tutorialCompleted = unlockTutorial(input);
++            // TODO: update the UI or move to the next tutoria here
++            if (tutorialCompleted) {
++                console.log('Tutorial completed!');
++            } else {
++                console.log('Try again!');
++            }
++        }
++    }, [currentActivity, unlockTutorial, executeCommand]);```, but I would like your expert opinion. Please read files before making edit recommendations, because I have made changes. 
+
+# 2024-10-08 21:06:31.712725
++The problem seems to be that the internal `if` condition here: ```    const saveTutorial = useCallback((achievementId: string) => {
++        setCompletedTutorials(prev => {
++            if (!prev.includes(achievementId)) {
++                const updatedAchievements = [...prev, achievementId];
++                localStorage.setItem(completedTutorialsKey, JSON.stringify(updatedAchievements));
++                return updatedAchievements;
++            }
++            return prev;
++        });
++    }, []);``` doesn't seem to run until _after_ the `<TutorialManager>` has refreshed. I think that is what is happening. I put breakpoints in the code and the `if` condition breakpoint appeared to run after the ..., ok, I updated the `getNextTutorial()` to use `getCompletedTutorials()`which reads from `localStorage` and I pass `getCurrentTutorial()` to `<TerminalManager>` in `handTermWrapper` because passing `currentTutorial` provided stale data. Can you review my code and discuss improvements? It is working right now except for one step: When I call "tut -r", the tutorial data is reset, but the "Enter (RETURN)" tutorial is not displayed. I have to refresh the page in order to update it. All the tutorial completions refresh the page, just not the "tut -r".Please review my code changes.
+
+# 2024-10-08 23:00:36.702468
++Ok, I tought it was working but here is what it's doing. I think I might have misspoke earlier. When I type "tut -r" it does refresh and show the first tutorial, "Enter (RETURN)". It is at that point that it fails to update. If I hit the "Enter" key at that point, `currentTutorial` in `useTutorials` is still the old tutorial, not `Tutorial[0]`.
+
+# 2024-10-09 09:11:16.621609
++OK, I still have the problem with `Tutorial[0]' after refresh, but that is a less-used feature so I will pursue that a little later. For now, I need to fix the output: ```083215WPM:0fdsa
++Command or context not found: [object Object]
++slow-char
++```
++The `[object Object]` should be rendered out and the `WPM` average should not be 0. There's also supposed to be a `WPMTable` under the "slow-char" text. I'm going to have to find these issues and rectify them. Any suggestions you could give me about how the solution should be arranged would be helpful.
+
+# 2024-10-09 09:56:25.975558
++The first part, `processCommandOutput` is already not working. The `getWPMs()` has zero items. I think that we may have dropped an object during our refactoring. I think it carried the collection of WPMs for the command. I am also not currently able to include TSX code in a file with a `.ts` extension. We have an `Output.tsx`. Or I could change the `useCommand` extension? The empty `characterAverages` might be why the `WpmTable` is not rendering.
+
+# 2024-10-09 10:01:06.219719
++I think we need to make `handleCommand` look like this: `const handleCommand = useCallback((input: string, wpms:{ wpmAverage: number; charWpms: WPM[] })`
+
+# 2024-10-09 10:04:22.185237
++I think I should declare these, but they should both be those immutable types you showed me earlier: ```export interface WPM {
++    wpm: number;
++    character: string;
++    durationMilliseconds: number;
++}
++
++export type WPMs = {
++    wpmAverage: number;
++    charWpms: WPM[];
++};```
+
+# 2024-10-09 10:28:38.424488
++In `useTerminal`, I am trying to call this: `handleCommand(currentCommand, wpmCalculator.getWPMs());`, but I think I need to create a `WPM[]` state in `userTerminal` and pass that and then reset it after the command is passed.
+
+# 2024-10-09 10:47:01.538131
++I am using this: `wpmCalculator.addKeystroke(data);` in `useTerminal`. Does that mean that the calculator stores the `WPM[]` state? It doesn't seem to store it very consistently. I want to avoid running `getWPMs()` on every character. The `addKeysroke` is something I would like to optimise for into the millisecond range, for recording the character typing duration for the words-per-minute. So each character should be recorded only, and then the calcs should be done later.
+
+# 2024-10-09 11:03:14.857606
++I think we should use `performance.now()` instead of `Date.now()` because the `Date` can be adjusted several times an hour. 
+
+# 2024-10-09 11:11:02.246653
++Wait, in your version the `getWPMs` has a dependency on `keystrokes`. Doesn't that mean it will run every time `keystrokes` is modified? Do we need that?
+
+# 2024-10-09 11:28:02.094904
++I still have this: `wpmCalculator.saveKeystrokes(timeCode);`. Should I just remove that now? That's in `processCommandOutput`. Also, this is a combination or what you posted above and what we had implemented with the `useAppContext`: ```import React from 'react';
++import { TimeDisplay } from './TimeDisplay';
++import WpmTable from './WpmTable';
++import { useAppContext } from 'src/contexts/AppContext';
++
++interface OutputProps {
++  outputElements: Array<{
++    command: string;
++    response: string;
++    status: number;
++    wpmAverage: number;
++    characterAverages: Array<{ char: string; wpm: number }>;
++    commandTime: Date;
++  }>;
++}
++
++export const Output: React.FC<OutputProps> = () => {
++     const { outputElements } = useAppContext();
++   
++  return (
++    <div className="output-container">
++      {outputElements.map((element, index) => (
++        <div key={index} data-status={element.status}>
++          <div className="log-line">
++            <span className="log-time">
++              <TimeDisplay time={element.commandTime} />
++            </span>
++            <span className="wpm-label">WPM:</span>
++            <span className="wpm">{element.wpmAverage.toFixed(0)}</span>
++            {element.command}
++          </div>
++          <div className="response">{element.response}</div>
++          <WpmTable wpms={element.characterAverages} name="slow-char" />
++        </div>
++      ))}
++    </div>
++  );
++};```. You had it receiving props instead of the context. Which is more appropriate for this app at this point?
+
+# 2024-10-09 11:38:01.886023
++i am getting this in the `Output.tsx`: ```Property 'status' does not exist on type 'string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal'.
++  Property 'status' does not exist on type 'string'.ts(2339)
++⚠ Error (TS2339)  | ```
+
+# 2024-10-09 11:58:28.562729
++I must have skipped some update you suggested. I currently have this in `Output.tsx`: ```import React from 'react';
++import { TimeDisplay } from './TimeDisplay';
++import WpmTable from './WpmTable';
++import { useAppContext } from 'src/contexts/AppContext';
++import { OutputElement } from 'src/types/Types';
++
++export const Output: React.FC = () => {
++  const { outputElements } = useAppContext();
++   
++  console.log(outputElements as OutputElement[]);
++  return (
++    <div className="output-container">
++      {outputElements.map((element:OutputElement, index) => (
++        <div key={index} data-status={element.status}>
++          <div className="log-line">
++            <span className="log-time">
++              <TimeDisplay time={element.commandTime} />
++            </span>
++            <span className="wpm-label">WPM:</span>
++            <span className="wpm">{(element.wpmAverage as number).toFixed(0)}</span>
++            {element.command}
++          </div>
++          <div className="response">{element.response}</div>
++          <WpmTable wpms={element.characterAverages} name="slow-char" />
++        </div>
++      ))}
++    </div>
++  );
++};```. I'm getting this in the browser: ```Output.tsx:20 Uncaught TypeError: Cannot read properties of undefined (reading 'toFixed')
++    at Output.tsx:20:67
++    at Array.map (<anonymous>)
++    at Output (Output.tsx:13:23)
++    at renderWithHooks (react-dom_client.js?v=22a3bfa5:11548:26)
++    at updateFunctionComponent (react-dom_client.js?v=22a3bfa5:14582:28)
++    at updateSimpleMemoComponent (react-dom_client.js?v=22a3bfa5:14463:18)
++    at beginWork (react-dom_client.js?v=22a3bfa5:15980:22)
++    at HTMLUnknownElement.callCallback2 (react-dom_client.js?v=22a3bfa5:3674:22)
++    at Object.invokeGuardedCallbackDev (react-dom_client.js?v=22a3bfa5:3699:24)
++    at invokeGuardedCallback (react-dom_client.js?v=22a3bfa5:3733:39)```, and this linting error: ```Type '{ char: string; wpm: number; }[]' is not assignable to type 'CharWPM[]'.
++  Type '{ char: string; wpm: number; }' is missing the following properties from type 'CharWPM': character, durationMillisecondsts(2322)```
+
+# 2024-10-09 12:01:49.466302
++I already have that in the code that I showed you. The output looks like this: `
++$$typeof
++: 
++Symbol(react.element)
++key
++: 
++null
++props
++: 
++{data-status: 404, children: Array(3)}
++ref
++: 
++null
++type
++: 
++"div"
++_owner
++: 
++null
++_store
++: 
++{validated: false}
++_self
++: 
++null
++_source
++: 
++null
++[[Prototype]]
++: 
++Object
++length
++: 
++1
++[[Prototype]]
++: 
++Array(0)`
+
+# 2024-10-09 12:17:45.440643
++The output is an array, I think. I think I just copied it wrong out of the DevTools, which don't make it easy to copy. Now, I stringified it: ```[
++  {
++    "type": "div",
++    "key": null,
++    "ref": null,
++    "props": {
++      "data-status": 404,
++      "children": [
++        {
++          "type": "div",
++          "key": null,
++          "ref": null,
++          "props": {
++            "className": "log-line",
++            "children": [
++              {
++                "type": "span",
++                "key": null,
++                "ref": null,
++                "props": {
++                  "className": "log-time",
++                  "children": {
++                    "key": null,
++                    "ref": null,
++                    "props": {
++                      "time": "2024-10-09T19:16:13.046Z"
++                    },
++                    "_owner": null,
++                    "_store": {}
++                  }
++                },
++                "_owner": null,
++                "_store": {}
++              },
++              {
++                "type": "span",
++                "key": null,
++                "ref": null,
++                "props": {
++                  "className": "wpm-label",
++                  "children": "WPM:"
++                },
++                "_owner": null,
++                "_store": {}
++              },
++              {
++                "type": "span",
++                "key": null,
++                "ref": null,
++                "props": {
++                  "className": "wpm",
++                  "children": "0"
++                },
++                "_owner": null,
++                "_store": {}
++              },
++              "01234"
++            ]
++          },
++          "_owner": null,
++          "_store": {}
++        },
++        {
++          "type": "div",
++          "key": null,
++          "ref": null,
++          "props": {
++            "className": "response",
++            "children": "Command or context not found: [object Object]"
++          },
++          "_owner": null,
++          "_store": {}
++        },
++        {
++          "key": null,
++          "ref": null,
++          "props": {
++            "wpms": [],
++            "name": "slow-char"
++          },
++          "_owner": null,
++          "_store": {}
++        }
++      ]
++    },
++    "_owner": null,
++    "_store": {}
++  }
++]```. Please review the latest code before commenting.
+
+# 2024-10-09 12:50:36.696378
++I kind of wanted to move this type of code: ```  return (
++    <div data-status={status}>
++      <div className="log-line">
++        <span className="log-time">
++          <TimeDisplay time={commandTime} />
++        </span>
++        <span className="wpm-label">WPM:</span>
++        <span className="wpm">{wpmAverage.toFixed(0)}</span>
++        {command}
++      </div>
++      <div className="response">{response}</div>
++      <WpmTable wpms={characterAverages} name="slow-char" />
++    </div>
++  );``` into a `.tsx` kind of file, like maybe the `Output.tsx`. It seems like you're suggesting that I modify it int the `AppContext.tsx`, but `appendToOutput` doesn't seem to be generating that type of code. We have a `src/components/SlowestCharactersDisplay.tsx` but that might be old. I'm not sure if it's being used. Oh, I see this in `useCommand`: ```    const createCommandRecord = useCallback((command: string, commandTime: Date): React.ReactNode => {
++        return React.createElement('div', { className: "log-line" },
++            React.createElement('span', { className: "log-time" },
++                React.createElement(TimeDisplay, { time: commandTime })
++            ),
++            React.createElement('span', { className: "wpm-label" }, "WPM:"),
++            React.createElement('span', { className: "wpm" },
++                wpmCalculator.getWPMs().wpmAverage.toFixed(0)),
++            command
++        );
++    }, [wpmCalculator]);```. I think that must be it. I would like to move that into a `.tsx` if possible. Last time we tried to get TypeScript to recognize `TSX` code it didn't work.
+
+# 2024-10-09 13:09:25.356694
++The `appendToOutput` expects an `OutputElement`, as per our recent changes, but this does not produce one: ```    const createCommandRecord = useCallback((
++        command: string,
++        response: string,
++        status: number,
++        wpms: WPMs,
++        commandTime: Date
++    ): React.ReactElement => {
++        return React.createElement(CommandOutput, {
++            command,
++            response,
++            status,
++            wpms,
++            commandTime
++        });
++    }, []);```
+
+# 2024-10-09 13:35:30.380613
++`appendToOutput` is telling me: `'element.props' is of type 'unknown'.ts(18046)`, and the `wpms` is undefined in `CommandOutput`. 
+
+# 2024-10-09 13:44:38.990145
++I'm logging `wpms` from `CommandOutput` and it seems to always be empty: ```Try again!
++Output.tsx:11 [
++  {
++    "command": "567890",
++    "response": "Command or context not found: ",
++    "status": {
++      "command": "567890",
++      "args": [],
++      "switches": {}
++    },
++    "commandTime": "2024-10-09T20:43:12.593Z"
++  }
++]
++CommandOutput.tsx:23 wpms: {}```
+
+# 2024-10-09 13:46:06.537094
++/ls
+
+# 2024-10-09 13:46:47.192100
++I think you have access to these files. Please read them. This is what you gave me to put in `useCommand`: ```    const processCommandOutput = useCallback((
++        command: string,
++        response: string,
++        status: number,
++        wpms: WPMs
++    ): void => {
++        const commandTime = new Date();
++        const outputElement = createCommandRecord(command, response, status, wpms, commandTime);
++        appendToOutput(outputElement);
++        addToCommandHistory(command);
++    }, [createCommandRecord, appendToOutput, addToCommandHistory]);
++
++    const executeCommand = useCallback(async (inputCmd: string, wpms: WPMs) => {
++        const parsedCommand: ParsedCommand = parseCommand(inputCmd);
++        const command = commandRegistry.getCommand(parsedCommand.command);
++        if (command && context) {
++            const response = await command.execute(context, parsedCommand);
++            processCommandOutput(inputCmd, response.message, response.status, wpms);
++            handleCommandExecuted(parsedCommand);
++        } else {
++            processCommandOutput(inputCmd, `Command or context not found: `, parsedCommand, 404, wpms);
++            handleCommandExecuted(parsedCommand);
++        }
++    }, [context, processCommandOutput, handleCommandExecuted]);```
+
+# 2024-10-09 13:56:32.963526
++When I call `getWPMs()` on a `wpmCalculator` that has `keystrokes`, the `getWPMs` function doesn't see any `keystrokes`. Should I pass them in?
+
+# 2024-10-09 14:08:43.800284
++I'm getting these errors: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/Output.tsx",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type 'readonly { char: string; wpm: number; }[]' is not assignable to type 'readonly WPM[]'.\n  Type '{ char: string; wpm: number; }' is missing the following properties from type 'WPM': character, durationMilliseconds",
++	"source": "ts",
++	"startLineNumber": 21,
++	"startColumn": 13,
++	"endLineNumber": 21,
++	"endColumn": 21,
++	"relatedInformation": [
++		{
++			"startLineNumber": 66,
++			"startColumn": 3,
++			"endLineNumber": 66,
++			"endColumn": 11,
++			"message": "The expected type comes from property 'charWpms' which is declared here on type 'Readonly<{ wpmAverage: number; charWpms: readonly WPM[]; }>'",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/types/Types.ts"
++		}
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "18046",
++	"severity": 8,
++	"message": "'element.props' is of type 'unknown'.",
++	"source": "ts",
++	"startLineNumber": 49,
++	"startColumn": 42,
++	"endLineNumber": 49,
++	"endColumn": 55
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "18046",
++	"severity": 8,
++	"message": "'element.props' is of type 'unknown'.",
++	"source": "ts",
++	"startLineNumber": 50,
++	"startColumn": 29,
++	"endLineNumber": 50,
++	"endColumn": 42
++}]```. Other than that, the WPMs are working.
+
+# 2024-10-09 14:46:36.106878
++I might have missed something. I'm getting this in `useCommand`: ```Type 'FunctionComponentElement<CommandOutputProps>' is not assignable to type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>'.
++  Types of property 'props' are incompatible.
++    Type 'CommandOutputProps' is missing the following properties from type 'OutputElement': wpmAverage, characterAveragests(2322)```.
+
+# 2024-10-09 15:04:40.094544
++/chat-mode diff
+
+# 2024-10-09 15:07:19.605372
++Can you review the relavent file and check my code. I think I might have skipped something. I am getting this: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/Output.tsx",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type 'readonly { char: string; wpm: number; }[]' is not assignable to type 'readonly WPM[]'.\n  Type '{ char: string; wpm: number; }' is missing the following properties from type 'WPM': character, durationMilliseconds",
++	"source": "ts",
++	"startLineNumber": 21,
++	"startColumn": 13,
++	"endLineNumber": 21,
++	"endColumn": 21,
++	"relatedInformation": [
++		{
++			"startLineNumber": 66,
++			"startColumn": 3,
++			"endLineNumber": 66,
++			"endColumn": 11,
++			"message": "The expected type comes from property 'charWpms' which is declared here on type 'Readonly<{ wpmAverage: number; charWpms: readonly WPM[]; }>'",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/types/Types.ts"
++		}
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "2345",
++	"severity": 8,
++	"message": "Argument of type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to parameter of type 'SetStateAction<OutputElement[]>'.\n  Type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type '(prevState: OutputElement[]) => OutputElement[]'.\n    Type '(OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type 'OutputElement[]'.\n      Type 'OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>' is not assignable to type 'OutputElement'.\n        Type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>' is missing the following properties from type 'OutputElement': command, response, status, wpmAverage, and 2 more.",
++	"source": "ts",
++	"startLineNumber": 46,
++	"startColumn": 25,
++	"endLineNumber": 46,
++	"endColumn": 54
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "7053",
++	"severity": 8,
++	"message": "Element implicitly has an 'any' type because expression of type '\"data-status\"' can't be used to index type 'OutputElement'.\n  Property 'data-status' does not exist on type 'OutputElement'.",
++	"source": "ts",
++	"startLineNumber": 49,
++	"startColumn": 45,
++	"endLineNumber": 49,
++	"endColumn": 76
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'children' does not exist on type 'OutputElement'.",
++	"source": "ts",
++	"startLineNumber": 50,
++	"startColumn": 46,
++	"endLineNumber": 50,
++	"endColumn": 54
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type '{ currentActivity: ActivityType; isLoggedIn: boolean; setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>; userName: string | null; setUserName: React.Dispatch<...>; outputElements: OutputElement[]; appendToOutput: (newElement: ReactElement<OutputElement>) => void; }' is not assignable to type 'AppContextType'.\n  Types of property 'appendToOutput' are incompatible.\n    Type '(newElement: ReactElement<OutputElement>) => void' is not assignable to type '(element: OutputElement) => void'.\n      Types of parameters 'newElement' and 'element' are incompatible.\n        Type 'OutputElement' is missing the following properties from type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>': type, props, key",
++	"source": "ts",
++	"startLineNumber": 66,
++	"startColumn": 31,
++	"endLineNumber": 66,
++	"endColumn": 36,
++	"relatedInformation": [
++		{
++			"startLineNumber": 609,
++			"startColumn": 9,
++			"endLineNumber": 609,
++			"endColumn": 14,
++			"message": "The expected type comes from property 'value' which is declared here on type 'IntrinsicAttributes & ProviderProps<AppContextType | null>'",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/node_modules/@types/react/index.d.ts"
++		}
++	]
++}]```
+
+# 2024-10-09 15:10:09.587723
++y
+
+# 2024-10-09 15:10:54.814800
++n
+
+# 2024-10-09 15:11:25.836058
++I'm getting this: ```Type 'readonly { char: string; wpm: number; }[]' is not assignable to type 'readonly WPM[]'.
++  Type '{ char: string; wpm: number; }' is missing the following properties from type 'WPM': character, durationMilliseconds```
+
+# 2024-10-09 15:14:00.711608
++n
+
+# 2024-10-09 15:14:44.784839
++There were two `OutputElement` defined in `Types`. I removed the second one. We are still getting this: ```Argument of type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to parameter of type 'SetStateAction<OutputElement[]>'.
++  Type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type '(prevState: OutputElement[]) => OutputElement[]'.
++    Type '(OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type 'OutputElement[]'.
++      Type 'OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>' is not assignable to type 'OutputElement'.
++        Type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>' is missing the following properties from type 'OutputElement': command, response, status, wpmAverage, and 2 more.```
+
+# 2024-10-09 15:15:56.170660
++n
+
+# 2024-10-09 15:18:58.071066
++Still getting this: ```Argument of type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to parameter of type 'SetStateAction<OutputElement[]>'.
++  Type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type '(prevState: OutputElement[]) => OutputElement[]'.
++    Type '(OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type 'OutputElement[]'.
++      Type 'OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>' is not assignable to type 'OutputElement'.
++        Type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>' is missing the following properties from type 'OutputElement': command, response, status, wpmAverage, and 2 more.```
+
+# 2024-10-09 17:50:46.643112
++n
+
+# 2024-10-09 17:51:22.532106
++I'm getting this in `AppContext`: ```Argument of type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to parameter of type 'SetStateAction<OutputElement[]>'.
++  Type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type '(prevState: OutputElement[]) => OutputElement[]'.
++    Type '(OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type 'OutputElement[]'.
++      Type 'OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>' is not assignable to type 'OutputElement'.
++        Type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>' is missing the following properties from type 'OutputElement': command, response, status, wpmAverage, and 2 more.ts(2345)```
+
+# 2024-10-09 17:55:28.667300
++n
+
+# 2024-10-09 18:16:08.027719
++Are you able to help with these? The changes you've applied don't seem to fix it: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "2345",
++	"severity": 8,
++	"message": "Argument of type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to parameter of type 'SetStateAction<OutputElement[]>'.\n  Type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type '(prevState: OutputElement[]) => OutputElement[]'.\n    Type '(OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type 'OutputElement[]'.\n      Type 'OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>' is not assignable to type 'OutputElement'.\n        Type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>' is missing the following properties from type 'OutputElement': command, response, status, wpmAverage, and 2 more.",
++	"source": "ts",
++	"startLineNumber": 46,
++	"startColumn": 25,
++	"endLineNumber": 46,
++	"endColumn": 54
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "7053",
++	"severity": 8,
++	"message": "Element implicitly has an 'any' type because expression of type '\"data-status\"' can't be used to index type 'OutputElement'.\n  Property 'data-status' does not exist on type 'OutputElement'.",
++	"source": "ts",
++	"startLineNumber": 49,
++	"startColumn": 45,
++	"endLineNumber": 49,
++	"endColumn": 76
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'children' does not exist on type 'OutputElement'.",
++	"source": "ts",
++	"startLineNumber": 50,
++	"startColumn": 46,
++	"endLineNumber": 50,
++	"endColumn": 54
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type '{ currentActivity: ActivityType; isLoggedIn: boolean; setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>; userName: string | null; setUserName: React.Dispatch<...>; outputElements: OutputElement[]; appendToOutput: (newElement: ReactElement<OutputElement>) => void; }' is not assignable to type 'AppContextType'.\n  Types of property 'appendToOutput' are incompatible.\n    Type '(newElement: ReactElement<OutputElement>) => void' is not assignable to type '(element: OutputElement) => void'.\n      Types of parameters 'newElement' and 'element' are incompatible.\n        Type 'OutputElement' is missing the following properties from type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>': type, props, key",
++	"source": "ts",
++	"startLineNumber": 66,
++	"startColumn": 31,
++	"endLineNumber": 66,
++	"endColumn": 36,
++	"relatedInformation": [
++		{
++			"startLineNumber": 609,
++			"startColumn": 9,
++			"endLineNumber": 609,
++			"endColumn": 14,
++			"message": "The expected type comes from property 'value' which is declared here on type 'IntrinsicAttributes & ProviderProps<AppContextType | null>'",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/node_modules/@types/react/index.d.ts"
++		}
++	]
++}]```
+
+# 2024-10-09 18:18:03.468386
++n
+
+# 2024-10-09 18:18:35.079296
++That didn't seem to fix anything. How about this one: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2552",
++	"severity": 8,
++	"message": "Cannot find name 'OutputElement'. Did you mean 'HTMLOutputElement'?",
++	"source": "ts",
++	"startLineNumber": 27,
++	"startColumn": 28,
++	"endLineNumber": 27,
++	"endColumn": 41,
++	"relatedInformation": [
++		{
++			"startLineNumber": 12567,
++			"startColumn": 13,
++			"endLineNumber": 12567,
++			"endColumn": 30,
++			"message": "'HTMLOutputElement' is declared here.",
++			"resource": "/home/mstouffer/.vscode-server-insiders/extensions/ms-vscode.vscode-typescript-next-5.7.20241008/node_modules/typescript/lib/lib.dom.d.ts"
++		}
++	]
++}]```
+
+# 2024-10-09 20:27:57.377758
++How can I undo a previous rebase? Not abort a current rebase, but undo the previous one in which I squashed commits.
+
+# 2024-10-09 20:31:53.789273
++y
+
+# 2024-10-09 20:31:53.796011
++/run git reflog
+
+# 2024-10-09 20:32:17.565662
++n
+
+# 2024-10-09 20:34:44.162396
++It looks to me from this: 
++```
++8e766ea HEAD@{55}: rebase (pick): Add XtermAdapter test
++57562ed HEAD@{56}: rebase (squash): Move many functions to wrapper add `react-xtermjs`
++fa26dc6 HEAD@{57}: rebase (squash): # This is a combination of 3 commits.
++2ed0d91 HEAD@{58}: rebase (squash): # This is a combination of 2 commits.
++e6cb910 HEAD@{59}: rebase (start): checkout 671b4e5
++754eb7d HEAD@{60}: commit: fix: use checkTutorialProgress
++845d52a HEAD@{61}: commit: fix: Tutorial response text
++````
+
+# 2024-10-09 20:35:34.038227
++n
+
+# 2024-10-09 20:38:28.162034
++No, I think you have selected the wrong commit hash. `754eb7d` has a `-m` that I typed in: "fix: use checkTutorialProgress", so I want to keep that one.
++Are you saying that if I do a `git reset --hard 754eb7d`, it will just go back to how things were at that commit, before I did the subsequent interactive rebase with squashing?
+
+# 2024-10-09 20:40:29.496830
++n
+
+# 2024-10-09 20:40:59.740110
++How do I find the most recent common commit between the current branch and master?
+
+# 2024-10-09 20:54:17.038549
++n
+
+# 2024-10-09 21:08:47.407792
++Ok, now, I am trying to call `startGame` in `useCommand` from `useActivityMediator`, where it is passed in as a prop. I am able to call it, but `startGame` in `useCommand` doesn't start the `Game`. I think we are supposed to be able to start processes from the `useCommand`. I'm not sure if we are suppsed to have to call the start through the `AppContext`. This is something we were working out in the `arrange-component-state-hierarchy`. I think we need to review and update that document with our most recent changes, and to clarify how the `activityMediator` can initiate a Game after it changes the `currentActivity` to `GAME`. We also have to pass the `tutorialGroup` from `activityMediator` to the `Game` when we start it.
+
+# 2024-10-09 21:10:55.502708
++n
+
+# 2024-10-09 21:10:59.439862
++y
+
+# 2024-10-09 21:12:38.426138
++/chat-mode ask
+
+# 2024-10-09 23:04:49.711697
++Ok, now we can get back to starting the game in `useCommand`. You tried to do this: ```    const { handleCommandExecuted, determineActivityState, checkGameProgress, checkTutorialProgress, startGame } = useActivityMediator({
++        currentActivity,
++        startGame: startGame
++    });```, which looks like a really tight circular reference in a single call. That seems like something we would want to avoid. I think we need to make a call to the `Game` or something that could start the game.
+
+# 2024-10-09 23:22:43.063073
++Yes, `HandTermWrapper` looks like the best place to start the game, since it renders the game and was calling start before. You called your function `signalGameStart()`, which brings me back to the topic of if it might be a good time to introduce Preact `signals-react` as a tool for signal event handling. I see it being recommended as an improvement over hooks.
+
+# 2024-10-10 07:48:35.085242
++/exit
+
+# 2024-10-10 07:49:05.915301
++/ls
+
+# 2024-10-10 08:03:01.254328
++/exit
+
+# 2024-10-10 08:44:04.629355
++y
+
+# 2024-10-10 08:45:00.803979
++/exit
+
+# 2024-10-10 09:00:51.840845
++n
+
+# 2024-10-10 09:03:16.083970
++/exit
+
+# 2024-10-10 09:09:51.941742
++You said that I should do this in `HandTermWrapper.tsx` to include the Game signal: `  // Use the signal directly
++  const currentActivity = useComputed(() => currentActivitySignal.value);`, but I am already doing this: `const { currentActivity } = useActivityMediatorContext();` for the `activityMediator`. How can we avoid this overlap?
+
+# 2024-10-10 09:14:35.350507
++/add docs/prompt-temp.md
+
+# 2024-10-10 09:19:15.853169
++I think you may have forgotten our previous conversation. I was asking about modern state management in React and you replied with a response that I have placed in the contents of `docs/promplt-temp.md`, which you should have access to. You and I have had a long discussion about state management in this project, and we are now thinking about incorporating more modern React-friendly tools, specifically for a currnt issue with starting the Game process from the `activityMediator`. We are also considering using the updated state management more widely, if suitable.
+
+# 2024-10-10 09:38:12.994777
++I am still using `currentActivity` from `useActivityMediator`. Do we have to use the exact same name for the `gameSignals` that we were using for the `activityMediator`? Typically in programming if you have accidently named two different variables with the same name you just rename the more recent one. You don't just discard the first one as if it was not being used, or by assuming that the second one will replace all of its functionality.
+
+# 2024-10-10 09:39:58.554171
++/add src/signals/gameSignals.ts
+
+# 2024-10-10 10:05:00.301848
++I am getting this error: ```This comparison appears to be unintentional because the types 'ReadonlySignal<ActivityType>' and 'ActivityType' have no overlap.ts(2367)``` in the `useEffect` in `HandTermWrapper`. It goes away if I use `currentGameActivity.value`.
+
+# 2024-10-10 10:30:36.704912
++/add src/game/Game.tsx
+
+# 2024-10-10 10:47:41.712417
++Ok, I edited the `gameSignals.ts` a bit, so that I don't have to rename the functions when I import them. We are passing around a `tutorialGroup`, currently, but earlier you said that it might be better to expose it as state, probably in the `gameSignals`, I would imagine. I also have several game states, the zombie action, the hero action, and the game phrase and game level, that may or may not be good candidates for the `gameSignals`. I need your React and `@preact/react-signals` expertise to estimate of moving them into the `gameSignals` would be worth it at this point. Currently, the game is not responding to text input. Some things became detatched when we refactored the `HandTermWrapper` from a class component. The `currentPhrase` in the `HandTermWrapper` is the subject of the Game, which is a TUI typing game.
+
+# 2024-10-10 11:16:50.712437
++Wait, I want to make sure I am not leaping over steps somewhere. The signals look almost too good to be true, and I only want to implement the true part. Currently, I am passing a callback from `HandTermWrapper` to `Game` like this:
++```
++      {(currentActivity === ActivityType.GAME || currentGameActivity.value === ActivityType.GAME) && (
++        <Game
++          ref={gameHandleRef}
++          canvasHeight={canvasHeight}
++          canvasWidth={props.terminalWidth}
++          isInGameMode={true}
++          heroActionType={activityMediator.heroAction}
++          zombie4ActionType={activityMediator.zombie4Action}
++          onSetHeroAction={activityMediator.setHeroAction}
++          onSetZombie4Action={activityMediator.setZombie4Action}
++          zombie4StartPosition={zombie4StartPosition}
++        />
++      )}
++```
++When you say this:
++```
++// In your component:
++const currentGameActivity = useComputed(() => gameActivitySignal.value);
++const currentPhrase = useComputed(() => currentPhraseSignal.value);
++const heroAction = useComputed(() => heroActionSignal.value);
++const zombieAction = useComputed(() => zombieActionSignal.value);
++const gameLevel = useComputed(() => gameLevelSignal.value);
++```
++do you mean I can directly access the state in `Game` from the signal? Can I update the actions from `HandTermWrapper` or `useCommand`? I am trying to figure out the proper place to update them from right now as this develops.
+
+# 2024-10-10 13:05:06.947906
++/ls
+
+# 2024-10-10 13:07:05.988755
++/add src/hooks/useCharacterHandler.ts
+
+# 2024-10-10 13:39:59.229640
++I have the signal to start the game working to the extent that the `<Game>` renders in `HandTermWrapper`, I don't know where to load the phrase for the game. I am trying to do it in `HandTermWrapper` with this: ```  useEffect(()=>{
++    if(currentGameActivity.value === ActivityType.GAME && gameHandleRef.current){
++      const currentPhrase
++        = (tutorialGroupSignal.value
++        ? GamePhrases.getGamePhrasesByTutorialGroup(tutorialGroupSignal.value)
++        : GamePhrases.getGamePhrasesNotAchieved()[0]) as GamePhrase;
++      setCurrentPhrase(currentPhrase);
++      gameHandleRef.current.startGame(startGameSignal.value);
++      startGameSignal.value = undefined;
++    }
++  },[currentGameActivity, startGameSignal, gameActivitySignal])```, but maybe the game could load it's own phrase. Currently, the above code is not reliably hit. I'm not sure if it is ever hit because I can't get it to be hit right now.
+
+# 2024-10-10 14:43:20.687462
++Ok, I have the `gameSignals` working, but it keeps overlapping with my `currentActivity` that I tried to expose with the `AppContext`. I think the `gameSignals` might be a better option, but that probably means I should rename it to `activitySignals` and replace `currentActivity` in many places with the one from `activitySignals`. Is that a crazy idea?
+
+# 2024-10-10 19:32:25.651034
++/add src/hooks/useWPMCaculator.ts
+
+# 2024-10-10 19:35:36.596963
++You are helping me integrate `@preact/react-signals` and it is working well for managing global state. I have a WPMCalculator that records the timecode for each character typed, and I would like it to be available globally. It has an `addKeystrokes` methods that I am using in `useTerminal`, but I need access to that array of data in `NextCharsDisplay.tsx`. Is there a way for me to do that?
+
+# 2024-10-10 19:35:39.933221
++y
+
+# 2024-10-10 22:41:05.248576
++I am getting these errors in `AppContext.tsx`: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "2345",
++	"severity": 8,
++	"message": "Argument of type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to parameter of type 'SetStateAction<OutputElement[]>'.\n  Type '(prev: OutputElement[]) => (OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type '(prevState: OutputElement[]) => OutputElement[]'.\n    Type '(OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>)[]' is not assignable to type 'OutputElement[]'.\n      Type 'OutputElement | ReactElement<OutputElement, string | JSXElementConstructor<any>>' is not assignable to type 'OutputElement'.\n        Type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>' is missing the following properties from type 'OutputElement': command, response, status, wpmAverage, and 2 more.",
++	"source": "ts",
++	"startLineNumber": 44,
++	"startColumn": 25,
++	"endLineNumber": 44,
++	"endColumn": 57
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "7053",
++	"severity": 8,
++	"message": "Element implicitly has an 'any' type because expression of type '\"data-status\"' can't be used to index type 'OutputElement'.\n  Property 'data-status' does not exist on type 'OutputElement'.",
++	"source": "ts",
++	"startLineNumber": 49,
++	"startColumn": 10,
++	"endLineNumber": 49,
++	"endColumn": 41
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'children' does not exist on type 'OutputElement'.",
++	"source": "ts",
++	"startLineNumber": 51,
++	"startColumn": 46,
++	"endLineNumber": 51,
++	"endColumn": 54
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/contexts/AppContext.tsx",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type '{ currentActivity: ActivityType; isLoggedIn: boolean; setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>; userName: string | null; setUserName: React.Dispatch<...>; outputElements: OutputElement[]; appendToOutput: (newElement: ReactElement<OutputElement>) => void; }' is not assignable to type 'AppContextType'.\n  Types of property 'appendToOutput' are incompatible.\n    Type '(newElement: ReactElement<OutputElement>) => void' is not assignable to type '(element: OutputElement) => void'.\n      Types of parameters 'newElement' and 'element' are incompatible.\n        Type 'OutputElement' is missing the following properties from type 'ReactElement<OutputElement, string | JSXElementConstructor<any>>': type, props, key",
++	"source": "ts",
++	"startLineNumber": 67,
++	"startColumn": 31,
++	"endLineNumber": 67,
++	"endColumn": 36,
++	"relatedInformation": [
++		{
++			"startLineNumber": 609,
++			"startColumn": 9,
++			"endLineNumber": 609,
++			"endColumn": 14,
++			"message": "The expected type comes from property 'value' which is declared here on type 'IntrinsicAttributes & ProviderProps<AppContextType | null>'",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/node_modules/@types/react/index.d.ts"
++		}
++	]```, and, I would like to only show the last two items in the output elements.
++ 
++
++}]````
+
+# 2024-10-10 22:41:21.378303
++y
+
+# 2024-10-10 22:45:55.351670
++/add src/components/WpmTable.tsx
+
+# 2024-10-10 22:49:05.024122
++I need my `WPMTable` to group the output by `wpm.character` and to sort by the slowest (highest `wpm`) characters first. Then I need to limit it to the top 5.
+
+# 2024-10-11 10:19:31.606747
++/ls
+
+# 2024-10-11 10:20:50.158034
++/add src/signals/commandLineSignals.ts
+
+# 2024-10-11 10:26:06.053508
++I am currently having trouble receiving a signal in the `NextCharsDisplay`. I was passing the `commandLine` around as props and parameters, but it is so widely used in my TUI that I think it is a prime candidate for a signal. The `commandLineSignal` is the current characters in the terminal. I update it in `useTerminal`: 
++```typescript
++    const handleData = (data: string) => {
++      if (!instance) return;
++      const cursorX = instance.buffer.active.cursorX;
++      if (data === '\r') { // Enter key
++        const currentCommand = getCurrentCommand();
++        instance.write('\r\n');
++        setCommandLine('');
++        handleCommand(currentCommand === '' ? '\r': currentCommand);
++        resetPrompt();
++        wpmCalculator.clearKeystrokes();
++      } else if (data === '\x7F') { // Backspace
++        if (cursorX > promptLength) {
++          instance.write('\b \b');
++          setCommandLine(commandLine.value.slice(0, -1));
++        }
++      } else if (data === '\x1b[D') { // Left arrow
++        if (cursorX > promptLength) {
++          instance.write(data);
++        }
++      } else {
++        setCommandLine(commandLine.value + data);
++        instance.write(data);
++        addKeystroke(data);
++      }
++    }
++```
++but I can't receive it on every character change in `NextCharsDisplay`:
++```typescript
++    useEffect(() => {
++        handleCommandLineChange(commandLine.value);
++    }, [commandLine.value]);
++```
++You should have access to both files.
++What am I doing wrong?
+
+# 2024-10-11 10:31:21.057610
++You have access to those files, don't you? I was under the impression that you could read them. If you read those files you would see that I am already using `    const commandLine = useComputed(()=> commandLineSignal.value);` in the file that you suggested I should use it in. It would be helpful if you read the file _before_ suggesting edits to the file. If you do not have access to a relavent file, please request access and I will grant it. I didn't read your whole response because it started out so wrong. I will reread it now, and you should reread the relavent files.
+
+# 2024-10-11 10:36:55.571115
++I've put those `console.log` statements in there and now I get this: 
++```log
++NextCharsDisplay.tsx:51 
++useTerminal.ts:79 0
++useTerminal.ts:79 01
++useTerminal.ts:79 012
++useTerminal.ts:79 0123
++```
+
+# 2024-10-11 11:45:42.520647
++I have added two console log statements to print out the `zombie4Position` at two different locations in the `Game.tsx`. Can you find them? I am having a problem that the zombie position keeps flip-flopping. 
++```log
++{leftX: -70, topY: 0}
++Game.tsx:173 {leftX: 77, topY: 0}
++Game.tsx:190 {leftX: -70, topY: 0}
++Game.tsx:173 {leftX: 78, topY: 0}
++Game.tsx:190 {leftX: -70, topY: 0}
++Game.tsx:173 {leftX: 79, topY: 0}
++Game.tsx:190 {leftX: -70, topY: 0}
++```
++Can you help me troubleshoot?
+
+# 2024-10-11 11:45:46.794273
++y
+
+# 2024-10-11 11:57:12.466650
++If I do it like this:
++```typescript
++    if (zombie4Ref.current && _context) {
++      const zombie4Dx = zombie4Ref.current.draw(_context, zombie4Position);
++      setZombie4Position(prev => {
++        const newPosition = {
++          ...prev,
++          leftX: prev.leftX + zombie4Dx - heroDx
++        };
++        console.log('New zombie position:', newPosition);
++        return newPosition;
++      });
++    }
++```
++the position value changes in the console log, but the zombie never moves.
+
+# 2024-10-11 12:02:07.730209
++/add src/game/useBaseCharacter.tsx
+
+# 2024-10-11 12:16:09.073451
++The `draw` command is definitely not getting the updated position, but I can't figure out why. I included a `console.log()` in the `useBaseCharacter.tsx`. Do you see it? This is my current output:
++```typescript
++zombie4 -69
++Game.tsx:190 New zombie position: {leftX: 8, topY: 0}
++useBaseCharacter.tsx:46 zombie4 -69
++Game.tsx:190 New zombie position: {leftX: 9, topY: 0}
++useBaseCharacter.tsx:46 zombie4 -69
++Game.tsx:190 New zombie position: {leftX: 10, topY: 0}
++useBaseCharacter.tsx:46 zombie4 -69
++Game.tsx:190 New zombie position: {leftX: 11, topY: 0}
++useBaseCharacter.tsx:46 zombie4 -69
++```
++You can see that the Zombie4 `newX` position is consistently `-69`. 
++What would make the most super-reliable real-time-ish character position possible? A local variable in the `Game.tsx`? I don't think the position is used elsewhere.
+
+# 2024-10-11 12:39:23.866386
++I am still getting this in `useBaseCharacter`:
++```log
++177useBaseCharacter.tsx:46 zombie4 1
++184useBaseCharacter.tsx:46 zombie4 2
++```
++I think I might have skipped something you said. The three digit number at the beginning of each log line is how many times the console log wrote to the log with that text.
+
+# 2024-10-11 16:47:38.496900
++y
+
+# 2024-10-11 16:51:39.013513
++Can we log out the position from the `Zombie4.tsx`? I don't know hwo to do that. I am currious about the `useImperativeHandle` and wondering if we need that or could streamline the code: 
++```typescript
++export const Zombie4 = forwardRef((props: ICharacterProps, ref) => {
++
++  // Use the custom hook for shared logic with BaseCharacter
++  const { draw } = useBaseCharacter({
++    actions: Zombie4Actions,
++    currentActionType: props.currentActionType, // Replace with actual default action
++    name: 'Zombie4',
++    scale: props.scale,
++    positionRef: props.positionRef
++  });
++  console.log(props.positionRef.current?.leftX)
++  useImperativeHandle(ref, () => ({
++    draw
++  }));
++
++  return null;
++});
++```
+
+# 2024-10-11 17:10:46.793038
++For some reason, that expanded `useImperativeHandle` seems to have fixed the problem. I removed the console logging and it still seems to work. I would like to understand why that might have fixed it, to make the fix more durable.
++I have another problem with the sprites. The zombie4 seems to have a left-x offset of about 50 from the hero and I think the hero has a top-y offset of about 30. How can I zero out a baseline to refer to my characters from? Is there a standard way of doing that, so that if I put them both at (100,50) they would be right on top of each other.
+
+# 2024-10-11 20:15:46.289808
++I need to review our recent changes and update the `arrange-component-state-hierarchy.md` to incorporate our use of `activitySignals.ts` and `commandLineSignals.ts`. We are also using `AppContext.tsx` a little less and `ActivityMediatorContext.tsx`. Do you have access to our recent chat history?
+
+# 2024-10-11 20:15:48.281374
++y
+
+# 2024-10-11 20:35:34.000841
++/exit

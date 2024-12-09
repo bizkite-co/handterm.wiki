@@ -1,0 +1,4 @@
+chats/cline/raw/1732258170658/ui_messages.json filter=lfs diff=lfs merge=lfs -text
+chats/aider/handterm-cdk/2024/09/07/.aider.llm.history filter=lfs diff=lfs merge=lfs -text
+chats/cline/raw/1732258170658/ui_messages.json.part* filter=lfs diff=lfs merge=lfs -text
+chats/aider/handterm-cdk/2024/09/07/.aider.llm.history.part* filter=lfs diff=lfs merge=lfs -text

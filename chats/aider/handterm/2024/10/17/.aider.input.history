@@ -1,0 +1,242 @@
+
+# 2024-10-16 09:34:04.826671
++In a previous conversation you helped me refine my fledgling implementation of `@preact/signals-react` and we have that working, at least at a rudimentery functioning level. In that conversation, you recommended that I consider using XState for complex state orchestrating, and that looks like a good recommendation. I have added the XState dependency to the project already, but I have not added any XState orchestration code. I will need your help doing that. I also think it would be a good time to introduce URL state for the wide-scope application states, starting with `ActivityType`. Does that require React Router? Can you help me migrate my current `ActivityType` state propegation to the URL. I don't know if that will entirely replace the Signals state management of `ActivityType`, but that's fine if that's the best way. I also don't know if we should introduce URL state and then after we get that working, introduce XState, or vice versa, or both at the same time. I will need your React project refactoring expertise guidance on this matter.
+
+# 2024-10-16 09:34:54.459937
++/exit
+
+# 2024-10-16 09:36:11.738883
++In a previous conversation you helped me refine my fledgling implementation of `@preact/signals-react` and we have that working, at least at a rudimentery functioning level. In that conversation, you recommended that I consider using XState for complex state orchestrating, and that looks like a good recommendation. I have added the XState dependency to the project already, but I have not added any XState orchestration code. I will need your help doing that. I also think it would be a good time to introduce URL state for the wide-scope application states, starting with `ActivityType`. Does that require React Router? Can you help me migrate my current `ActivityType` state propegation to the URL. I don't know if that will entirely replace the Signals state management of `ActivityType`, but that's fine if that's the best way. I also don't know if we should introduce URL state and then after we get that working, introduce XState, or vice versa, or both at the same time. I will need your React project refactoring expertise guidance on this matter.
+
+# 2024-10-16 09:36:47.475297
++y
+
+# 2024-10-16 10:00:09.110614
++/exit
+
+# 2024-10-16 10:54:45.751377
++I've implemented the React router a little different than you suggested. I've got this in the `main.tsx`: 
++```typescript
++import { Buffer } from 'buffer';
++import './commands';
++import React from 'react';
++import { createBrowserRouter, RouterProvider } from 'react-router-dom';
++import App from './App'
++
++window.Buffer = Buffer;
++
++// Define 'global' if it's undefined (for browser environments)
++if (typeof global === 'undefined') {
++  window.global = window;
++}
++
++(async () => {
++  const ReactDOM = await import('react-dom/client');
++  const router = createBrowserRouter([
++    {
++      path: '/',
++      element: <App />,
++    }
++  ])
++
++  ReactDOM
++    .createRoot(document.getElementById('root')!)
++    .render(
++      <React.StrictMode>
++        <RouterProvider router={router} />
++      </React.StrictMode>
++    );
++})();
++```
++I think maybe I'm supposed ot use `Navigator` or `Params` or `Path` or something from the Router to set and get the current `ActivityType`. I should probably start the migration in `useActivityMediator` by setting a router property in there, just to start verifying the results and see if they match what I want them to be?
+
+# 2024-10-16 10:54:48.917653
++y
+
+# 2024-10-16 11:22:17.911366
++When I add the `<Outlet />` here:
++```typescript
++  return (
++    <ActivityMediatorProvider>
++      <div ref={containerRef}>
++        <AppProvider>
++          <CommandProvider
++            auth={auth}
++            handTermRef={handexTermWrapperRef}
++          >
++            {/* <Outlet /> */}
++            <Output />
++            <HandTermWrapper
++              ref={handexTermWrapperRef}
++              auth={auth}
++              terminalWidth={containerWidth}
++              onOutputUpdate={handleOutputUpdate}
++            />
++          </CommandProvider>
++        </AppProvider>
++      </div>
++    </ActivityMediatorProvider>
++  );
++```
++then two `HandTermWrappers` are rendered. When I comment out that `<Oulet />` line, there is only one rendered (the right condition).
+
+# 2024-10-16 11:51:24.406597
++What does this do? It seems to work even with it still in there:
++```typescript
++      children: [
++        { path: 'game', element: <App /> },
++        { path: 'tutorial', element: <App /> },
++        { path: 'edit', element: <App /> },
++      ]
++```
++Does it just reroute each of those routes back to `<App />`? Should I remove it?
+
+# 2024-10-16 12:00:47.951174
++I have the `ActivityMediator` successfully updating the routes. That also makes it very easy to observe and debug activity changes, rather than having to console log them everywhere. I think that now, rather than updating the `activitySignal` with the route, I can start making the components detect and change behavior based on location. That is to say, I can remove `activitySignal` as a whole, throughout the application. I could probably also remove the `phraseSignal` and `tutorialSignal` by making those identifiers part of the path or querystring parameters.
+
+# 2024-10-16 14:46:54.241415
++I get a bunch of errors like this: 
++```
++Image failed to load: images/Zombie4Package/Sprites/Attack.png
++```
++And this:
++```
++SpriteManager.tsx:35 Image failed to load: http://localhost:5173/game/images/Zombie4Package/Sprites/Attack.png
++onError	@	SpriteManager.tsx:35
++error		
++```
+
+# 2024-10-16 14:46:56.975428
++n
+
+# 2024-10-16 21:41:44.244468
++Ok, I have the router implemented to a rudimentary level. I'm having some problems, but I think they are related to my confusing state conditions. I would now like to try implementing an XState state machine to handle the various states in the `ActivityMediator`. I have a feeling that XState and URL state in combination is going to obviate a bunch of my signal state and `ActivityMediator` logic.
+
+# 2024-10-17 08:44:04.285920
++What is the difference between using `react-router-dom` `useLocation` and `window.location`?
+
+# 2024-10-17 08:51:53.174566
++Can I create some kind of `location.pathname` custom object that will automatically parse the pathname into `activity` and `gameId` or `tutorialId`? I don't know if that would be better to create as a utility, or a hook, or a global class, but I would kind of like to end up with a custome object or type where I don't have to keep writing `location.pathname.split('/')[1]` and checking if it exists. There is probably a nice React/TypeScript way to create an easily accessible object, even if it's just a type I have to fill in at the top of each file.
+
+# 2024-10-17 10:45:54.074549
++I have this function in `useActivityMediator`:
++```typescript
++  const setActivityNav = (
++    newActivity: ActivityType,
++    id?: string,
++    group?: string
++  ) => {
++    const encodedId = id ? encodeURIComponent(id) : '';
++    let navTo = '/';
++    const groupSegment = group ? '?group=' + group : '';
++    switch (newActivity) {
++      case ActivityType.GAME:
++        navTo = `/game/${encodedId}${groupSegment}`;
++        break;
++      case ActivityType.TUTORIAL:
++        navTo = `/tutorial/${encodedId}${groupSegment}`;
++        break;
++      case ActivityType.EDIT:
++        navTo = `/edit/${encodedId}`;
++        break;
++      default:
++        navigate('/');
++    }
++    console.log("Navigating to:", navTo);
++    navigate(navTo);
++  }
++```
++and it gets called from several places. When I use `console.log()` there, is there any way to log out the function or line or file from which `setActivityNav` was called?
+
+# 2024-10-17 11:23:11.568817
++I think that is very helpful, but I modified it a bit to trim out repetative stuff. Now I see this:
++```log
++Nav to: /tutorial/fdsa From: at /src/hooks/useActivityMediator.ts:65:7
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:144:7)
++useActivityMediator.ts:85 Nav to: /tutorial/jkl%3B?group=single-click From: at checkTutorialProgress (/src/hooks/useActivityMediator.ts:146:7)
++    at /src/hooks/useCommand.ts:86:7
++HandTermWrapper.tsx:249 Wrapper activity: GAME
++useActivityMediator.ts:85 Nav to: /game/alas From: at /src/hooks/useActivityMediator.ts:85:7
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:144:7)
++useActivityMediator.ts:85 Nav to: /game/01234 From: at checkTutorialProgress (/src/hooks/useActivityMediator.ts:146:7)
++    at /src/hooks/useCommand.ts:86:7
++```
++The issue seems to be the last two outputs. It looks like it sets the right path, but then immediately sets another path. It looks like it's called from `checkTutorialProgress`, but that starts on line 162, not near 146.
+
+# 2024-10-17 11:46:34.679885
++This trace-logging seems enormously helpful. It looks like `checkTutorialProgress` is being called from two locations:
++```log
++Nav to: /tutorial/fdsa From: at /src/hooks/useActivityMediator.ts:66:7
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:145:7)
++    at /src/hooks/useCommand.ts:86:7
++useActivityMediator.ts:85 Nav to: /tutorial/jkl%3B?group=single-click From: at checkTutorialProgress (/src/hooks/useActivityMediator.ts:147:7)
++    at /src/hooks/useCommand.ts:86:7
++    at handleData (/src/hooks/useTerminal.ts:65:9)
++HandTermWrapper.tsx:249 Wrapper activity: GAME
++useActivityMediator.ts:85 Nav to: /game/alas From: at /src/hooks/useActivityMediator.ts:86:7
++    at checkTutorialProgress (/src/hooks/useActivityMediator.ts:145:7)
++    at /src/hooks/useCommand.ts:86:7
++useActivityMediator.ts:85 Nav to: /game/01234 From: at checkTutorialProgress (/src/hooks/useActivityMediator.ts:147:7)
++    at /src/hooks/useCommand.ts:86:7
++    at handleData (/src/hooks/useTerminal.ts:65:9)
++```
++I wonder if I should create a `useLogger` hook or something so I can use this improved logging easier. Maybe there is a way to extend `console.log` by adding to the prototype or something. I'm not sure what the best way would be.
+
+# 2024-10-17 14:15:54.254276
++Above, we created a `locationParser`, but I've started using the querystring parameters for `tutorialGroup`. Isn't there a built in querystring handler in javascript or React or something? I don't want to recreate the wheel.
+
+# 2024-10-17 19:44:04.087963
++I tried pushing some of my updates to GitHub but when the Action runs I get this:
++```log
++
++  yarn
++  shell: /usr/bin/bash -e {0}
++➤ YN0000: · Yarn 4.5.0
++➤ YN0000: ┌ Resolution step
++Resolution step
++➤ YN0000: └ Completed in 0s 455ms
++➤ YN0000: ┌ Post-resolution validation
++Post-resolution validation
++➤ YN0028: +"@remix-run/router@npm:1.20.0":
++➤ YN0028: +  version: 1.20.0
++➤ YN0028: +  resolution: "@remix-run/router@npm:1.20.0"
++➤ YN0028: +  languageName: node
++➤ YN0028: +  linkType: hard
++➤ YN0028: +
++➤ YN0028: +    react-router-dom: "npm:^6.27.0"
++➤ YN0028: +"react-router-dom@npm:^6.27.0":
++➤ YN0028: +  version: 6.27.0
++➤ YN0028: +  resolution: "react-router-dom@npm:6.27.0"
++➤ YN0028: +  dependencies:
++➤ YN0028: +    "@remix-run/router": "npm:1.20.0"
++➤ YN0028: +    react-router: "npm:6.27.0"
++➤ YN0028: +  peerDependencies:
++➤ YN0028: +    react: ">=16.8"
++➤ YN0028: +    react-dom: ">=16.8"
++➤ YN0028: +  languageName: node
++➤ YN0028: +  linkType: hard
++➤ YN0028: +
++➤ YN0028: +"react-router@npm:6.27.0":
++➤ YN0028: +  version: 6.27.0
++➤ YN0028: +  resolution: "react-router@npm:6.27.0"
++➤ YN0028: +  dependencies:
++➤ YN0028: +    "@remix-run/router": "npm:1.20.0"
++➤ YN0028: +  peerDependencies:
++➤ YN0028: +    react: ">=16.8"
++➤ YN0028: +  languageName: node
++➤ YN0028: +  linkType: hard
++➤ YN0028: +
++➤ YN0028: The lockfile would have been modified by this install, which is explicitly forbidden.
++➤ YN0000: └ Completed
++➤ YN0000: · Failed with errors in 0s 526ms
++Error: Process completed with exit code 1.
++```
+
+# 2024-10-17 20:30:06.674970
++/exit
+
+# 2024-10-17 20:30:13.317552
++n
+
+# 2024-10-17 20:30:16.592591
++/exit

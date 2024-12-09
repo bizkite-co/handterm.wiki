@@ -1,0 +1,1836 @@
+
+# 2024-09-09 07:52:28.174662
++/add lambda/authentication/signUp.ts
+
+# 2024-09-09 07:53:31.453994
++/add lib/cdk-stack.ts package.json
+
+# 2024-09-09 07:53:55.998986
++/read cdk.out/tree.json
+
+# 2024-09-09 08:00:12.613891
++/ask I am getting these logs ```2024-09-09T13:38:00.396Z        undefined       ERROR   Uncaught Exception      {"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module 'signUp'\nRequire stack:\n- /var/runtime/index.mjs","stack":["Runtime.ImportModuleError: Error: Cannot find module 'signUp'","Require stack:","- /var/runtime/index.mjs","    at _loadUserApp (file:///var/runtime/index.mjs:1087:17)","    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:21)","    at async start (file:///var/runtime/index.mjs:1282:23)","    at async file:///var/runtime/index.mjs:1288:1"]}
++
++INIT_REPORT Init Duration: 1879.61 ms   Phase: invoke   Status: error   Error Type: Runtime.ImportModuleError
++
++START RequestId: fbfd30c1-1f12-48b5-9782-953028f18cfc Version: $LATEST
++
++Unknown application error occurred
++Runtime.ImportModuleError
++
++END RequestId: fbfd30c1-1f12-48b5-9782-953028f18cfc
++
++REPORT RequestId: fbfd30c1-1f12-48b5-9782-953028f18cfc  Duration: 1919.93 ms    Billed Duration: 1920 ms      Memory Size: 128 MB     Max Memory Used: 17 MB
++
++INIT_START Runtime Version: nodejs:18.v33       Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:b7500cbab7a13e2ee74c533d5f8cf7ca697047a4f35fad455d19cc4fa6ff8b84
++
++2024-09-09T13:38:00.873Z        undefined       ERROR   Uncaught Exception      {"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module 'signUp'\nRequire stack:\n- /var/runtime/index.mjs","stack":["Runtime.ImportModuleError: Error: Cannot find module 'signUp'","Require stack:","- /var/runtime/index.mjs","    at _loadUserApp (file:///var/runtime/index.mjs:1087:17)","    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:21)","    at async start (file:///var/runtime/index.mjs:1282:23)","    at async file:///var/runtime/index.mjs:1288:1"]}
++```, and I think the `signUp.ts` might not be packaged and loaded into the right location on the AWS server. The CDK uses TypeScript and compiles output into the `dist/` folder. It was recently just compiling each `.js` and `.d.ts` file into each file's source directory. I don't think that recent change was accounted for in the CDK package and deployment code. How can we go about troubleshooting and verifying the appropriate code from the files you can see?
+
+# 2024-09-09 08:24:27.709110
++/ask I have some inconsistent Lambda handler code. I'm not sure which one is best but I would like to make them all consistent. The most recent type looks like this `exports.handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> => {`, but the older ones look like this: `export const handler = async (event: { body: string }) => {`. Please confirm by checking the `tsconfig.json` and the `package.json` and considering that this will be deployed to a Lambda function to determin which handler declaration syntax is most appropriate.
+
+# 2024-09-09 08:36:07.093762
++/ls
+
+# 2024-09-09 08:36:19.241953
++/drop cdk.out/tree.json
+
+# 2024-09-09 08:42:24.954009
++/help
+
+# 2024-09-09 08:43:46.892910
++/exit
+
+# 2024-09-09 08:52:13.408883
++/add tsconfig.json package.json lib/cdk-stack.ts lib/utils/lambdaUtils.ts lambda/authentication/signIn.ts
+
+# 2024-09-09 08:59:31.026108
++/ask We have bounced back and forth a bit about which Node.js mode and TypeScript compilation strategy we should be using in this AWS CDK project, so I am not sure we are doing that correctly. In addition, we are getting errors like this: ```2024-09-09T15:34:24.606Z        undefined       ERROR   Uncaught Exception      {"errorType":"Error","errorMessage":"require() of ES Module /opt/nodejs/node_modules/@octokit/rest/dist-src/index.js from /var/task/githubUtils.js not supported.\nInstead change the require of index.js in /var/task/githubUtils.js to a dynamic import() which is available in all CommonJS modules.","code":"ERR_REQUIRE_ESM","stack":["Error [ERR_REQUIRE_ESM]: require() of ES Module /opt/nodejs/node_modules/@octokit/rest/dist-src/index.js from /var/task/githubUtils.js not supported.","Instead change the require of index.js in /var/task/githubUtils.js to a dynamic import() which is available in all CommonJS modules.","    at Object.<anonymous> (/var/task/githubUtils.js:4:16)","    at Object.<anonymous> (/var/task/signIn.js:6:23)","    at _tryRequireFile (file:///var/runtime/index.mjs:1002:37)","    at _tryRequire (file:///var/runtime/index.mjs:1052:25)","    at _loadUserApp (file:///var/runtime/index.mjs:1081:22)","    at UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:27)","    at start (file:///var/runtime/index.mjs:1282:42)","    at file:///var/runtime/index.mjs:1288:7"]}```. I would like to resolve this error in the most appropriate way. This might also include reviewing our `tsconfig.json` or related files to verify that they are configured properly for the libraries we are using and the environment we are deploying into.
+
+# 2024-09-09 09:03:33.124632
++Ok, please make those changes.
+
+# 2024-09-09 09:05:41.691119
++/ls
+
+# 2024-09-09 09:05:54.746036
++/exit
+
+# 2024-09-09 09:13:20.026747
++/add   lambda/authentication/githubUtils.ts
++  lambda/authentication/signIn.ts
++  lib/cdk-stack.ts
++  lib/utils/lambdaUtils.ts
++  package.json
++  tsconfig.json
+
+# 2024-09-09 09:25:12.072384
++My `package.json` `postbuild` looks like this: `    "postbuild": "cp package.json dist/ && cd dist && yarn install --production"`, and I don't think that is right. The CDK production uses a layer that we have constructed in the `lambdaLayer/nodejs/`. If anything, that is what would need to be installed, but I don't think we even need to do that unless we make a change to what is in the layer. Should we create a `layer` script that uses `yarn install --production` and remove the `postbuild`? Or am I reading this wrong?
+
+# 2024-09-09 09:34:52.200218
++I am now getting this log: ```2024-09-09T16:32:04.079Z        123d1a55-f174-41c2-8273-5235880dee45    ERROR   Invoke Error    {"errorType":"Error","errorMessage":"Cannot find module 'aws-sdk'\nRequire stack:\n- /var/task/githubUtils.js\n- /var/task/signIn.js\n- /var/runtime/index.mjs","code":"MODULE_NOT_FOUND","requireStack":["/var/task/githubUtils.js","/var/task/signIn.js","/var/runtime/index.mjs"],"stack":["Error: Cannot find module 'aws-sdk'","Require stack:","- /var/task/githubUtils.js","- /var/task/signIn.js","- /var/runtime/index.mjs","    at Module._resolveFilename (node:internal/modules/cjs/loader:1140:15)","    at Module._load (node:internal/modules/cjs/loader:981:27)","    at Module.require (node:internal/modules/cjs/loader:1231:19)","    at require (node:internal/modules/helpers:177:18)","    at Object.<anonymous> (/var/task/githubUtils.js:27:19)","    at Module._compile (node:internal/modules/cjs/loader:1364:14)","    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)","    at Module.load (node:internal/modules/cjs/loader:1203:32)","    at Module._load (node:internal/modules/cjs/loader:1019:12)","    at Module.require (node:internal/modules/cjs/loader:1231:19)"]}```. Isn't `aws-sdk` included in AWS Lamda environments? Or do we have to reference it differently? Or are we using the wrong version?
+
+# 2024-09-09 09:45:19.002039
++Ok, that seems to have worked. Now I'm getting this error: ```2024-09-09T16:41:52.666Z        b9beb6
++83-82b2-446b-9c69-3c0f9eb14826    ERROR   SignIn error: UserNotConfirmedException: User is not confirm
++ed.
++    at de_UserNotConfirmedExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-pro
++vider/dist-cjs/index.js:4231:21)
++    at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/i
++ndex.js:3834:19)
++    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.j
++s:35:20
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18    
++
++    at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.j
++s:320:38
++    at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++    at async Runtime.handler (/var/task/signIn.js:49:30) {
++  '$fault': 'client',
++  '$metadata': {
++    httpStatusCode: 400,
++    requestId: 'b3cf24b1-3959-49e4-9de3-ee104e3c4d3a',
++    extendedRequestId: undefined,
++    cfId: undefined,
++    attempts: 1,
++    totalRetryDelay: 0
++  },
++  __type: 'UserNotConfirmedException'
++}
++
++END RequestId: b9beb683-82b2-446b-9c69-3c0f9eb14826
++```. I would like to handle that error a little better so that I can tell the user in the web client a
++pp that they need to confirm their email. Is HTTP 400 the best response for that?
+
+# 2024-09-09 09:46:09.772806
++/run yarn build && yarn deploy
+
+# 2024-09-09 10:02:19.966046
++/commit
+
+# 2024-09-09 10:18:21.290464
++Ok, I am still getting this error on the authorizer: ```2024-09-09T17:13:43.251Z        undefined       ERROR   Uncaught Exception      {"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module 'authorizer'\nRequire stack:\n- /var/runtime/index.mjs","stack":["Runtime.ImportModuleError: Error: Cannot find module 'authorizer'","Require stack:","- /var/runtime/index.mjs","    at _loadUserApp (file:///var/runtime/index.mjs:1087:17)","    at async UserFunction.js.module.exports.load (file:///var/runtime/index.mjs:1119:21)","    at async start (file:///var/runtime/index.mjs:1282:23)","    at async file:///var/runtime/index.mjs:1288:1"]}     
++```. That might still be loaded to the wrong path or something.
+
+# 2024-09-09 10:34:26.188136
++I don't see errors in the `authorizer` in the log now, but I get an HTTP 403 in the browser, this is all when calling `getUser`, but I don't see anything in the `getUser` log: ```2024-09-09T17:30:26.532Z        de3f020a-3b16-4742-b984-fe9e88bd1636    INFO    No Authorization header found
++
++END RequestId: de3f020a-3b16-4742-b984-fe9e88bd1636
++
++REPORT RequestId: de3f020a-3b16-4742-b984-fe9e88bd1636  Duration: 193.83 ms     Billed Duration: 194 ms       Memory Size: 128 MB     Max Memory Used: 86 MB```
+
+# 2024-09-09 10:42:10.437333
++That is giving me this error when I deploy: ```10:40:00 AM | UPDATE_FAILED        | AWS::ApiGatewayV2::Authorizer          | HandTermApiLambdaAuthor 
++izer3020BBE0
++Resource handler returned message: "EnableSimpleResponses can only be set for AuthorizerPayloadFormat 
++Version "2.0". (Service: AmazonApiGatewayV2; Status Code: 400; Error Code: BadRequestException; Reque 
++st ID: 1fff4c96-1bd9-40a4-9492-13b07bf72d4e; Proxy: null)" (RequestToken: d37451a4-9bd4-688b-586a-d71 
++47cab00dc, HandlerErrorCode: GeneralServiceException)```. Do we have to update some other setting or library?
+
+# 2024-09-09 10:51:33.383162
++Now I am getting this error: ``` yarn deploy
++yarn run v1.22.22
++$ yarn cpCdk && yarn build && yarn synth
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/ && echo 'endpoints.ts copied'
++endpoints.ts copied
++$ yarn clean && tsc
++$ bash clean.sh
++Cleaned dist directory and removed compiled files from lambda, lib, and bin directories.
++Don't forget to run 'yarn install' if you've made changes to package.json.
++lambda/authentication/authorizer.ts:7:79 - error TS2314: Generic type 'APIGatewaySimpleAuthorizerWithContextResult<TAuthorizerContext>' requires 1 type argument(s).
++
++7 export const handler = async (event: APIGatewayTokenAuthorizerEvent): Promise<APIGatewaySimpleAuthorizerWithContextResult> => {
++                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++lambda/authentication/authorizer.ts:53:105 - error TS2314: Generic type 'APIGatewaySimpleAuthorizerWithContextResult<TAuthorizerContext>' requires 1 type argument(s).
++
++53 function generatePolicy(principalId: string, effect: 'Allow' | 'Deny', resource: string, context = {}): APIGatewaySimpleAuthorizerWithContextResult {
++                                                                                                      
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++lib/cdk-stack.ts:291:7 - error TS2353: Object literal may only specify known properties, and 'payloadFormatVersion' does not exist in type 'HttpLambdaAuthorizerProps'.
++
++291       payloadFormatVersion: apigatewayv2.PayloadFormatVersion.VERSION_2_0,
++          ~~~~~~~~~~~~~~~~~~~~
++
++
++Found 3 errors in 2 files.
++
++Errors  Files
++     2  lambda/authentication/authorizer.ts:7
++     1  lib/cdk-stack.ts:291```
+
+# 2024-09-09 10:51:55.350303
++/run yarn deploy
+
+# 2024-09-09 11:14:36.313166
++I don't see a `getFile` function in the AWS Console. I get this error in the browser: ```Request URL:
++https://22k5nam6ed.execute-api.us-east-1.amazonaws.com/getFile?key=_index&extension=md
++Request Method:
++GET
++Status Code:
++403 Forbidden
++Remote Address:
++54.236.244.150:443
++Referrer Policy:
++strict-origin-when-cross-origin
++access-control-allow-credentials:
++true
++access-control-allow-origin:
++http://localhost:5173
++apigw-requestid:
++d2WXUi_4oAMESwg=
++content-length:
++23
++content-type:
++application/json
++date:
++Mon, 09 Sep 2024 17:58:57 GMT
++vary:
++origin
++```. But I get this response from the log: ``` . .\get-logs.ps1 getfile   
++Log group: /HandTermCdkStack/GetFileFunction
++No log streams found for Lambda function ```
+
+# 2024-09-09 11:16:17.807593
++/run yarn deploy
+
+# 2024-09-09 11:29:45.559443
++It looks like you got this response: ```Running yarn deploy
++yarn run v1.22.22
++$ yarn cpCdk && yarn build && yarn synth
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/ && echo 'endpoints.ts copied'
++endpoints.ts copied
++$ yarn clean && tsc
++$ bash clean.sh
++Cleaned dist directory and removed compiled files from lambda, lib, and bin directories.
++Don't forget to run 'yarn install' if you've made changes to package.json.
++lambda/userStorage/getFile.ts:3:10 - error TS2300: Duplicate identifier 'S3Client'.
++
++3 import { S3Client, HeadObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
++           ~~~~~~~~
++
++lambda/userStorage/getFile.ts:3:39 - error TS2300: Duplicate identifier 'GetObjectCommand'.
++
++3 import { S3Client, HeadObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
++                                        ~~~~~~~~~~~~~~~~
++
++lambda/userStorage/getFile.ts:7:7 - error TS2451: Cannot redeclare block-scoped variable 's3Client'.  
++
++7 const s3Client = new S3Client({ region: process.env.AWS_REGION });
++        ~~~~~~~~
++
++lambda/userStorage/getFile.ts:9:14 - error TS2451: Cannot redeclare block-scoped variable 'handler'.  
++
++9 export const handler = async (event: any) => {
++               ~~~~~~~
++
++lambda/userStorage/getFile.ts:53:10 - error TS2300: Duplicate identifier 'S3Client'.
++
++53 import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
++            ~~~~~~~~
++
++lambda/userStorage/getFile.ts:53:20 - error TS2300: Duplicate identifier 'GetObjectCommand'.
++
++53 import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
++                      ~~~~~~~~~~~~~~~~
++
++lambda/userStorage/getFile.ts:55:7 - error TS2451: Cannot redeclare block-scoped variable 's3Client'. 
++
++55 const s3Client = new S3Client({ region: process.env.AWS_REGION });
++         ~~~~~~~~
++
++lambda/userStorage/getFile.ts:57:14 - error TS2451: Cannot redeclare block-scoped variable 'handler'. 
++
++57 export const handler: APIGatewayProxyHandler = async (event) => {
++                ~~~~~~~
++
++
++Found 8 errors in the same file, starting at: lambda/userStorage/getFile.ts:3```. Is that correct?
+
+# 2024-09-09 11:32:40.424542
++/run yarn build
+
+# 2024-09-09 11:34:17.930282
++/run yarn deploy
+
+# 2024-09-09 11:46:37.542364
++None of these functions get called, even when they return an HTTP 403 in the browser: ```🕐[11:13:57]❯ . .\get-logs.ps1 recent 
++Log group: /HandTermCdkStack/ListRecentReposFunction
++No log streams found for Lambda function 
++handterm-cdk on  master [⇡] is 📦 v1.0.0 via  v18.18.0 on ☁️  mark (us-east-1) took 4s 
++🕐[11:41:01]❯ . .\get-logs.ps1 getuser
++Log group: /HandTermCdkStack/GetUserFunction
++No log streams found for Lambda function 
++handterm-cdk on  master [⇡] is 📦 v1.0.0 via  v18.18.0 on ☁️  mark (us-east-1) took 4s 
++🕐[11:41:50]❯ . .\get-logs.ps1 getfile
++Log group: /HandTermCdkStack/GetFileFunction
++No log streams found for Lambda function ```. They all depend on the authorizer. Now I will post that log: ```2024-09-09T18:41:12.108Z        ec0e088d-ec67-4b73-846a-f1e6e8406925    INFO    No Authorization header found
++
++END RequestId: ec0e088d-ec67-4b73-846a-f1e6e8406925
++
++REPORT RequestId: ec0e088d-ec67-4b73-846a-f1e6e8406925  Duration: 193.22 ms     Billed Duration: 194 ms       Memory Size: 128 MB     Max Memory Used: 86 MB
++
++START RequestId: a8863bd5-1303-44fb-b6b6-491a69d765e7 Version: $LATEST
++
++2024-09-09T18:41:26.128Z        a8863bd5-1303-44fb-b6b6-491a69d765e7    INFO    Authorizer invoked with event: {
++  "version": "2.0",
++  "type": "REQUEST",
++  "routeArn": "arn:aws:execute-api:us-east-1:318364255844:22k5nam6ed/$default/GET/getUser",
++  "identitySource": [
++    "Bearer eyJraWQiOiJweEpvQmpYRGE4MHdPbnpkN1U4MU5SMlNuSEZcL0dSS1wvYVZjRmdkZEZ0M1E9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiI2NDc4OTQxOC04MDgxLTcwZGItYjM5Ny0zNWM1NjgzZmUwNTEiLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9RVUIwUnk0M0UiLCJjbGllbnRfaWQiOiIycm80bjRtcm1oajY3ajd0cXE4bzFnOW9tMSIsIm9yaWdpbl9qdGkiOiIxNzIzN2QwZi1kNzlmLTQ4NTEtOTNkZC1mMTkwY2MxZTU2NGUiLCJldmVudF9pZCI6ImVlMzhhMjFiLWIzNGItNDkxMi1iYzVmLTIwZTgxOGU5Nzk3OCIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE3MjU5MDIwMDYsImV4cCI6MTcyNTkxMDg4NSwiaWF0IjoxNzI1OTA3Mjg1LCJqdGkiOiI0YzRjNzRkMS05YWNlLTQ0NDMtYTEyZC01ZTZlOTlhZjE3M2UiLCJ1c2VybmFtZSI6Im1hcmsifQ.C7l3SfrBpj5RAlCP-6YsVBbzyFJzVx_SuNIugQ96dOJEqoijhF9YdokdCkDICEoT94ppEY0gMvWH2wqCg08psPYf7O10EtdOMz6W1eCWhPgLg1TIL3cxe-hicjBWbAGG0-2cWb7xGsz9I2m0xq41Q0L1f0jXi0sjJ3ycfhTPshLPDuAQhexQDrdBLAKm3Bjyzk1qLWIAqZwZx_r-v5pO1ZWRh2JVOY9CvrNV2Hs9qDVqBZlc9W3btcpObxq4CwkDP-eqIoeivjlDACaEWgjtjOMr5BP4OQncx2NCA9L3V1fHix8OT05XfLgCD7iY_kHE10WCFJPLozdeRarTqChLXQ"
++  ],
++  "routeKey": "GET /getUser",
++  "rawPath": "/getUser",
++  "rawQueryString": "",
++  "headers": {
++    "accept": "application/json, text/plain, */*",
++    "accept-encoding": "gzip, deflate, br, zstd",
++    "accept-language": "en-US,en;q=0.9",
++    "authorization": "Bearer eyJraWQiOiJweEpvQmpYRGE4",
++    "content-length": "0",
++    "host": "22k5nam6ed.execute-api.us-east-1.amazonaws.com",
++    "origin": "http://localhost:5173",
++    "priority": "u=1, i",
++    "referer": "http://localhost:5173/",
++    "sec-ch-ua": "\"Chromium\";v=\"128\", \"Not;A=Brand\";v=\"24\", \"Microsoft Edge\";v=\"128\"",    
++    "sec-ch-ua-mobile": "?0",
++    "sec-ch-ua-platform": "\"Windows\"",
++    "sec-fetch-dest": "empty",
++    "sec-fetch-mode": "cors",
++    "sec-fetch-site": "cross-site",
++    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 Edg/128.0.0.0",
++    "x-amzn-trace-id": "Root=1-66df4156-3003f4062628ac9751118f9b",
++    "x-forwarded-for": "104.32.208.200",
++    "x-forwarded-port": "443",
++    "x-forwarded-proto": "https"
++  },
++  "requestContext": {
++    "accountId": "318364255844",
++    "apiId": "22k5nam6ed",
++    "domainName": "22k5nam6ed.execute-api.us-east-1.amazonaws.com",
++    "domainPrefix": "22k5nam6ed",
++    "http": {
++      "method": "GET",
++      "path": "/getUser",
++      "protocol": "HTTP/1.1",
++      "sourceIp": "104.32.208.200",
++      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 Edg/128.0.0.0"
++    },
++    "requestId": "d2clfjAmIAMEbNw=",
++    "routeKey": "GET /getUser",
++    "stage": "$default",
++    "time": "09/Sep/2024:18:41:26 +0000",
++    "timeEpoch": 1725907286079
++  }
++}
++
++2024-09-09T18:41:26.148Z        a8863bd5-1303-44fb-b6b6-491a69d765e7    INFO    No Authorization header found
++
++END RequestId: a8863bd5-1303-44fb-b6b6-491a69d765e7```
+
+# 2024-09-09 11:49:46.106093
++/run yarn deploy
+
+# 2024-09-09 11:52:25.640247
++We received this error: ```lambda/authentication/authorizer.ts:10:30 - error TS2339: Property 'headers' does not exist on type 'APIGatewayTokenAuthorizerEvent'.
++
++10     const authHeader = event.headers?.Authorization || event.headers?.authorization;
++                                ~~~~~~~
++lambda/authentication/authorizer.ts:10:62 - error TS2339: Property 'headers' does not exist on type 'APIGatewayTokenAuthorizerEvent'.
++
++10     const authHeader = event.headers?.Authorization || event.headers?.authorization;
++                                                                ~~~~~~~
++Found 2 errors in the same file, starting at: lambda/authentication/authorizer.ts:10```
+
+# 2024-09-09 11:52:48.102647
++/run yarn build
+
+# 2024-09-09 11:55:17.640346
++/run yarn deploy
+
+# 2024-09-09 12:17:14.310572
++/commit
+
+# 2024-09-09 12:35:51.581718
++/ask Are you sure your most recent change doesn't remove any functionality? The point of the `authorizer` was to centrally handle all custom Cognito authentication, such as fetching custom fields like those custom fields from the attached GitHub account, if any. 
+
+# 2024-09-09 12:43:16.047166
++Yes, let's do that.
+
+# 2024-09-09 12:44:20.979316
++/settings
+
+# 2024-09-09 12:50:29.430395
++I have a file at `C:\Users\xgenx\.aider.conf.yml`, which is my `$HOME/.aider.conf.yml`, and I want it to also appear in my WSL Ubuntu `~/.aider.conf.yml`, which is at `/home/mstouffer/.aider.conf.yml`. Should I create a symlink in WSL? 
+
+# 2024-09-09 12:50:49.469339
++/run rm -f /home/mstouffer/.aider.conf.yml
+
+# 2024-09-09 12:50:49.626028
++/run ln -s /mnt/c/Users/xgenx/.aider.conf.yml /home/mstouffer/.aider.conf.yml
+
+# 2024-09-09 12:50:49.799773
++/run ls -l /home/mstouffer/.aider.conf.yml
+
+# 2024-09-09 12:52:29.751404
++/ls
+
+# 2024-09-09 12:52:43.262810
++exit
+
+# 2024-09-09 12:53:08.574577
++/exit
+
+# 2024-09-09 12:55:16.428923
++/add lambda/authentication/authorizer.ts
++  lambda/authentication/githubUtils.ts
++  lambda/authentication/signIn.ts
++  lambda/userStorage/getFile.ts
++  lambda/userStorage/getUser.ts
++  lib/cdk-stack.ts
++  lib/utils/lambdaUtils.ts
++  package.json
++  tsconfig.json
+
+# 2024-09-09 13:12:36.943648
++/add get-logs.ps1
+
+# 2024-09-09 13:12:47.000775
++/add get-logs.sh
+
+# 2024-09-09 13:13:37.476490
++We need to make the `get-logs.sh` work just like the `get-logs.ps1`, but right now it is returning this: ```$ bash get-logs.sh getuser
++head: option requires an argument -- 'n'
++Try 'head --help' for more information.```
+
+# 2024-09-09 13:14:01.566776
++/run bash get-logs.sh getuser
+
+# 2024-09-09 13:17:42.012546
++I get a much larger log result from the `.ps1` version. ```bash get-logs.sh authorizer
++Log group: /HandTermCdkStack/AuthorizerFunction
++Latest log stream: 2024/09/09/HandTermCdkStack-AuthorizerFunctionB4DBAA43-SjXDx9VvrcPj[$LATEST]cc788c4c6e0c41a8a152890dc7876a6b
++None
++Last 30 log events:
++
++An error occurred (ResourceNotFoundException) when calling the GetLogEvents operation: The specified log stream does not exist.```. That's the bash version, but here is just the beginning of the `.ps1` version: ``` . .\get-logs.ps1 authorizer
++Log group: /HandTermCdkStack/AuthorizerFunction
++Latest log stream: 2024/09/09/HandTermCdkStack-AuthorizerFunctionB4DBAA43-SjXDx9VvrcPj[$LATEST]cc788c4c6e0c41a8a152890dc7876a6b
++Last 30 log events:
++INIT_START Runtime Version: nodejs:18.v33       Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:b7500cbab7a13e2ee74c533d5f8cf7ca697047a4f35fad455d19cc4fa6ff8b84
++
++START RequestId: cd4916fd-633d-483b-a1aa-84a56c0b99ab Version: $LATEST
++
++2024-09-09T20:02:11.929Z        cd4916fd-633d-483b-a1aa-84a56c0b99ab    INFO  Authorizer invoked with event: {
++  "version": "2.0",
++  "type": "REQUEST",
++  "routeArn": "arn:aws:execute-api:us-east-1:318364255844:22k5nam6ed/$default/GET/getFile",
++  "identitySource": [```.
+
+# 2024-09-09 13:23:36.103958
++That produces this: ```$ bash get-logs.sh authorizer
++Log group: /HandTermCdkStack/AuthorizerFunction
++Latest log stream: 2024/09/09/HandTermCdkStack-AuthorizerFunctionB4DBAA43-SjXDx9VvrcPj[$LATEST]cc788c4c6e0c41a8a152890dc7876a6b
++None
++Last 30 log events:
++
++An error occurred (ResourceNotFoundException) when calling the GetLogEvents operation: The specified log stream does not exist.
++
++An error occurred (ResourceNotFoundException) when calling the GetLogEvents operation: The specified log stream does not exist.
++No recent log events found. Fetching initialization logs...
++
++An error occurred (ResourceNotFoundException) when calling the GetLogEvents operation: The specified log stream does not exist.```
+
+# 2024-09-09 13:24:02.672254
++/run bash get-logs.sh authorizer
+
+# 2024-09-09 14:26:53.971072
++I am still just getting this: ```$ bash get-logs.sh authorizer
++Log group: /HandTermCdkStack/AuthorizerFunction
++Latest log stream: 2024/09/09/HandTermCdkStack-AuthorizerFunctionB4DBAA43-SjXDx9VvrcPj[$LATEST]cc788c4c6e0c41a8a152890dc7876a6b
++None
++Fetching last 30 log events...```
+
+# 2024-09-09 14:28:38.932631
++/run bash get-logs.sh authorizer
+
+# 2024-09-09 14:32:31.312048
++We are still just getting this from the bash version: ```Running bash get-logs.sh authorizer
++Log group: /HandTermCdkStack/AuthorizerFunction
++Latest log stream: 2024/09/09/HandTermCdkStack-AuthorizerFunctionB4DBAA43-SjXDx9VvrcPj[$LATEST]cc788c4c6e0c41a8a152890dc7876a6b
++None
++Fetching last 30 log events...```, while I get a lot starting with this from the PowerShell version: ```. .\get-logs.ps1 authorizer
++Log group: /HandTermCdkStack/AuthorizerFunction
++Latest log stream: 2024/09/09/HandTermCdkStack-AuthorizerFunctionB4DBAA43-SjXDx9VvrcPj[$LATEST]cc788c4c6e0c41a8a152890dc7876a6b
++Last 30 log events:
++INIT_START Runtime Version: nodejs:18.v33       Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:b7500cbab7a13e2ee74c533d5f8cf7ca697047a4f35fad455d19cc4fa6ff8b84
++
++START RequestId: cd4916fd-633d-483b-a1aa-84a56c0b99ab Version: $LATEST
++
++2024-09-09T20:02:11.929Z        cd4916fd-633d-483b-a1aa-84a56c0b99ab    INFO  Authorizer invoked with event: {
++  "version": "2.0",
++  "type": "REQUEST",
++  "routeArn": "arn:aws:execute-api:us-east-1:318364255844:22k5nam6ed/$default/GET/getFile",
++  "identitySource": [
++    "Bearer eyJraWQiOiJweEpvQmpYRGE4MHdPbnpkN1U4MU5SMlNuSEZcL0dSS1wvYVZjRmdkZEZ0M1E9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiI2NDc4OTQxOC04MDgxLTcwZGItYjM5Ny0zNWM1NjgzZmUwNTEiLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9RVUIwUnk0M0UiLCJjbGllbnRfaWQiOiIycm80bjRtcm1oajY3ajd0cXE4bzFnOW9tMSIsIm9yaWdpbl9qdGkiOiIxNzIzN2QwZi1kNzlmLTQ4NTEtOTNkZC1mMTkwY2MxZTU2NGUiLCJldmVudF9pZCI6ImVlMzhhMjFiLWIzNGItNDkxMi1iYzVmLTIwZTgxOGU5Nzk3OCIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE3MjU5MDIwMDYsImV4cCI6MTcyNT...```
+
+# 2024-09-09 14:33:44.555396
++/run bash get-logs.sh authorizer
+
+# 2024-09-09 14:35:32.462026
++We are still just getting this ```Running bash get-logs.sh authorizer
++Log group: /HandTermCdkStack/AuthorizerFunction
++Latest log stream: 2024/09/09/HandTermCdkStack-AuthorizerFunctionB4DBAA43-SjXDx9VvrcPj[$LATEST]cc788c4c6e0c41a8a152890dc7876a6b
++None
++Fetching last 30 log events...
++
++An error occurred (ResourceNotFoundException) when calling the GetLogEvents operation: The specified log stream does not exist.```
+
+# 2024-09-09 14:36:22.521141
++/run bash get-logs.sh authorizer
+
+# 2024-09-09 14:38:01.851150
++/commit
+
+# 2024-09-09 14:45:29.863913
++/ls
+
+# 2024-09-09 14:45:47.667792
++/drop get-logs.ps1 get-logs.sh
+
+# 2024-09-09 14:51:35.701674
++/add get-logs.sh
+
+# 2024-09-09 15:50:31.878398
++Ok, I think you can now use the `get-logs.sh` to help me troubleshoot the `authorizer` and `getUser` Lambda functions. Here is what I get from `getUser`: ```bash get-logs.sh getuser
++Log group: /HandTermCdkStack/GetUserFunction
++No log streams found for Lambda function getuser```. And this is what I see in the browser: ```Request URL:
++https://22k5nam6ed.execute-api.us-east-1.amazonaws.com/getUser
++Request Method:
++GET
++Status Code:
++403 Forbidden
++Remote Address:
++54.236.244.150:443
++Referrer Policy:
++strict-origin-when-cross-origin
++access-control-allow-credentials:
++true
++access-control-allow-origin:
++http://localhost:5173
++apigw-requestid:
++d22I8gCJIAMEaCw=
++content-length:
++23
++content-type:
++application/json
++date:
++Mon, 09 Sep 2024 21:35:53 GMT
++vary:
++origin
++```. You can check what the `authorizer` says with `get-logs.sh`.
+
+# 2024-09-09 15:53:21.922644
++/run yarn deploy
+
+# 2024-09-09 15:56:01.815418
++/run bash get-logs.sh authorizer
+
+# 2024-09-09 15:56:11.055353
++/run bash get-logs.sh getuser
+
+# 2024-09-09 16:06:52.535557
++I am seeing this error in the results in the conversation: ```Running yarn deploy
++yarn run v1.22.22
++$ yarn cpCdk && yarn build && yarn synth
++$ cp ../handterm/src/shared/endpoints.ts lambda/cdkshared/ && echo 'endpoints.ts copied'
++endpoints.ts copied
++$ yarn clean && tsc
++$ bash clean.sh
++Cleaned dist directory and removed compiled files from lambda, lib, and bin directories.
++Don't forget to run 'yarn install' if you've made changes to package.json.     
++lambda/authentication/authorizer.ts:10:29 - error TS2339: Property 'identitySource' does not exist on type 'APIGatewayTokenAuthorizerEvent'.
++
++10     const authToken = event.identitySource?.[0];
++                               ~~~~~~~~~~~~~~
++
++Found 1 error in lambda/authentication/authorizer.ts:10
++
++error Command failed with exit code 2.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.```.  
+
+# 2024-09-09 17:48:52.815681
++/ask I would like to add some end-to-end tests. I have some in `getUser.http` but I don't think you can run them from the command line. I would like to create a few that you can run. 
+
+# 2024-09-09 17:54:55.746980
++Yes, let's make those changes.
+
+# 2024-09-09 17:56:58.199587
++/run yarn install
+
+# 2024-09-09 18:17:47.295797
++/run yarn test:e2e
+
+# 2024-09-09 18:26:24.632809
++/run yarn deploy
+
+# 2024-09-09 18:37:24.847854
++I have redployed. Is there a way to run the e2e tests after the deployment has succeeded?
+
+# 2024-09-09 18:47:04.148892
++I think we should also update a couple of values. The CDK uses CloudFomation outputs to report a couple of values: `HandTermCdkStack.UserPoolId = us-east-1_QUB0Ry43E` and `HandTermCdkStack.ApiEndpoint = https://22k5nam6ed.execute-api.us-east-1.amazonaws.com/`. There are some other values, but these are the two that we will need to make HTTP requests, and to confirm or remove any test users we may end up adding. Is there any way to intercept the CloudFormation outputs in our deployment or post deployment scripts and store those values somewhere that we can use in our tests? Perhaps in the `.env` file in the root folder? I would also like to assign the first one to a `$userPoolId` variable that I could access from `aws` CLI commands.
+
+# 2024-09-09 18:48:44.752122
++/run yarn deploy
+
+# 2024-09-09 18:59:41.764100
++/run source .env
+
+# 2024-09-09 18:59:42.294411
++/run aws cognito-idp list-users --user-pool-id $USER_POOL_ID
+
+# 2024-09-09 19:06:39.162119
++I didn't include the whole output from `yarn deploy` because something in the deployment scripts in `package.json` or in `bin/cdk.ts` or somewhere is reporting out the entire contents of the CDK stack template. It's more than I wanted to include in the chat. How can we remove it from the output? Does `cdk synth` always output that? Can we pipe it into a file called `.aws/synth.yml` instead?
+
+# 2024-09-09 19:17:48.052062
++/add update-env.js
+
+# 2024-09-09 19:23:12.805579
++Your edits to `update-env.js` did not succeed. I have added it to our conversation and you should be able to edit it now.
+
+# 2024-09-09 19:23:57.140690
++/run yarn deploy
+
+# 2024-09-09 19:33:14.084406
++I am getting these errors: ```$ node update-env.js && yarn test:e2e
++Updated .env file with new UserPoolId and ApiEndpoint
++$ jest tests/e2e.test.ts
++ FAIL  tests/e2e.test.ts
++  ● Test suite failed to run
++                                                                             
++    tests/e2e.test.ts:34:11 - error TS18046: 'error' is of type 'unknown'.   
++
++    34       if (error.response && error.response.status === 400 && error.response.data.code === 'UserNotConfirmedException') {
++                 ~~~~~
++    tests/e2e.test.ts:34:29 - error TS18046: 'error' is of type 'unknown'.   
++
++    34       if (error.response && error.response.status === 400 && error.response.data.code === 'UserNotConfirmedException') {
++                                   ~~~~~
++    tests/e2e.test.ts:34:62 - error TS18046: 'error' is of type 'unknown'.   
++
++    34       if (error.response && error.response.status === 400 && error.response.data.code === 'UserNotConfirmedException') {
++                                                                    ~~~~~    
++
++Test Suites: 1 failed, 1 total
++Tests:       0 total
++Snapshots:   0 total```.
+
+# 2024-09-09 19:33:44.782646
++/run yarn build
+
+# 2024-09-09 19:36:07.434295
++/run yarn test:e2e
+
+# 2024-09-09 19:46:29.258394
++If the user was created by `signUp`, we still need to execute `aws cognito-idp admin-confirm-sign-up --user-pool-id $userPoolId --username testuser_xxx` or something equivalent before trying to sign in. That might be why sign in is failing. I am seeing this when I query the user pool, and I only created the `mark` user: ```🕐[19:45:10]❯ aws cognito-idp list-users --user-pool-id  $userPoolId
++- Users:
++  - Attributes:
++    - Name: email
++      Value: mark@handterm.com
++    - Name: email_verified
++      Value: 'false'
++    - Name: sub
++      Value: 64789418-8081-70db-b397-35c5683fe051
++    Enabled: true
++    UserCreateDate: '2024-09-09T08:28:15.251000-07:00'
++    UserLastModifiedDate: '2024-09-09T09:51:26.590000-07:00'
++    UserStatus: CONFIRMED
++    Username: mark
++  - Attributes:
++    - Name: email
++      Value: testuser_060da856-a068-4ed1-a9f3-2ac0645486b1@example.com
++    - Name: email_verified
++      Value: 'false'
++    - Name: sub
++      Value: b4d824d8-7021-70ca-c390-460c08fd9240
++    Enabled: true
++    UserCreateDate: '2024-09-09T19:39:04.845000-07:00'
++    UserLastModifiedDate: '2024-09-09T19:39:04.845000-07:00'
++    UserStatus: UNCONFIRMED
++    Username: testuser_069b21a6-cad6-42ca-aa97-f851667941fd
++  - Attributes:
++    - Name: email
++      Value: testuser_b725c0aa-244a-498d-8804-72dac7795274@example.com       
++    - Name: email_verified
++      Value: 'false'
++    - Name: sub
++      Value: 04f8e4c8-a061-70a5-5469-c07791b55271
++    Enabled: true
++    UserCreateDate: '2024-09-09T18:23:04.687000-07:00'
++    UserLastModifiedDate: '2024-09-09T18:23:04.687000-07:00'
++    UserStatus: UNCONFIRMED
++    Username: testuser_276f2801-dbaa-449b-9d10-825a73dac646```
+
+# 2024-09-09 19:47:05.230551
++/run yarn add @aws-sdk/client-cognito-identity-provider
+
+# 2024-09-09 19:51:17.969933
++/run export USER_POOL_ID=your-user-pool-id
+
+# 2024-09-09 19:51:28.249924
++/run yarn test:e2e
+
+# 2024-09-09 19:57:30.390774
++I am getting this error: ```Running yarn test:e2e
++yarn run v1.22.22
++$ jest tests/e2e.test.ts
++ FAIL  tests/e2e.test.ts
++  ● Test suite failed to run
++                                                                             
++    USER_POOL_ID environment variable is not set
++
++       7 |
++       8 | if (!USER_POOL_ID) {
++    >  9 |   throw new Error('USER_POOL_ID environment variable is not set');
++         |         ^
++      10 | }
++      11 |
++      12 | const cognitoClient = new CognitoIdentityProviderClient({ region: 'us-east-1' });
++
++      at Object.<anonymous> (tests/e2e.test.ts:9:9)
++
++Test Suites: 1 failed, 1 total
++Tests:       0 total
++Snapshots:   0 total
++Time:        137.169 s, estimated 145 s
++Ran all test suites matching /tests\/e2e.test.ts/i.```
+
+# 2024-09-09 20:20:16.494201
++/run yarn deploy && yarn test:e2e
+
+# 2024-09-09 20:46:52.191820
++I can see the `API_ENDPOINT` in the `.env`, but we are getting this error: ```$ jest tests/e2e.test.ts
++ FAIL  tests/e2e.test.ts
++  ● Test suite failed to run
++    API_ENDPOINT environment variable is not set
++
++       6 |
++       7 | if (!API_ENDPOINT) {
++    >  8 |   throw new Error('API_ENDPOINT environment variable is not set');
++         |         ^
++       9 | }
++      10 |
++      11 | const API_URL = API_ENDPOINT.endsWith('/') ? API_ENDPOINT.slice(0,
++ -1) : API_ENDPOINT;
++
++      at Object.<anonymous> (tests/e2e.test.ts:8:9)
++
++Test Suites: 1 failed, 1 total
++Tests:       0 total
++Snapshots:   0 total
++Time:        141.975 s
++Ran all test suites matching /tests\/e2e.test.ts/i.
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
++error Command failed with exit code 1.
++info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.```
+
+# 2024-09-09 20:47:23.988575
++/run yarn install
+
+# 2024-09-09 20:47:26.823953
++/run yarn test:e2e
+
+# 2024-09-09 20:55:01.431789
++Ok, I get a response that starts like this: ```Running yarn test:e2e
++yarn run v1.22.22
++$ jest tests/e2e.test.ts
++  console.error
++    Error confirming user: Error: Request failed with status code 401
++        at createError (/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm-cdk/node_modules/axios/lib/core/createError.js:16:15)
++        at settle (/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm-cdk/node_modules/axios/lib/core/settle.js:17:12)
++        at IncomingMessage.handleStreamEnd (/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm-cdk/node_modules/axios/lib/adapters/http.js:269:11)
++        at IncomingMessage.emit (node:events:531:35)
++        at endReadableNT (node:internal/streams/readable:1696:12)
++        at processTicksAndRejections (node:internal/process/task_queues:82:21) {
++      config: {
++        url: 'https://22k5nam6ed.execute-api.us-east-1.amazonaws.com/confirmSignUp',
++        method: 'post',
++        data: '{"username":"testuser_e6dbcedc-739c-4c1c-b4f7-b07c39c4dabb","confirmationCode":"123456"}',
++        headers: {
++          Accept: 'application/json, text/plain, */*',
++          'Content-Type': 'application/json',
++          'User-Agent': 'axios/0.21.4',
++          'Content-Length': 88
++        },
++        transformRequest: [ [Function: transformRequest] ],```, and then continues to this: ```      49 |       console.log('User confirmed successfully');
++      50 |     } catch (error) {
++    > 51 |       console.error('Error confirming user:', error);
++         |               ^
++      52 |       throw error;
++      53 |     }
++      54 |   }, 30000);
++
++      at Object.<anonymous> (tests/e2e.test.ts:51:15)
++
++  console.log
++    Skipping Get User test as sign-in failed
++
++      at Object.<anonymous> (tests/e2e.test.ts:70:15)
++
++  console.log
++    Skipping Refresh Token test as sign-in failed
++
++      at Object.<anonymous> (tests/e2e.test.ts:83:15)
++
++ FAIL  tests/e2e.test.ts (194.637 s)
++  End-to-End API Tests
++    ✓ Sign Up (2905 ms)
++    ✕ Confirm Sign Up (573 ms)
++    ✕ Sign In (1626 ms)
++    ✓ Get User (222 ms)
++    ✓ Refresh Token (2 ms)
++    ✓ Sign Out (737 ms)
++
++  ● End-to-End API Tests › Confirm Sign Up
++
++    Request failed with status code 401
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++
++  ● End-to-End API Tests › Sign In
++
++    Request failed with status code 400
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++```
+
+# 2024-09-09 21:00:01.815848
++Ok, I get a response that starts like this: ```Running yarn test:e2e
++yarn run v1.22.22
++$ jest tests/e2e.test.ts
++  console.error
++    Error confirming user: Error: Request failed with status code 401
++        at createError (/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm-cdk/node_modules/axios/lib/core/createError.js:16:15)
++        at settle (/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm-cdk/node_modules/axios/lib/core/settle.js:17:12)
++        at IncomingMessage.handleStreamEnd (/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm-cdk/node_modules/axios/lib/adapters/http.js:269:11)
++        at IncomingMessage.emit (node:events:531:35)
++        at endReadableNT (node:internal/streams/readable:1696:12)
++        at processTicksAndRejections (node:internal/process/task_queues:82:21) {
++      config: {
++        url: 'https://22k5nam6ed.execute-api.us-east-1.amazonaws.com/confirmSignUp',
++        method: 'post',
++        data: '{"username":"testuser_e6dbcedc-739c-4c1c-b4f7-b07c39c4dabb","confirmationCode":"123456"}',
++        headers: {
++          Accept: 'application/json, text/plain, */*',
++          'Content-Type': 'application/json',
++          'User-Agent': 'axios/0.21.4',
++          'Content-Length': 88
++        },
++        transformRequest: [ [Function: transformRequest] ],```, and then continues to this: ```      49 |       console.log('User confirmed successfully');
++      50 |     } catch (error) {
++    > 51 |       console.error('Error confirming user:', error);
++         |               ^
++      52 |       throw error;
++      53 |     }
++      54 |   }, 30000);
++
++      at Object.<anonymous> (tests/e2e.test.ts:51:15)
++
++  console.log
++    Skipping Get User test as sign-in failed
++
++      at Object.<anonymous> (tests/e2e.test.ts:70:15)
++
++  console.log
++    Skipping Refresh Token test as sign-in failed
++
++      at Object.<anonymous> (tests/e2e.test.ts:83:15)
++
++ FAIL  tests/e2e.test.ts (194.637 s)
++  End-to-End API Tests
++    ✓ Sign Up (2905 ms)
++    ✕ Confirm Sign Up (573 ms)
++    ✕ Sign In (1626 ms)
++    ✓ Get User (222 ms)
++    ✓ Refresh Token (2 ms)
++    ✓ Sign Out (737 ms)
++
++  ● End-to-End API Tests › Confirm Sign Up
++
++    Request failed with status code 401
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++
++  ● End-to-End API Tests › Sign In
++
++    Request failed with status code 400
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++```. Please review the contents of any files you're going to change before changing them.
+
+# 2024-09-09 21:01:14.303622
++/run yarn test:e2e
+
+# 2024-09-09 21:07:28.489787
++Now I am getting this: ```$ jest tests/e2e.test.ts
++ FAIL  tests/e2e.test.ts
++  ● Test suite failed to run
++                                                                                                                 
++    tests/e2e.test.ts:62:87 - error TS18046: 'error' is of type 'unknown'.
++
++    62       console.warn('Expected error from confirmSignUp API (user already confirmed):', error.response?.data);
++                                                                                             ~~~~~
++```
+
+# 2024-09-09 21:07:46.819910
++/run yarn test:e2e
+
+# 2024-09-09 21:16:59.850008
++Ok, now we are getting this result: ```yarn run v1.22.22
++$ jest tests/e2e.test.ts
++  console.log
++    User confirmed successfully using AdminConfirmSignUpCommand
++
++      at Object.<anonymous> (tests/e2e.test.ts:46:15)
++
++  console.log                                                                                                    
++    Sending confirmSignUp request for user: testuser_b580a5f7-2165-4771-b01f-52eba72c2002                        
++
++      at Object.<anonymous> (tests/e2e.test.ts:54:15)
++
++  console.warn
++    Expected error from confirmSignUp API (user already confirmed): { message: 'Unauthorized' }
++
++      61 |     } catch (error) {
++      62 |       if (error instanceof Error) {
++    > 63 |         console.warn('Expected error from confirmSignUp API (user already confirmed):', (error as any).response?.data);
++         |                 ^
++      64 |       } else {
++      65 |         console.warn('Expected error from confirmSignUp API (user already confirmed):', error);       
++      66 |       }
++
++      at Object.<anonymous> (tests/e2e.test.ts:63:17)
++
++ FAIL  tests/e2e.test.ts (175.163 s)
++  End-to-End API Tests
++    ✓ Sign Up (2920 ms)                                                                                          
++    ✓ Confirm Sign Up (1439 ms)                                                                                  
++    ✓ Sign In (2016 ms)                                                                                          
++    ✕ Get User (2033 ms)                                                                                         
++    ✕ Refresh Token (1468 ms)                                                                                    
++    ✓ Sign Out (590 ms)                                                                                          
++  ● End-to-End API Tests › Get User                                                                              
++    Request failed with status code 401
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++
++  ● End-to-End API Tests › Refresh Token
++
++    expect(received).toHaveProperty(path)
++
++    Expected path: "RefreshToken"
++    Received path: []
++
++    Received value: {"AccessToken": "eyJraWQiOiJweEpvQmpYRGE4MHdPbnpkN1U.lMi8sMkbVk3SY7XUdW0kz6_iU1Me84Aed-jU-wZgpiNxoim8KwnlqBGUSuPnmjtUNNa8o--w", "IdToken": "eyJraWQiOiJ4aWhPVlgxOFFsT3d5T3-dPuar-GHVEf4kGnLmCmha_X97qJOkIf-gDk9vWN7SRUy-ECxagD3cLrkDSjOj5hJbVhFtbX3LMbPklyUmxD2Este_MfoiuXSiyJsz0TqLd3Da8V8Q"}
++
++      101 |     expect(response.status).toBe(200);
++      102 |     expect(response.data).toHaveProperty('AccessToken');
++    > 103 |     expect(response.data).toHaveProperty('RefreshToken');
++          |                           ^
++      104 |   }, 30000);
++      105 |
++      106 |   test('Sign Out', async () => {
++
++      at Object.<anonymous> (tests/e2e.test.ts:103:27)
++``` I am also getting on error on `/getUser` in the browser, so that failed test might not be a problem with the test. We can use the `get-logs.sh` to read the `authorizer` and `getUser` logs.
+
+# 2024-09-09 21:17:13.742582
++/run ./get-logs.sh AuthorizerFunction
+
+# 2024-09-09 21:17:30.103525
++/run ./get-logs.sh GetUserFunction
+
+# 2024-09-09 21:20:40.071373
++So, we get the `principleId` and `userId` in the response, but we still get `UserId from authorizer: undefined`? Is that a problem with the `getUser` function, then?
+
+# 2024-09-09 21:30:04.663488
++/run yarn build
+
+# 2024-09-09 21:31:02.361205
++/run yarn test:e2e
+
+# 2024-09-09 21:33:14.508552
++/run yarn deploy
+
+# 2024-09-09 21:43:32.393478
++/run yarn build
+
+# 2024-09-09 21:46:07.161648
++/run yarn deploy
+
+# 2024-09-09 22:06:16.467122
++/run yarn test:e2e
+
+# 2024-09-09 22:11:10.382987
++/commit
+
+# 2024-09-09 22:12:25.062064
++Now we are getting this error: ```$ jest tests/e2e.test.ts
++  console.log
++    User confirmed successfully using AdminConfirmSignUpCommand
++
++      at Object.<anonymous> (tests/e2e.test.ts:46:15)
++
++  console.log                                                                                                    
++    Sending confirmSignUp request for user: testuser_6b3ad97d-5127-4a20-b627-994e31a2a9c4                        
++
++      at Object.<anonymous> (tests/e2e.test.ts:54:15)
++
++  console.warn
++    Expected error from confirmSignUp API (user already confirmed): { message: 'Unauthorized' }
++
++      61 |     } catch (error) {
++      62 |       if (error instanceof Error) {
++    > 63 |         console.warn('Expected error from confirmSignUp API (user already confirmed):', (error as any).response?.data);
++         |                 ^
++      64 |       } else {
++      65 |         console.warn('Expected error from confirmSignUp API (user already confirmed):', error);       
++      66 |       }
++
++      at Object.<anonymous> (tests/e2e.test.ts:63:17)
++
++ FAIL  tests/e2e.test.ts (177.888 s)
++  End-to-End API Tests
++    ✓ Sign Up (2823 ms)                                                                                          
++    ✓ Confirm Sign Up (1276 ms)                                                                                  
++    ✓ Sign In (1877 ms)                                                                                          
++    ✕ Get User (2740 ms)                                                                                         
++    ✕ Refresh Token (1442 ms)                                                                                    
++    ✓ Sign Out (756 ms)                                                                                          
++                                                                                                                 
++  ● End-to-End API Tests › Get User                                                                              
++                                                                                                                 
++    Request failed with status code 500
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++
++  ● End-to-End API Tests › Refresh Token
++
++    expect(received).toHaveProperty(path)
++
++    Expected path: "RefreshToken"
++    Received path: []
++
++    Received value: {"AccessToken": "eyJraWQiOiJweEpvQmpYRGE4MHdPbnpkN1U4MU5SMlNuSEZcL0dSS1wvYVZjRmdkZEZ0M1E9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiI4NGI4NzQxOC1mMDExLTcwMTEtZjJkOC03Yjg2MTZmODVlYTQiLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9RVUIwUnk0M0UiLCJjbGllbnRfaWQiOiIycm80bjRtcm1oajY3ajd0cXE4bzFnOW9tMSIsIm9yaWdpbl9qdGkiOiIyM2Q1Yzc5Yi0wZmI1LTRmNjQtOGY3ZS1iZDY2MWQ0NTljNDYiLCJldmVudF9pZCI6IjgwYmMxOTc3LTk5NjgtNGYyNy1iZWM0LWNiN2MyYjJhYjIxNiIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE3MjU5NDQ5ODYsImV4cCI6MTcyNTk0ODU5MSwiaWF0IjoxNzI1OTQ0OTkxLCJqdGkiOiI0MmE3ZWJkYS00YzVhLTRlYTAtYjU1NS0yN2U2M2FkZjllMTAiLCJ1c2VybmFtZSI6InRlc3R1c2VyXzZiM2FkOTdkLTUxMjctNGEyMC1iNjI3LTk5NGUzMWEyYTljNCJ9.mNHJD6VSxgsvOQJ9AxlclOBZ_k0IGeKk72hOVUfl3nnrMV_ZdQ_QtVGWfNpycJ4BmhuvBMFbaE4jNd6D07HkW1jMryvn5xPTK0GibQPiC38dpGv0s1U7qgT0Gby3XP7bxBICyVIvTTl8cN9nE3XwXPxfahgQdw1hTE89Afy1N8Tv_WrSnyUVUu0d3ny620yZKzG2fiTfB6bsVOoUcu_x52R554hi4snlildHLxP3O-aaB54YHmyWJbZt9BsAvF4VlCfWw2olBmYzWDOYqbBrLPMDFx1Bv2S4eYUGimVfmdSbFZQV0-1b-SKtS5Hi2WFSPib9qmQpOKDeop_GKjrlPg", "IdToken": "eyJraWQiOiJ4aWhPVlgxOFFsT3d5T3N1RnJwXC9RU20reVwvTlFDREhmOGRyT09ncnRzQzQ9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiI4NGI4NzQxOC1mMDExLTcwMTEtZjJkOC03Yjg2MTZmODVlYTQiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsImlzcyI6Imh0dHBzOlwvXC9jb2duaXRvLWlkcC51cy1lYXN0LTEuYW1hem9uYXdzLmNvbVwvdXMtZWFzdC0xX1FVQjBSeTQzRSIsImNvZ25pdG86dXNlcm5hbWUiOiJ0ZXN0dXNlcl82YjNhZDk3ZC01MTI3LTRhMjAtYjYyNy05OTRlMzFhMmE5YzQiLCJvcmlnaW5fanRpIjoiMjNkNWM3OWItMGZiNS00ZjY0LThmN2UtYmQ2NjFkNDU5YzQ2IiwiYXVkIjoiMnJvNG40bXJtaGo2N2o3dHFxOG8xZzlvbTEiLCJldmVudF9pZCI6IjgwYmMxOTc3LTk5NjgtNGYyNy1iZWM0LWNiN2MyYjJhYjIxNiIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNzI1OTQ0OTg2LCJleHAiOjE3MjU5NDg1OTEsImlhdCI6MTcyNTk0NDk5MSwianRpIjoiMGYyMjIyODItMDMwNC00ZmMyLTk5OGEtNTY0MDNlYWRkNDQwIiwiZW1haWwiOiJ0ZXN0dXNlcl9kYjVkYzk5OC0xZWQwLTQzOWEtYmE3YS0xM2Q0ZTdlYjIxYjJAZXhhbXBsZS5jb20ifQ.pBZhbSJ1BVUvZS0EkuZFt5nXKuQGS-OJ3WCFa6Z5Z2gGkjtehfh3qBIBIUIgwI2AYGSlUmDJ0BqMRc5fLvTNOntYXEBMrRc-NepO_XY0kWswLGoMGe5sKPYt8CYbRbYJA-h77XaCLKUqfE48imBtDNQM6xRWZTkD4MQkVK-sTyNQLS_jIc44y0e7FaaCbOjv-rtoJIwB-_2-Rxlu6h8Oe0ErZBwQMIeAiFVsoRqO0hJGJAO5PPm_2iYtE2_CIWCNfqVXVfcGQ3_0qm2wjARDQfyrDbwP38EYxFhdEUpt0gYwdrcx84ZZV9Lm_LQMletOr_4RzAGKI0fOUWR6iwkt_w"}
++
++      101 |     expect(response.status).toBe(200);
++      102 |     expect(response.data).toHaveProperty('AccessToken');
++    > 103 |     expect(response.data).toHaveProperty('RefreshToken');
++          |                           ^
++      104 |   }, 30000);
++      105 |
++      106 |   test('Sign Out', async () => {
++
++      at Object.<anonymous> (tests/e2e.test.ts:103:27)```
+
+# 2024-09-09 22:14:51.824883
++/run yarn deploy
+
+# 2024-09-09 22:32:36.182415
++/run chmod +x get-logs.sh
+
+# 2024-09-09 22:32:36.372789
++/run yarn deploy
+
+# 2024-09-09 22:43:00.358801
++/run chmod +x get-logs.sh
+
+# 2024-09-09 22:43:00.519638
++/run yarn deploy
+
+# 2024-09-10 06:42:37.062612
++/ask Before we rerun the tests I think we should address these errors: ```  console.warn
++    Expected error from confirmSignUp API (user already confirmed): { message: 'Unauthorized' }
++    Expected error from confirmSignUp API (user already confirmed): { message: 'Unauthorized' }
++
++      62 |       if (error instanceof Error) {
++    > 63 |         console.warn('Expected error from confirmSignUp API (user already confirmed):', (error as any).response?.data);
++         |                 ^
++      64 |       } else {
++      65 |         console.warn('Expected error from confirmSignUp API (user already confirmed):', error);
++
++      66 |       }
++
++      at Object.<anonymous> (tests/e2e.test.ts:63:17)
++
++  console.log
++    Sending Get User request with token: eyJraWQiOiJweEpvQmpYRGE4MHdPbnpkN1U4MU5SMlNuSEZcL0dSS1wvYVZjRmdkZEZ0M1E9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiI5NDc4NDRlOC1kMDYxLTcwZjAtZDc5Zi04OWRlMTk4ZjFhM2MiLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9RVUIwUnk0M0UiLCJjbGllbnRfaWQiOiIycm80bjRtcm1oajY3ajd0cXE4bzFnOW9tMSIsIm9yaWdpbl9qdGkiOiIxMjY0NDYxNC0wMWFiLTQ5MDAtYWVmNy03OGVjNzNlZDFmOTIiLCJldmVudF9pZCI6IjA5NDQyYTE4LTdiMTItNGFiNS05OGE5LTE4ZTYzMTljMmEyOCIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE3MjU5NDczOTcsImV4cCI6MTcyNTk1MDk5NywiaWF0IjoxNzI1OTQ3Mzk3LCJqdGkiOiJjMmYyMjRjMS0yMWRjLTRmNGEtYmMzMi05NDc5MjliNTZlZjQiLCJ1c2VybmFtZSI6InRlc3R1c2VyX2VhY2FhNjZlLTYyMTQtNDFmMi1hODdjLTJmOWMxM2RiOGJiNSJ9.bavA-K6FHad9zleK7ZSWq9AxcwGMBYgzeFjMEX7xvDOneychUWf5N-RAjfMNs_bZTy4D0xeRHJaWzud79pnWC3S8674o0iDewB2eiZyhBb7KzTkZqjBXnFfH-zJB0shz7qXZ_VfNubkVGQQQZUW9iXn8XVaSEsT2z7YNdTS_JOllHGc_NcpbL7yOABpVTPXgnXRTPQWFMscsFyL55PxA8VTtOJPZJtSnx0G3IpC1d5HeWB77HW4FC2KaQx9xdEJTl7UQiLumzc29-wDxju4piTopYHvobNlQ7i4-9SqlnnzYkq9AJjm-9QT1C8We_KvU7W1DiB9TILwCOKN_vu7y3A
++
++      at Object.<anonymous> (tests/e2e.test.ts:88:15)
++
++  console.error
++    Get User request failed: {
++      message: 'No access token provided',
++      error: 'Missing Authorization header'
++    }
++
++       96 |     } catch (error) {
++       97 |       if (axios.isAxiosError(error) && error.response) {
++    >  98 |         console.error('Get User request failed:', error.response.data);
++          |                 ^
++       99 |         if (error.response.status === 400 && error.response.data.message === 'Invalid access token') {
++      100 |           console.warn('Access token is invalid. This might be due to token expiration.');    
++      101 |         } else {
++
++      at Object.<anonymous> (tests/e2e.test.ts:98:17)
++
++ FAIL  tests/e2e.test.ts (112.98 s)
++  End-to-End API Tests
++    ✓ Sign Up (2275 ms)
++    ✓ Confirm Sign Up (1068 ms)
++    ✓ Sign In (1943 ms)
++    ✕ Get User (2060 ms)
++    ✓ Refresh Token (1419 ms)
++    ✓ Sign Out (582 ms)
++
++  ● End-to-End API Tests › Get User
++
++    Request failed with status code 401
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++
++Test Suites: 1 failed, 1 total
++Tests:       1 failed, 5 passed, 6 total```
+
+# 2024-09-10 06:53:38.166773
++/ask Instead of logging the stringified event to a level two and then logging the stringified `event.headers` separately, I would prefer to just log the unstrignified event, or property of the event we are interested in because it's easier to read and doesn't create a new function that can fail, so I am doing that instead, unless you think that might cause a problem.
+
+# 2024-09-10 07:05:47.569446
++/ask It looks like the `signIn` test is now passing but the `confirm` is failing. ```$ jest tests/e2e.test.ts
++  console.log
++    User confirmed successfully using AdminConfirmSignUpCommand
++
++      at Object.<anonymous> (tests/e2e.test.ts:46:15)
++
++  console.log                                                                                             
++    Sending confirmSignUp request for user: testuser_a4bc60be-4511-4839-b77b-bd4569232f8f                 
++
++      at Object.<anonymous> (tests/e2e.test.ts:54:15)
++
++  console.warn
++    Expected error from confirmSignUp API: { message: 'Unauthorized' }
++
++      61 |     } catch (error) {
++      62 |       if (axios.isAxiosError(error) && error.response) {
++    > 63 |         console.warn('Expected error from confirmSignUp API:', error.response.data);
++         |                 ^
++      64 |         // Check if the error is because the user is already confirmed
++      65 |         if (error.response.status === 400 && error.response.data.message.includes('User is already confirmed')) {
++      66 |           console.log('User is already confirmed, which is expected');
++
++      at Object.<anonymous> (tests/e2e.test.ts:63:17)
++
++  console.log
++    Sending Get User request with token: eyJraWQiOiJweEpvQmpYRGE4MHdPbnpkN1U4MU5SMlNuSEZcL0dSS1wvYVZjRmdkZEZ0M1E9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiIzNDk4NjQwOC0xMDUxLTcwMjQtMzU2MS01YTI1ZGU5ZDZjYjciLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9RVUIwUnk0M0UiLCJjbGllbnRfaWQiOiIycm80bjRtcm1oajY3ajd0cXE4bzFnOW9tMSIsIm9yaWdpbl9qdGkiOiJhNDEyMmZhYy1kODMyLTQ4NDUtOGJlOC0yOGMzMGIyODY4NTYiLCJldmVudF9pZCI6IjY2MWQxMTZmLWM5OTAtNDUzMC04NDg0LTYxOTFkMjRjMDA3ZCIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE3MjU5NzY4MDcsImV4cCI6MTcyNTk4MDQwNywiaWF0IjoxNzI1OTc2ODA3LCJqdGkiOiI1YTc0MmQwMC0yZWZmLTRmZjgtOGNjMS1lODE0YWNmNGYxOTEiLCJ1c2VybmFtZSI6InRlc3R1c2VyX2E0YmM2MGJlLTQ1MTEtNDgzOS1iNzdiLWJkNDU2OTIzMmY4ZiJ9.GQ3SgI74TX92xEdODTFT6hBXeARs8A3qDo1MKJBlkhhUHJlsa_GT3qI4flI84Zd_Jy0MD-Nw-R0aLlZfJ1mOeMu_m7hi0Vc6Q9xXMrMjk8X9cwHBHwE835_ehn0gbgO2nnBdeuwgOSiCv-DzjQ9YsSnvrMVyCrFUQYo7tM8XJGv98R3saYNBsdNPhUjKuwSpcesZusVXmcY8YtuC1uTHtVxToIIDE18OFz0rFWMpKkwF66efRQcOHNfUb8Ks31LWz1w8VHQcLK0CQrebZGhOWznMrPuAf1gc3upWH4NJccJtMQdPB9YBDNOK34aTzE3q-oVUzAdfDrrhdwhIHZv0_A
++
++      at Object.<anonymous> (tests/e2e.test.ts:95:15)
++
++  console.error
++    Get User request failed: {
++      message: 'No access token provided',
++      error: 'Missing Authorization header'
++    }
++
++      103 |     } catch (error) {
++      104 |       if (axios.isAxiosError(error) && error.response) {
++    > 105 |         console.error('Get User request failed:', error.response.data);
++          |                 ^
++      106 |         console.error('Get User request headers:', error.response.config.headers);
++      107 |         if (error.response.status === 401) {
++      108 |           console.warn('Unauthorized error. This might be due to an invalid or expired token.');
++
++      at Object.<anonymous> (tests/e2e.test.ts:105:17)
++
++  console.error                                                                                           
++    Get User request headers: {
++      Accept: 'application/json, text/plain, */*',
++      Authorization: 'Bearer eyJraWQiOiJweEpvQmpYRGE4MHdPbnpkN1U4MU5SMlNuSEZcL0dSS1wvYVZjRmdkZEZ0M1E9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiIzNDk4NjQwOC0xMDUxLTcwMjQtMzU2MS01YTI1ZGU5ZDZjYjciLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9RVUIwUnk0M0UiLCJjbGllbnRfaWQiOiIycm80bjRtcm1oajY3ajd0cXE4bzFnOW9tMSIsIm9yaWdpbl9qdGkiOiJhNDEyMmZhYy1kODMyLTQ4NDUtOGJlOC0yOGMzMGIyODY4NTYiLCJldmVudF9pZCI6IjY2MWQxMTZmLWM5OTAtNDUzMC04NDg0LTYxOTFkMjRjMDA3ZCIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE3MjU5NzY4MDcsImV4cCI6MTcyNTk4MDQwNywiaWF0IjoxNzI1OTc2ODA3LCJqdGkiOiI1YTc0MmQwMC0yZWZmLTRmZjgtOGNjMS1lODE0YWNmNGYxOTEiLCJ1c2VybmFtZSI6InRlc3R1c2VyX2E0YmM2MGJlLTQ1MTEtNDgzOS1iNzdiLWJkNDU2OTIzMmY4ZiJ9.GQ3SgI74TX92xEdODTFT6hBXeARs8A3qDo1MKJBlkhhUHJlsa_GT3qI4flI84Zd_Jy0MD-Nw-R0aLlZfJ1mOeMu_m7hi0Vc6Q9xXMrMjk8X9cwHBHwE835_ehn0gbgO2nnBdeuwgOSiCv-DzjQ9YsSnvrMVyCrFUQYo7tM8XJGv98R3saYNBsdNPhUjKuwSpcesZusVXmcY8YtuC1uTHtVxToIIDE18OFz0rFWMpKkwF66efRQcOHNfUb8Ks31LWz1w8VHQcLK0CQrebZGhOWznMrPuAf1gc3upWH4NJccJtMQdPB9YBDNOK34aTzE3q-oVUzAdfDrrhdwhIHZv0_A',
++      'User-Agent': 'axios/0.21.4'
++    }
++
++      104 |       if (axios.isAxiosError(error) && error.response) {
++      105 |         console.error('Get User request failed:', error.response.data);
++    > 106 |         console.error('Get User request headers:', error.response.config.headers);
++          |                 ^
++      107 |         if (error.response.status === 401) {
++      108 |           console.warn('Unauthorized error. This might be due to an invalid or expired token.');
++      109 |         } else {
++
++      at Object.<anonymous> (tests/e2e.test.ts:106:17)
++
++  console.warn                                                                                            
++    Unauthorized error. This might be due to an invalid or expired token.
++
++      106 |         console.error('Get User request headers:', error.response.config.headers);
++      107 |         if (error.response.status === 401) {
++    > 108 |           console.warn('Unauthorized error. This might be due to an invalid or expired token.');
++          |                   ^
++      109 |         } else {
++      110 |           throw error;
++      111 |         }
++
++      at Object.<anonymous> (tests/e2e.test.ts:108:19)
++
++ FAIL  tests/e2e.test.ts (157.699 s)
++  End-to-End API Tests
++    ✓ Sign Up (2719 ms)                                                                                   
++    ✕ Confirm Sign Up (1151 ms)                                                                           
++    ✓ Sign In (1870 ms)                                                                                   
++    ✓ Get User (2298 ms)                                                                                  
++    ✓ Refresh Token (1457 ms)                                                                             
++    ✓ Sign Out (815 ms)                                                                                   
++                                                                                                          
++  ● End-to-End API Tests › Confirm Sign Up                                                                
++                                                                                                          
++    Request failed with status code 401
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)```. I am also noticiging that the logs are being logged out before the test results appear. Shouldn't the logs be pulled after the tests run, so that we have more info about why the tests failed?
+
+# 2024-09-10 07:09:10.656204
++Yes, let's make those changes.
+
+# 2024-09-10 07:11:15.911325
++/run yarn deploy
+
+# 2024-09-10 07:27:38.155138
++/ask It kind of looks like I am seeing errors from `getUser` but then `confirmUser` fails. That seems like there might be a mismatch? Do you know why the test is failing and what we can do to fix it? 
+
+# 2024-09-10 07:35:42.697810
++/run yarn deploy
+
+# 2024-09-10 07:50:38.301468
++/run yarn deploy
+
+# 2024-09-10 07:58:23.396084
++/run yarn test:e2e
+
+# 2024-09-10 08:21:49.469413
++/ask One of the issues might be that we are trying to run this: ```  console.error                                                                                           
++    Confirm Sign Up request: {
++      url: 'https://22k5nam6ed.execute-api.us-east-1.amazonaws.com/confirmSignUp',
++      data: {
++        username: 'testuser_84fecaad-b677-4719-be8b-b20a99e22d99',
++        confirmationCode: '123456'
++      }
++    }```. Do we have any confidence that that is the correct `confirmationCode`? As far as I understand, Cognito creates a random confirmation code specifically so that they are hard to guess. 
+
+# 2024-09-10 08:25:59.443134
++Yes, let's do that. 
+
+# 2024-09-10 08:27:08.517505
++/run yarn test:e2e
+
+# 2024-09-10 08:29:41.331538
++/ask When we rerun that test, can we narrow it down to that single test or test group that we want to reun? How would we do that?
+
+# 2024-09-10 08:30:46.709421
++/run yarn test:e2e -t "Confirm Sign Up"
+
+# 2024-09-10 08:36:31.929335
++/run yarn test:e2e -t "Confirm Sign Up"
+
+# 2024-09-10 09:02:34.581079
++/ask You made a change to `confirmSignUp.ts`, so that would need to be deployed first, since that's in the CDK. Furthermore, I am not convinced you are fixing the problem we are having. Have you tailed the `confirmSignupFunction` log lately? Our testing methodology needs some review. The `GetUserFunction` log is tailed in the `package.json` but that is no longer the function we are concerned with. I think we might not really need to include the log tailing in the `package.json`. I don't think we need the log tailing to run automatically. We can just execute the `get-logs.sh` after we get a test failure on a function. This is what I am getting from the `confirm` log: ```$ bash get-logs.sh confirm
++Log group: /HandTermCdkStack/ConfirmSignUpFunction
++No log streams found for Lambda function confirm```. I am deploying the latest changes as of now right now, so maybe some earlier change wasn't deployed and that was preventing the function from being called. Why else might it not be being called?
+
+# 2024-09-10 09:08:12.654735
++/ask Let's look at this comment: "   path: '/confirmSignUp',  // Make sure this matches your test". But the CDK stack is uting this: `      path: ENDPOINTS.api.ConfirmSignUp,`. Why not use the same enum in the tests that's being used in the `cdk-stack.ts`?
+
+# 2024-09-10 09:12:52.489508
++/ask At the top of the `e2e.tests.ts` you trim the trailing `/` from the `API_URL`. So, I think we want to keep the `/` in the `.post()`. Also, I agree that we should do that for all the API calls in the tests.
+
+# 2024-09-10 09:14:23.550564
++Yes, let's do that and then rerun all the tests.
+
+# 2024-09-10 09:15:58.724486
++/run yarn test:e2e
+
+# 2024-09-10 09:20:46.845540
++/run yarn test:e2e -t "Confirm Sign Up"
+
+# 2024-09-10 09:24:56.065200
++/run bash get-logs.sh ConfirmSignUpFunction
+
+# 2024-09-10 09:26:22.755914
++/ask Now we are getting better log results. Can you see that or should I post it back in here? I am not sure what it tells us about the problem and the test failure.
+
+# 2024-09-10 09:34:46.859187
++Yes. Let's make those changes, but dont' stringify `response.data` and `error.resonse.data`. 
+
+# 2024-09-10 09:54:29.772806
++/run yarn deploy
+
+# 2024-09-10 10:04:24.138575
++/run yarn test:e2e -t "Confirm Sign Up"
+
+# 2024-09-10 10:30:50.594213
++/run yarn test:e2e
+
+# 2024-09-10 10:41:46.266072
++/run yarn test:e2e
+
+# 2024-09-10 10:47:30.885585
++/ask We got these errors: ```yarn test:e2e
++Run shell command? (Y)es/(N)o [Yes]: y
++
++Running yarn test:e2e
++yarn run v1.22.22
++$ jest tests/e2e.test.ts
++  console.log
++    Skipping Get User test as sign-in failed
++
++      at Object.<anonymous> (tests/e2e.test.ts:83:15)
++
++  console.log                                                                                             
++    Skipping Refresh Token test as sign-in failed                                                         
++
++      at Object.<anonymous> (tests/e2e.test.ts:113:15)
++
++  console.log                                                                                             
++    Skipping Sign Out test as sign-in failed                                                              
++
++      at Object.<anonymous> (tests/e2e.test.ts:124:15)
++
++ FAIL  tests/e2e.test.ts (223.95 s)
++  End-to-End API Tests
++    ✓ Sign Up (2617 ms)                                                                                   
++    ✕ Confirm Sign Up (427 ms)                                                                            
++    ✕ Sign In (1461 ms)                                                                                   
++    ✓ Get User (279 ms)                                                                                   
++    ✓ Refresh Token (3 ms)                                                                                
++    ✓ Sign Out (3 ms)                                                                                     
++                                                                                                          
++  ● End-to-End API Tests › Confirm Sign Up                                                                
++                                                                                                          
++    Request failed with status code 400
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++
++  ● End-to-End API Tests › Sign In
++
++    Request failed with status code 400
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)```. Do we need to run some log tails, or so you already know what the problem is?
+
+# 2024-09-10 10:48:27.015264
++/run bash ./get-logs.sh ConfirmSignUpFunction
+
+# 2024-09-10 10:49:33.199990
++/run ./get-logs.sh SignInFunction
+
+# 2024-09-10 10:52:11.467162
++The `signIn` depends on the user already being confirmed: ```                                                                                                          
++./get-logs.sh SignInFunction
++Run shell command? (Y)es/(N)o [Yes]: y
++
++Running ./get-logs.sh SignInFunction
++Log group: /HandTermCdkStack/SignInFunction
++Latest log streams: [
++    "2024/09/10/HandTermCdkStack-SignInFunctionC4D5EA9B-df6sxG22vox2[$LATEST]5e2a65d9c26e450289d3441d1a58fd65",
++    "2024/09/10/HandTermCdkStack-SignInFunctionC4D5EA9B-df6sxG22vox2[$LATEST]27c66ea28a034ab1918da0bd20c3b4f4",
++    "2024/09/10/HandTermCdkStack-SignInFunctionC4D5EA9B-df6sxG22vox2[$LATEST]869fb2e44e7a4f4a9344b10c6c8d762f",
++    "2024/09/10/HandTermCdkStack-SignInFunctionC4D5EA9B-df6sxG22vox2[$LATEST]f4e9a0b898ac41979ecb1a4db71b2217",
++    "2024/09/10/HandTermCdkStack-SignInFunctionC4D5EA9B-df6sxG22vox2[$LATEST]7d6810d37cf0447e8a04af5493d07921"
++]
++Fetching last 30 log events...
++Last 30 log events:
++INIT_START Runtime Version: nodejs:18.v33       Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:b7500cbab7a13e2ee74c533d5f8cf7ca697047a4f35fad455d19cc4fa6ff8b84
++
++2024-09-10T17:46:18.057Z        undefined       INFO    SignUp module loaded
++
++2024-09-10T17:46:18.057Z        undefined       INFO    Module exports: { handler: [AsyncFunction: handler] } null 2
++
++2024-09-10T17:46:18.059Z        undefined       INFO    Export keys: [ 'handler' ]
++
++2024-09-10T17:46:18.060Z        undefined       INFO    Handler type: function
++
++START RequestId: b9a307a1-eced-426a-a7f1-ccad8059c96c Version: $LATEST
++
++2024-09-10T17:46:18.718Z        b9a307a1-eced-426a-a7f1-ccad8059c96c    ERROR   SignIn error: UserNotConfirmedException: User is not confirmed.
++at de_UserNotConfirmedExceptionRes (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:4231:21)
++at de_CommandError (/var/runtime/node_modules/@aws-sdk/client-cognito-identity-provider/dist-cjs/index.js:3834:19)
++at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
++at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-serde/dist-cjs/index.js:35:20 
++at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/core/dist-cjs/index.js:165:18
++at async /var/runtime/node_modules/@aws-sdk/node_modules/@smithy/middleware-retry/dist-cjs/index.js:320:38
++at async /var/runtime/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js:34:22
++at async Runtime.handler (/var/task/signIn.js:49:30) {
++'$fault': 'client',
++'$metadata': {
++httpStatusCode: 400,
++requestId: 'faa79d80-fb27-44aa-902c-d2886a3e7c94',
++extendedRequestId: undefined,
++cfId: undefined,
++attempts: 1,
++totalRetryDelay: 0
++},
++__type: 'UserNotConfirmedException'
++}
++
++END RequestId: b9a307a1-eced-426a-a7f1-ccad8059c96c
++
++REPORT RequestId: b9a307a1-eced-426a-a7f1-ccad8059c96c  Duration: 729.48 ms     Billed Duration: 730 ms Memory Size: 128 MB       Max Memory Used: 87 MB  Init Duration: 373.08 ms
++
++Log group: /HandTermCdkStack/SignInFunction
++Latest log stream: 2024/09/10/HandTermCdkStack-SignInFunctionC4D5EA9B-df6sxG22vox2[$LATEST]5e2a65d9c26e450289d3441d1a58fd65
++None```. We might need to update the order in which the processes are run.
+
+# 2024-09-10 10:53:53.869457
++/run yarn test:e2e
+
+# 2024-09-10 11:10:59.918120
++/ask We are still getting these errors: ```yarn test:e2e                                                                                             
++Run shell command? (Y)es/(N)o [Yes]: y
++
++Running yarn test:e2e
++yarn run v1.22.22
++$ jest tests/e2e.test.ts
++  console.log
++    Skipping Get User test as sign-in failed
++
++      at Object.<anonymous> (tests/e2e.test.ts:82:15)
++
++  console.log                                                                                             
++    Skipping Refresh Token test as sign-in failed                                                         
++
++      at Object.<anonymous> (tests/e2e.test.ts:112:15)
++
++  console.log                                                                                             
++    Skipping Sign Out test as sign-in failed                                                              
++
++      at Object.<anonymous> (tests/e2e.test.ts:123:15)
++
++ FAIL  tests/e2e.test.ts (219.738 s)
++  End-to-End API Tests
++    ✓ Sign Up (2710 ms)                                                                                   
++    ✕ Sign Up and Confirm (561 ms)                                                                        
++    ✕ Sign In (1407 ms)                                                                                   
++    ✓ Get User (299 ms)                                                                                   
++    ✓ Refresh Token (2 ms)                                                                                
++    ✓ Sign Out (2 ms)                                                                                     
++                                                                                                          
++  ● End-to-End API Tests › Sign Up and Confirm                                                            
++                                                                                                          
++    Request failed with status code 400
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++
++  ● End-to-End API Tests › Sign In
++
++    Request failed with status code 400
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11)
++
++Test Suites: 1 failed, 1 total
++Tests:       2 failed, 4 passed, 6 total```. Have any idea what might be causing that?
+
+# 2024-09-10 13:01:11.536089
++/ask The `signUp`, 'confirmSignup`, and `signIn` have to happen in that order even just for the `signIn` to be successful. Is there a way to organize those three tests into a sequence? I know that usually it is suggested that tests test only one thing, and that each test should be standalone, but the `signIn` definitely requires that the `signUp` happen and then the `confirmSignUp` happen before the `signIn` happen. We also have to discuss how to delete all these `testuser_` accounts after the tests run.
+
+# 2024-09-10 13:05:31.312348
++Yes, let's do that.
+
+# 2024-09-10 13:11:47.914585
++/run yarn test:e2e
+
+# 2024-09-10 13:14:57.469382
++We are getting this now: ```$ jest tests/e2e.test.ts
++  console.log
++    Test user: testuser_0a17bceb-36ee-4600-b5f4-0695055a5527
++
++      at Object.<anonymous> (tests/e2e.test.ts:25:13)
++
++  console.log
++    User confirmed successfully using AdminConfirmSignUpCommand
++
++      at Object.<anonymous> (tests/e2e.test.ts:56:15)
++
++  console.log
++    Test user deleted successfully
++
++      at Object.<anonymous> (tests/e2e.test.ts:35:15)
++
++ FAIL  tests/e2e.test.ts (71.65 s)
++  Authentication Flow
++    ✓ 1. Sign Up (2676 ms)                                                                
++    ✕ 2. Confirm Sign Up (2247 ms)                                                        
++    ✓ 3. Sign In (1899 ms)                                                                
++    ✕ 4. Get User (2505 ms)                                                               
++    ✓ 5. Refresh Token (1460 ms)                                                          
++    ✓ 6. Sign Out (260 ms)                                                                
++                                                                                          
++  ● Authentication Flow › 2. Confirm Sign Up                                              
++                                                                                          
++    Request failed with status code 400
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11) 
++
++  ● Authentication Flow › 4. Get User
++
++    Request failed with status code 401
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11) 
++
++Test Suites: 1 failed, 1 total
++Tests:       2 failed, 4 passed, 6 total
++Snapshots:   0 total```
+
+# 2024-09-10 13:21:33.354250
++/run yarn test:e2e
+
+# 2024-09-10 13:29:42.068320
++I am getting these now: ```Running yarn test:e2e
++yarn run v1.22.22
++$ jest tests/e2e.test.ts
++  console.log
++    Test user: testuser_abd90fb0-f7ce-4c83-be1a-5e6ed74688c7
++
++      at Object.<anonymous> (tests/e2e.test.ts:25:13)
++
++  console.log
++    User confirmed successfully using AdminConfirmSignUpCommand
++
++      at Object.<anonymous> (tests/e2e.test.ts:56:15)
++
++  console.log
++    Test user deleted successfully
++
++      at Object.<anonymous> (tests/e2e.test.ts:35:15)
++
++ FAIL  tests/e2e.test.ts (139.945 s)
++  Authentication Flow
++    ✓ 1. Sign Up (2345 ms)                                                                
++    ✕ 2. Confirm Sign Up (2207 ms)                                                        
++    ✓ 3. Sign In (1845 ms)                                                                
++    ✕ 4. Get User (2281 ms)                                                               
++    ✓ 5. Refresh Token (1463 ms)                                                          
++    ✓ 6. Sign Out (279 ms)                                                                
++                                                                                          
++  ● Authentication Flow › 2. Confirm Sign Up                                              
++                                                                                          
++    Request failed with status code 400
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11) 
++
++  ● Authentication Flow › 4. Get User
++
++    Request failed with status code 401
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11) ```. Shouldn't we check the logs on the two failing functions?
+
+# 2024-09-10 13:34:13.774697
++/run ./get-logs.sh ConfirmSignUpFunction
+
+# 2024-09-10 13:34:21.549594
++/run ./get-logs.sh GetUserFunction
+
+# 2024-09-10 13:36:09.816144
++If we look at those logs, and these test results, what can we determine about what is going wrong? ```$ jest tests/e2e.test.ts
++  console.log
++    Test user: testuser_abd90fb0-f7ce-4c83-be1a-5e6ed74688c7
++
++      at Object.<anonymous> (tests/e2e.test.ts:25:13)
++
++  console.log
++    User confirmed successfully using AdminConfirmSignUpCommand
++
++      at Object.<anonymous> (tests/e2e.test.ts:56:15)
++
++  console.log
++    Test user deleted successfully
++
++      at Object.<anonymous> (tests/e2e.test.ts:35:15)
++
++ FAIL  tests/e2e.test.ts (139.945 s)
++  Authentication Flow
++    ✓ 1. Sign Up (2345 ms)                                                                
++    ✕ 2. Confirm Sign Up (2207 ms)                                                        
++    ✓ 3. Sign In (1845 ms)                                                                
++    ✕ 4. Get User (2281 ms)                                                               
++    ✓ 5. Refresh Token (1463 ms)                                                          
++    ✓ 6. Sign Out (279 ms)                                                                
++                                                                                          
++  ● Authentication Flow › 2. Confirm Sign Up                                              
++                                                                                          
++    Request failed with status code 400
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11) 
++
++  ● Authentication Flow › 4. Get User
++
++    Request failed with status code 401
++
++      at createError (node_modules/axios/lib/core/createError.js:16:15)
++      at settle (node_modules/axios/lib/core/settle.js:17:12)
++      at IncomingMessage.handleStreamEnd (node_modules/axios/lib/adapters/http.js:269:11) ```
+
+# 2024-09-10 13:46:36.084791
++/yarn deploy
+
+# 2024-09-10 13:46:43.372436
++/run yarn deploy
+
+# 2024-09-10 13:51:26.773844
++/run yarn test:e2e
+
+# 2024-09-10 14:02:36.355747
++/run bash ./get-logs.sh getuser
+
+# 2024-09-10 14:06:10.978009
++/run yarn deploy
+
+# 2024-09-10 14:24:09.294968
++/run bash ./get-logs.sh getuser
+
+# 2024-09-10 15:30:42.732465
++/run yarn deploy
+
+# 2024-09-10 15:35:01.853672
++/run bash ./get-logs.sh getuser
+
+# 2024-09-10 16:06:19.040093
++/ask Observing that log output for the `GetUserFunction`, does that tell you why the `Get User` test is failing?
+
+# 2024-09-10 16:07:54.517880
++Ok, let's try that and then I will deploy and we will rerun the tests and the logs.
+
+# 2024-09-10 16:08:14.363679
++/run yarn deploy
+
+# 2024-09-10 16:13:24.179399
++/run yarn test:e2e
+
+# 2024-09-10 16:15:39.656341
++/run bash ./get-logs.sh getuser
+
+# 2024-09-10 16:24:21.615794
++/run yarn test:e2e -n getuser
+
+# 2024-09-10 16:26:15.001317
++/run yarn test:e2e:specific "Get User"
+
+# 2024-09-10 16:41:01.069723
++/run yarn test:e2e
+
+# 2024-09-10 16:55:34.457405
++/settings
+
+# 2024-09-10 17:05:49.383886
++/read coding_standards.md
+
+# 2024-09-10 17:07:13.468924
++/run yarn deploy
+
+# 2024-09-10 17:18:02.264402
++/yarn deploy
+
+# 2024-09-10 17:18:11.980539
++/run yarn deploy
+
+# 2024-09-10 18:35:47.393144
++/run yarn build && yarn test:e2e
+
+# 2024-09-10 19:04:37.834423
++/ask Can you tell what the problem is from that test response? Can you describe it to me? I can see that it was the "Get User" test that failed, but I'm not sure what line it errored on.
+
+# 2024-09-10 19:12:03.671680
++/ask Well, we still have access to the `GetUserFunction` log. We can both investigate the failing authorization right now. We also have access to the authorizer function log.
+
+# 2024-09-10 19:13:09.853082
++/run bash ./get-logs.sh GetUserFunction
+
+# 2024-09-10 19:18:19.552678
++/ask Are you aware that the `GetUserFunction` is part of a CDK that uses an custom authorizer? You should have access to the content of the `cdk-stack.ts`. Also, read the `coding_standards.md`, please. You keep strigifying every object that we log out and we don't need to do that and it makes it harder to read.
+
+# 2024-09-10 19:39:55.196622
++Ok, let's implement that. Also, did you remove the S3 operations from `getFile.ts` and replace them with some Cognito operations? 
+
+# 2024-09-10 19:43:51.484797
++/drop check_env.sh clean.sh .aws/synth.yml .aws/outputs.json bin/cdk.ts
+
+# 2024-09-10 19:44:00.923018
++/ls
+
+# 2024-09-10 19:45:44.222377
++/drop update-env.js lambda/cdkshared/endpoints.ts
+
+# 2024-09-10 19:59:30.830852
++/ask I reverted your changes to `getFile` because I think you also weren't taking into account the HTTP API headers: ```    const httpApi = new HttpApi(this, 'HandTermApi', {
++      apiName: 'HandTermService',
++      description: 'This service serves authentication requests.',
++      corsPreflight: {
++        allowOrigins: ['http://localhost:5173', 'https://handterm.com'],
++        allowMethods: [CorsHttpMethod.GET, CorsHttpMethod.POST, CorsHttpMethod.PUT, CorsHttpMethod.DELETE, CorsHttpMethod.OPTIONS],
++        allowHeaders: ['Content-Type', 'Authorization'],
++        allowCredentials: true,
++      },
++    });```. Do you think the "Get User" test will pass now, considering the changes you've made regarding the most recent test failure?
+
+# 2024-09-10 20:02:42.038879
++/ask Would we need to add the CORS headers to `getUser.ts` if the `GetUserFunction` is attached to the HTTP API? Won't the HTTP API handle the headers?
+
+# 2024-09-10 20:10:56.607923
++Ok, and should this `const githubId = event.requestContext.authorizer.lambda.githubId;` use `?.githubId` since we don't know it will be there? I guess we should look in the `authorizer`. On the success path, it returns this: ```        const githubId = userAttributes[CognitoAttribute.GH_ID] || '';
++        const githubToken = userAttributes[CognitoAttribute.GH_TOKEN] || '';
++        return generatePolicy(userId, 'Allow', event.methodArn, {
++            userId,
++            githubId,
++            githubToken
++        });```. But other paths don't, so maybe we should use the `?.lambda` for all the access to the `authorizer.lambda` properties.
+
+# 2024-09-10 20:14:52.961879
++Did you make the change you suggested to the "4. Get User" test? Did you add the `withCredentials`? Let's review the `getUser.ts`, `authorizer.ts`, and `cdk-stack.ts` before we deploy again.
+
+# 2024-09-10 20:17:32.571457
++/ask Notice anything wrong here: `      const response = await axios.get(`${API_URL}${ENDPOINTS.api.GetUser}`, {`? We don't want to rush too much to deploy this while there are errors in the file.
+
+# 2024-09-10 20:22:53.619230
++/ask No, your code here: `      const response = await axios.get(`${API_URL}${ENDPOINTS.api.GetUser}`, {` has no slash between the `API_URL` and the `ENDPOINTS.api.GetUser`. At the top of the file you strip any trailing slash from the `API_URL`. All the other API calls in the `e2e.test.ts` have a slash between the `API_URL` and the endpoint. Please review the whole file for consistency and describe the changes you would make.
+
+# 2024-09-10 20:24:59.945498
++Ok, let's do that.
+
+# 2024-09-10 20:26:32.316540
++/run yarn deploy
+
+# 2024-09-10 20:35:43.780557
++That seems to cause this linting error: ```[{
++	"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/tests/e2e.test.ts",
++	"owner": "typescript",
++	"code": "2305",
++	"severity": 8,
++	"message": "Module '\"jest\"' has no exported member 'fail'.",
++	"source": "ts",
++	"startLineNumber": 7,
++	"startColumn": 10,
++	"endLineNumber": 7,
++	"endColumn": 14
++}]`````````````````
+
+# 2024-09-10 20:38:07.737460
++That cuases these errors: ```[{
++	"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/tests/e2e.test.ts",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 2.",
++	"source": "ts",
++	"startLineNumber": 135,
++	"startColumn": 34,
++	"endLineNumber": 135,
++	"endColumn": 46
++},{
++	"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/tests/e2e.test.ts",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 2.",
++	"source": "ts",
++	"startLineNumber": 137,
++	"startColumn": 34,
++	"endLineNumber": 137,
++	"endColumn": 142
+
+# 2024-09-10 20:41:38.338168
++You are having some kind of problem with this multiline text value: ```        const errorMessage = `Get User test failed:
++          Message: ${error.message}
++          Status: ${error.response?.status}
++          Data: ${JSON.stringify(error.response?.data, null, 2)}
++          URL: ${error.config?.url}
++          Headers: ${JSON.stringify(error.config?.headers, null, 2)}`;
++        
++        expect(false).toBe(true, errorMessage);```. I'm still getting this: ```[{
++	"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/tests/e2e.test.ts",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 2.",
++	"source": "ts",
++	"startLineNumber": 135,
++	"startColumn": 34,
++	"endLineNumber": 135,
++	"endColumn": 46
++},{
++	"resource": "/c:/Users/xgenx/source/repos/handterm-proj/handterm-cdk/tests/e2e.test.ts",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 2.",
++	"source": "ts",
++	"startLineNumber": 137,
++	"startColumn": 34,
++	"endLineNumber": 137,
++	"endColumn": 142
++}]
+
+# 2024-09-10 20:42:19.956827
++/run yarn deploy
+
+# 2024-09-10 21:35:00.656823
++/ask You keep adding the `headers` back in even though they are handled by the HTTP API in the `cdk-stack.ts`. Can you tell me what line you think the "Get User" test is failing on in the `getUser.ts`?
+
+# 2024-09-11 06:41:35.606493
++I am getting a test response like this: ```Get User Test Axios request failed:
++              Message: Request failed with status code 401
++              Status: 401
++              Data: [object Object]
++              URL: https://22k5nam6ed.execute-api.us-east-1.amazonaws.com/getUser
++              Headers: [object Object]``` from code that looks like this: ```const errorMessage = `Get User Test Axios request failed:
++          Message: ${error.message}
++          Status: ${error?.response?.status}
++          Data: ${error?.response?.data}
++          URL: ${error?.config?.url}
++          Headers: ${error?.config?.headers}`;
++        throw new Error(errorMessage);```. What is the simplest way to expand those objects that are logged as `[object Object]`?
+
+# 2024-09-11 06:42:35.443355
++/run yarn test:e2e

@@ -1,0 +1,78 @@
+
+# 2024-09-13 12:58:47.020171
++/add src/game/Game.tsx src/game/__tests__/Game.test.tsx src/components/__tests__/HandTerm.test.tsx
+
+# 2024-09-13 13:00:19.736260
++/add src/hooks/__tests__/useActivityMediator.test.ts
+
+# 2024-09-13 13:00:34.936711
++/add src/hooks/useActivityMediator.ts
+
+# 2024-09-13 13:01:43.664380
++/run yarn test
+
+# 2024-09-13 18:15:10.135422
++/run yarn test
+
+# 2024-09-13 18:20:16.234779
++/run yarn add --dev jest-environment-jsdom
+
+# 2024-09-13 18:23:08.767982
++/run yarn test
+
+# 2024-09-13 18:27:14.660168
++/run yarn add --dev @testing-library/dom
+
+# 2024-09-13 18:28:58.051625
++/run yarn test
+
+# 2024-09-13 18:31:50.889572
++/run yarn add --dev @testing-library/jest-dom
+
+# 2024-09-13 18:33:06.196034
++/run yarn test
+
+# 2024-09-13 18:38:12.666842
++/run yarn add -D @testing-library/jest-dom
+
+# 2024-09-13 18:42:41.410167
++/ask It looks like you keep trying to install `@testing-library/jest-dom` and it looks like your attempt keeps failing. Are you seeing that? I see an error: ```error Error: EIO: i/o error, unlink '/mnt/c/Users/xgenx/source/repos/handterm-proj/handterm/node_modules/@esbuild/win32-x64/esbuild.exe'```. Do you understand that error? Can you explain what is happening to me, and what we can do about it?
+
+# 2024-09-13 18:55:45.660757
++/ask I was running `yarn dev` and a browser in debug mode. I didn't realize that would cause a problem. Maybe we should create a Yarn script to stop all running instances before `yarn add`? I don't know if that's possible. I have run `yarn add -D @testing-library/jest-dom` now, and it was successful. Is there any reason to suspect that I might still need to run the `rm` and other scripts?
+
+# 2024-09-13 18:56:25.137755
++/tokens
+
+# 2024-09-13 19:00:06.672796
++/drop yarn.lock
+
+# 2024-09-13 19:00:22.511960
++/ask I was running `yarn dev` and a browser in debug mode. I didn't realize that would cause a problem. Maybe we should create a Yarn script to stop all running instances before `yarn add`? I don't know if that's possible. I have run `yarn add -D @testing-library/jest-dom` now, and it was successful. Is there any reason to suspect that I might still need to run the `rm` and other scripts?
+
+# 2024-09-13 19:05:10.837499
++/run yarn test
+
+# 2024-09-13 19:08:16.636082
++/run yarn add -D jest-environment-jsdom@^29.7.0
+
+# 2024-09-13 19:10:08.506339
++/run yarn test
+
+# 2024-09-13 19:12:57.649671
++/run yarn add -D @testing-library/dom
+
+# 2024-09-13 19:14:59.120160
++/run yarn add -D @testing-library/react@^14.0.0 @testing-library/dom@^9.3.1
+
+# 2024-09-13 19:16:16.849975
++/run yarn remove @testing-library/react-hooks
+
+# 2024-09-13 19:21:07.763278
++/run yarn test
+
+# 2024-09-13 19:21:28.622491
++/ls
+
+# 2024-09-13 19:21:56.731759
++/exit

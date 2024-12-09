@@ -1,0 +1,28 @@
+
+# 2024-10-30 08:01:24.692517
++I want to archive the files in `/home/mstouffer/repos/handterm-proj/handterm-wiki/chats/aider/handterm-cdk`, but not the folders, into a subdirectory named for the first date in the `.aider.input.history` file that we find in that folder and that we are archiving. The date is of the format `# 2024-09-11 09:06:19.423077`. We want to archive the files into a sudirectory of the format `2024/09/11`, using that date as an example. So we have to create the directory if it doesn't already exist. I need this in a bash function that I can add to my `~/.bashrc`.
+
+# 2024-10-30 08:01:50.901151
++n
+
+# 2024-10-30 08:12:13.057021
++I forgot to mention that if the leaf-node directory already exists, the one coresponding to the day of the month, then the files would be overwritten by the archive, so in that case, we would need to include the hour and minute from the date in the new file path. So the new file path in the case above would be `2024/09/11_09-06-19`. In fact, now that I think about it, we should just reduce the confusion by making that the path format for all the archive directories. That way we can be sure that the archive directory doesn't already exist, because we can't be archiving any significant content more than once a second.
+
+# 2024-10-30 08:12:53.234390
++n
+
+# 2024-10-30 08:26:09.362473
++THis looks wrong:
++```sh
++   if [[ -z "$timestamp_line" ]]; then
++        echo "Error: No timestamp found in history file"
++        return 1
++    }
++```
++I think there is supposed to be a matching curly bracket somewhere.
+
+# 2024-10-30 08:28:04.587017
++n
+
+# 2024-10-30 08:28:14.748735
++/exit

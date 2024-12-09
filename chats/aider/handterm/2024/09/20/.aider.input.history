@@ -1,0 +1,679 @@
+
+# 2024-09-18 08:14:51.822697
++/ls
+
+# 2024-09-18 08:15:13.820661
++/add src/hooks/useActivityMediator.ts
+
+# 2024-09-18 08:19:21.328163
++/ask I am using this to interact with the `useActivityMediator` hook: 
++
++```ts    
++this.props.activityMediator.handleCommand(parsedCommand, args, switches);
++
++// Force a re-render to reflect the new activity state
++this.forceUpdate();
++
++if (this.props.activityMediator.isInTutorial) {
++    this.props.activityMediator.unlockAchievement(parsedCommand);
++}
++
++if (this.props.activityMediator.isInGameMode) {
++    console.log("Play is in game mode:", this.props.activityMediator.isInGameMode)
++    let newPhrase = '';
++    if (args.length) {
++    newPhrase = args[0];
++    } else {
++    newPhrase = Phrases.getNthPhraseNotAchieved(this.state.phraseIndex).value;
++    }
++    this.setNewPhrase(newPhrase);
++    this.props.activityMediator.gameHandleRef.current?.handleZombie4PositionChange(this.zombie4StartPostion);
++}
++```
++
++, but when I check the `this.props.activityMediator.isInGameMode` it is still false. I think we may have diverged from the original intent of implementing this as a hook. The `HandTerm` is a class component, so we had to wrap it in the `HandTermWrapper`. We are in the process of converting the `HandTerm` to a functional component but we have not been able to complete that transition and we still have other improvements we need to make in the mean time, so we wrapped it with the `HandTermWrapper` in order to implement the `useActivityMediator` as a hook, but I think a hook expects to use callbacks. Is that right? In the above code, we are modifying the state in the `useActivityMediator` and then checking the state of the mediator, when maybe we should be using a callback to check other state in the `HandTerm` such as `phraseIndex` and to call other local functions like `setNewPhrase`. Is that right? Do you see any other ways of better organizing this code?
++
+
+# 2024-09-18 08:36:40.668268
++Ok, can you help me implement those changes? I want to test them out.
+
+# 2024-09-18 08:44:30.800187
++/ask Can you explain these errors: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 232,
++	"startColumn": 20,
++	"endLineNumber": 232,
++	"endColumn": 36
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 526,
++	"startColumn": 16,
++	"endLineNumber": 526,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 535,
++	"startColumn": 20,
++	"endLineNumber": 535,
++	"endColumn": 36
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 683,
++	"startColumn": 27,
++	"endLineNumber": 683,
++	"endColumn": 43
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 842,
++	"startColumn": 16,
++	"endLineNumber": 842,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 843,
++	"startColumn": 16,
++	"endLineNumber": 843,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 868,
++	"startColumn": 16,
++	"endLineNumber": 868,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 906,
++	"startColumn": 16,
++	"endLineNumber": 906,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 908,
++	"startColumn": 18,
++	"endLineNumber": 908,
++	"endColumn": 34
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 919,
++	"startColumn": 16,
++	"endLineNumber": 919,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 921,
++	"startColumn": 18,
++	"endLineNumber": 921,
++	"endColumn": 34
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 931,
++	"startColumn": 16,
++	"endLineNumber": 931,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 934,
++	"startColumn": 18,
++	"endLineNumber": 934,
++	"endColumn": 34
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 940,
++	"startColumn": 16,
++	"endLineNumber": 940,
++	"endColumn": 32
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'activityMediator' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 1084,
++	"startColumn": 13,
++	"endLineNumber": 1084,
++	"endColumn": 29
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2304",
++	"severity": 8,
++	"message": "Cannot find name 'useCallback'.",
++	"source": "ts",
++	"startLineNumber": 1186,
++	"startColumn": 33,
++	"endLineNumber": 1186,
++	"endColumn": 44
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2304",
++	"severity": 8,
++	"message": "Cannot find name 'useCallback'.",
++	"source": "ts",
++	"startLineNumber": 1190,
++	"startColumn": 31,
++	"endLineNumber": 1190,
++	"endColumn": 42
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2304",
++	"severity": 8,
++	"message": "Cannot find name 'useEffect'.",
++	"source": "ts",
++	"startLineNumber": 1196,
++	"startColumn": 3,
++	"endLineNumber": 1196,
++	"endColumn": 12
++}]```
+
+# 2024-09-18 08:58:59.402106
++Does that solution completely remove the `useActivityMediator`? I have made many of those substitutions but now I am getting an error in `App.tsx`. What about all the code I have in `useActivityMediator`? Check any files before editing them. I've made changes.
+
+# 2024-09-18 09:07:49.910349
++I am getting this linting error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2739",
++	"severity": 8,
++	"message": "Type '{ ref: RefObject<IHandTermMethods>; auth: { isLoggedIn: boolean; setIsLoggedIn: Dispatch<SetStateAction<boolean>>; login: (username: string, password: string) => Promise<...>; ... 16 more ...; verify: (username: string, code: string) => Promise<...>; }; terminalWidth: number; commandHistoryHook: { ...; }; activityMe...' is missing the following properties from type 'Omit<IHandTermProps & RefAttributes<IHandTermMethods>, \"ref\">': onCommandExecuted, onEnterGameMode",
++	"source": "ts",
++	"startLineNumber": 91,
++	"startColumn": 10,
++	"endLineNumber": 91,
++	"endColumn": 18
++}]```. Also, I don't know how `onEnterGameMode` is supposed to work, but there are four different `ActivityType`s that we need to handle, not just game mode.
+
+# 2024-09-18 09:20:32.443180
++/ask I am getting this error and it raises some questions: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2345",
++	"severity": 8,
++	"message": "Argument of type 'string' is not assignable to parameter of type 'ActivityType'.",
++	"source": "ts",
++	"startLineNumber": 349,
++	"startColumn": 35,
++	"endLineNumber": 349,
++	"endColumn": 44
++}]```. Can you explain the process flow of an activity changing? Can you explain how the activities are controlled between the `HandTerm`, the `useActivityMediator` and the `App.tsx`? I am unsure where to put which activity-change-handling code.
+
+# 2024-09-18 10:03:08.940786
++/ask, OK, with that in mind, why did you comment out this code and how am I supposed to handle this in your workflow? ```    if (this.props.activityMediator.isInTutorial) {
++      // Handle tutorial logic (you might want to pass this as a prop too)
++      // this.props.onUnlockAchievement(parsedCommand);
++    }```. The change there is a change _within_ the `TUTORIAL` activity. It is not a change from one activity type to another. And the `TutorialManager` is rendered in the `HandTerm`. I want to move the Tutorial from one state to the next, and sometimes a Tutorial state change should trigger a Activity change to `GAME`, but that determination is made by the conditions in the Tutorial. How would that type of workflow work in your arrangement?
+
+# 2024-09-18 10:03:41.532914
++/ask OK, with that in mind, why did you comment out this code and how am I supposed to handle this in your workflow? ```    if (this.props.activityMediator.isInTutorial) {
++      // Handle tutorial logic (you might want to pass this as a prop too)
++      // this.props.onUnlockAchievement(parsedCommand);
++    }```. The change there is a change _within_ the `TUTORIAL` activity. It is not a change from one activity type to another. And the `TutorialManager` is rendered in the `HandTerm`. I want to move the Tutorial from one state to the next, and sometimes a Tutorial state change should trigger a Activity change to `GAME`, but that determination is made by the conditions in the Tutorial. How would that type of workflow work in your arrangement?
+
+# 2024-09-18 10:20:53.057636
++Ok, let's try to implement that so that I can test it. We still haven't fully completed the first change yet, so I can't test Tutorial progression yet, because of that commented out line I posted above. I want to get this back into a functioning state as soon as possible so that I can test the results.
+
+# 2024-09-18 10:24:31.376579
++/run yarn add -D @types/testing-library__jest-dom
+
+# 2024-09-18 10:45:35.971266
++/ask Ok, that is looking pretty good. I have an issue that when I switch to `GAME`, it doesn't populate the `phraseValue` with the next game phrase. Where would be the proper place to put that code? In the `HandTermWrapper`? How much code should I be putting in there?
+
+# 2024-09-18 10:52:32.463831
++/ask It looks like you're recommending that I put a `useEffect` in my `HandTerm` class component. I don't have any in that component yet. For some reason I thought that we couldn't use `useEffect` in a class component. Is that not true?
+
+# 2024-09-18 11:04:00.513350
++Ok, let's try that. Let's implement those changes on the latest code and then I will try it.
+
+# 2024-09-18 11:09:40.613261
++It looks good, but when I switch to `GAME` mode, this line runs in an infinite loop`    console.log("Activity changed to:", newActivityType);`. I mean it runs very often, outputing thousands of log lines. Is that just because the Game has an animation loop in it? Or does it indicate something is not quite right?
+
+# 2024-09-18 11:20:47.967567
++/ask Where in the code is the conditional to flip the Activity to `GAME` when in `TUTORIAL` mode? I am now going to try to implement similar code in gameplay to flip back to Tutorial mode when the game player hits a certain level. Maybe you can help me figure out the best way to do that.
+
+# 2024-09-18 11:38:12.648041
++That looks very good. Can you implement those updates to the code for me?
+
+# 2024-09-18 11:42:15.564369
++I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2741",
++	"severity": 8,
++	"message": "Property 'activityMediator' is missing in type '{ ref: RefObject<IGameHandle>; canvasHeight: number; canvasWidth: number; isInGameMode: true; heroActionType: ActionType; zombie4ActionType: ActionType; ... 5 more ...; zombie4StartPosition: SpritePosition; }' but required in type 'IGameProps'.",
++	"source": "ts",
++	"startLineNumber": 1131,
++	"startColumn": 18,
++	"endLineNumber": 1131,
++	"endColumn": 22,
++	"relatedInformation": [
++		{
++			"startLineNumber": 25,
++			"startColumn": 3,
++			"endLineNumber": 25,
++			"endColumn": 19,
++			"message": "'activityMediator' is declared here.",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/game/Game.tsx"
++		}
++	]
++}]```. Are we passing `activityMediator` multiple times?
+
+# 2024-09-18 11:43:53.159442
++I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/game/Game.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'checkGameProgress' does not exist on type '{ currentActivity: ActivityType; isInGameMode: boolean; isInTutorial: boolean; isInEdit: boolean; isInNormal: boolean; achievement: Achievement; setNextAchievement: (nextAchievement: Achievement | null) => void; ... 6 more ...; setZombie4Action: Dispatch<...>; }'.",
++	"source": "ts",
++	"startLineNumber": 94,
++	"startColumn": 55,
++	"endLineNumber": 94,
++	"endColumn": 72
++}]```.
+
+# 2024-09-18 12:09:21.524570
++That looks like it works but when it flips back to Tutorial mode, it doesn't seem to pupulate the Tutorial code properly and it renders this: ```<div class="chord-image-holder" id="chord-image-holder" data-source="ErrorDisplay.tsx"><div class="col-sm-2 row generated next" id="chord2"><span id="char15" class="char"></span><img loading="lazy" alt="2" src="/images/svgs/undefined.svg" width="75" class="hand"></div></div>```, which look like a Tutorial Chord that's blank. I think I need to execute some already existing Tutorial chord fetcher, probably from the `achievementUtils.ts`. Is that what I should do in the `checkGameProgress` function?
+
+# 2024-09-18 22:12:37.591276
++/ask The Game-Tutorial Activity switching is fully functional now. The activity switches back and forth based on properties of the ActivityType of the Tutorial and of the PhraseType of the Game. Now, I need to write a couple tests that will allow me to test that. Can you help me write those? 
+
+# 2024-09-18 22:48:55.222392
++/ask We don't have a single test that works using `jest.mock()`. ``` FAIL  src/__tests__/activitySwitching.test.tsx
++  ● Test suite failed to run
++
++    ReferenceError: jest is not defined
++
++       7 |
++       8 | // Mock the dependencies                                                                      
++    >  9 | jest.mock('../utils/achievementUtils');
++         | ^
++      10 | jest.mock('../utils/Phrases');
++      11 |
++      12 | // Create a test component that uses the useActivityMediator hook                             
++
++      at src/__tests__/activitySwitching.test.tsx:9:1```. I don't know why. I have not used Jest, but I know it's in common usage. It seems like something that we should be able to get working, but you and I have spent days trying to get it working and we have failed. I have low confidence that we know why it is not working. I don't think we know why it isn't working.
+
+# 2024-09-19 08:01:26.969384
++/ask Simple tests pass and other tests pass but zero tests involveing `jest.mock()` pass: ```(Use `node --trace-warnings ...` to show where the warning was created)
++ PASS  src/__tests__/basic.test.ts
++  ● Console
++
++    console.log
++      Jest setup complete
++
++      at jest.setup.ts:7:9
++
++ FAIL  src/__tests__/activitySwitching.test.tsx
++  ● Test suite failed to run
++
++    ReferenceError: jest is not defined
++
++       7 |
++       8 | // Mock the dependencies                                                                      
++    >  9 | jest.mock('../utils/achievementUtils');
++         | ^
++      10 | jest.mock('../utils/Phrases');
++      11 |
++      12 | // Create a test component that uses the useActivityMediator hook                             
++
++      at src/__tests__/activitySwitching.test.tsx:9:1
++
++(node:982322) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++(node:982310) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++ PASS  src/game/__tests__/Game.test.tsx
++  ● Console```
+
+# 2024-09-19 08:55:21.467047
++/ask OK, now I am getting these type of errors: ``` ● Activity Switching › should start in TUTORIAL mode
++
++    TypeError: getNextTutorialAchievement.mockReturnValue is not a function
++
++      34 |
++      35 |     it('should start in TUTORIAL mode', () => {
++    > 36 |         (getNextTutorialAchievement as jest.Mock).mockReturnValue({
++         |                                                   ^
++      37 |             phrase: ['Test phrase'],
++      38 |             prompt: 'Test prompt', unlocked: false
++      39 |         });
++
++      at Object.<anonymous> (src/__tests__/activitySwitching.test.tsx:36:51)
++
++  ● Activity Switching › should switch to GAME mode when tutorial is completed
++
++    TypeError: getNextTutorialAchievement.mockReturnValue is not a function
++
++      44 |
++      45 |     it('should switch to GAME mode when tutorial is completed', () => {
++    > 46 |         (getNextTutorialAchievement as jest.Mock).mockReturnValue(null);
++         |                                                   ^
++      47 |
++      48 |         const { getByTestId } = render(<TestComponent />);
++      49 |         expect(getByTestId('current-activity').textContent).toBe(ActivityType.GAME.toString());
++
++      at Object.<anonymous> (src/__tests__/activitySwitching.test.tsx:46:51)
++
++  ● Activity Switching › should switch back to TUTORIAL mode when game level is completed
++
++    TypeError: getNextTutorialAchievement.mockReturnValue is not a function
++
++      52 |     it('should switch back to TUTORIAL mode when game level is completed', () => {
++      53 |         (getNextTutorialAchievement as jest.Mock)
++    > 54 |             .mockReturnValue({
++         |              ^
++      55 |                 phrase: ['Next tutorial phrase'],
++      56 |                 prompt: 'Next prompt',
++      57 |                 unlocked: false
++
++      at Object.<anonymous> (src/__tests__/activitySwitching.test.tsx:54:14)```
++
+
+# 2024-09-19 09:26:38.048660
++That produces this error: ``` FAIL  src/__tests__/activitySwitching.test.tsx
++  ● Test suite failed to run
++
++    ReferenceError: jest is not defined
++
++       5 |
++       6 | // Mock the modules                                                                          
++    >  7 | jest.mock('../utils/achievementUtils');
++         | ^
++       8 | jest.mock('../utils/Phrases');
++       9 |
++      10 | // Create mock implementations                                                               
++
++      at src/__tests__/activitySwitching.test.tsx:7:1```, but I also get an error if I try to fix it by including `import { jest } from '@jest/globals';`.
+
+# 2024-09-19 10:12:36.485245
++Ok, now I am getting this error: ``` FAIL  src/__tests__/activitySwitching.test.tsx
++  ● Test suite failed to run
++
++    ReferenceError: jest is not defined
++
++       6 |
++       7 | // Mock the modules                                                                          
++    >  8 | jest.mock('../utils/achievementUtils');
++         | ^
++       9 | jest.mock('../utils/Phrases');
++      10 |
++      11 | // Create mock implementations                                                               
++
++      at src/__tests__/activitySwitching.test.tsx:8:1```
+
+# 2024-09-19 10:14:28.388261
++/run npx tsc --noEmit --allowJs src/__tests__/activitySwitching.test.tsx
+
+# 2024-09-19 10:15:24.297818
++/run yarn add -D @types/testing-library__jest-dom
+
+# 2024-09-19 10:19:51.719700
++/ask As I said at the outset, I have very little confidence that you or I know what is causing this problem with Jest. We have flip-flopped several dozens of times in attempts to solve this problem and we have not fixed it and we haven't even solved the `tsconfig.json` linting error. We are still getthing this: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/__tests__/activitySwitching.test.tsx",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type 'Mock<UnknownFunction>' is not assignable to type 'MockInstance<() => Achievement | null> & {} & (() => Achievement | null) & MockInstance<Mock<UnknownFunction>> & { ...; } & Mock<...>'.\n  Type 'Mock<UnknownFunction>' is not assignable to type 'MockInstance<() => Achievement | null>'.\n    The types returned by 'getMockImplementation()' are incompatible between these types.\n      Type 'UnknownFunction | undefined' is not assignable to type '(() => Achievement | null) | undefined'.\n        Type 'UnknownFunction' is not assignable to type '() => Achievement | null'.\n          Type 'unknown' is not assignable to type 'Achievement | null'.",
++	"source": "ts",
++	"startLineNumber": 22,
++	"startColumn": 1,
++	"endLineNumber": 22,
++	"endColumn": 50
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/__tests__/activitySwitching.test.tsx",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type 'Mock<UnknownFunction>' is not assignable to type 'MockInstance<(n: number) => PhraseType> & {} & ((n: number) => PhraseType)'.\n  Type 'Mock<UnknownFunction>' is not assignable to type 'MockInstance<(n: number) => PhraseType>'.\n    The types returned by 'getMockImplementation()' are incompatible between these types.\n      Type 'UnknownFunction | undefined' is not assignable to type '((n: number) => PhraseType) | undefined'.\n        Type 'UnknownFunction' is not assignable to type '(n: number) => PhraseType'.\n          Type 'unknown' is not assignable to type 'PhraseType'.",
++	"source": "ts",
++	"startLineNumber": 25,
++	"startColumn": 1,
++	"endLineNumber": 25,
++	"endColumn": 70
++}]```. So I don't even want to continue one this repetitive circular churning. I want to talk about background. Is this a common problem with Jest? Do a lot of people have this type of problem? Is this more of a problem with TypeScript? Does Jest typically have this problem with TypeScript projects?
+
+# 2024-09-19 10:46:04.475433
++/ask I already have "ts-jest" in the `package.json`, and you have access to all the files you said I should look at. I was under the impression that if you had some opinion about how any of those files are implemented, you would make specific statements about specific lines in specific files, rather than generalized boilerplate advice like "simplify the setup as much as possible."
+
+# 2024-09-19 11:41:24.017226
++I am getting this error: ```Type 'Mock<UnknownFunction>' is not assignable to type 'MockInstance<() => Achievement | null> & {} & (() => Achievement | null) & MockInstance<() => Achievement | null> & {} & (() => Achievement | null)'.
++  Type 'Mock<UnknownFunction>' is not assignable to type 'MockInstance<() => Achievement | null>'.
++    The types returned by 'getMockImplementation()' are incompatible between these types.
++      Type 'UnknownFunction | undefined' is not assignable to type '(() => Achievement | null) | undefined'.
++        Type 'UnknownFunction' is not assignable to type '() => Achievement | null'.
++          Type 'unknown' is not assignable to type 'Achievement | null'.ts(2322)```
+
+# 2024-09-19 11:57:48.018583
++I had to fix some of your linting errors, so be sure to check the latest file contents before you try to fix this: ``` FAIL  src/__tests__/activitySwitching.test.tsx
++  ● Test suite failed to run
++
++    TypeError: Cannot assign to read only property 'getNextTutorialAchievement' of object '[object Module]'
++
++      21 |
++      22 | // Assign our mock functions
++    > 23 | mockedAchievementUtils.getNextTutorialAchievement = mockGetNextTutorialAchievement;
++         |                                                  ^
++      24 |
++      25 | // Mock the Phrases class
++      26 | (Phrases as jest.MockedClass<typeof Phrases>).getNthPhraseNotAchieved = mockGetNthPhraseNotAchieved;
++
++      at src/__tests__/activitySwitching.test.tsx:23:50```
+
+# 2024-09-19 12:02:09.438962
++/run yarn test src/__tests__/activitySwitching.test.tsx
+
+# 2024-09-19 12:02:48.960642
++I am still getting this error: ``` FAIL  src/__tests__/activitySwitching.test.tsx
++  ● Test suite failed to run
++
++    TypeError: Cannot assign to read only property 'getNextTutorialAchievement' of object '[object Module]'
++
++      at node_modules/jest-mock/build/index.js:784:33
++          at Set.forEach (<anonymous>)
++```
+
+# 2024-09-19 12:20:27.256201
++We are getting this again: `Cannot assign to 'getNextTutorialAchievement' because it is a read-only property.ts(2540)`
+
+# 2024-09-19 12:28:02.713788
++I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/__tests__/activitySwitching.test.tsx",
++	"owner": "typescript",
++	"code": "2698",
++	"severity": 8,
++	"message": "Spread types may only be created from object types.",
++	"source": "ts",
++	"startLineNumber": 20,
++	"startColumn": 3,
++	"endLineNumber": 20,
++	"endColumn": 53
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/__tests__/activitySwitching.test.tsx",
++	"owner": "typescript",
++	"code": "2552",
++	"severity": 8,
++	"message": "Cannot find name 'mockedAchievementUtils'. Did you mean 'achievementUtils'?",
++	"source": "ts",
++	"startLineNumber": 30,
++	"startColumn": 29,
++	"endLineNumber": 30,
++	"endColumn": 51
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/__tests__/activitySwitching.test.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'achievementUtils' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 5,
++	"startColumn": 1,
++	"endLineNumber": 5,
++	"endColumn": 63,
++	"tags": [
++		1
++	]
++}]```
+
+# 2024-09-19 12:33:40.000719
++I am getting this error: ``` FAIL  src/__tests__/activitySwitching.test.tsx
++  ● Test suite failed to run
++
++    TypeError: mockedAchievementUtils.getNextTutorialAchievement.mockImplementation is not a function
++
++      18 | // Mock the achievementUtils module
++      19 | const mockedAchievementUtils = achievementUtils as jest.Mocked<typeof achievementUtils>;
++    > 20 | mockedAchievementUtils.getNextTutorialAchievement.mockImplementation(mockGetNextTutorialAchievement);
++         |                                                   ^
++      21 |
++      22 | // Mock the Phrases class
++      23 | jest.spyOn(Phrases, 'getNthPhraseNotAchieved').mockImplementation(mockGetNthPhraseNotAchieved);
++
++      at src/__tests__/activitySwitching.test.tsx:20:51```
+
+# 2024-09-19 12:36:14.986887
++Now I'm getting these errors: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/__tests__/activitySwitching.test.tsx",
++	"owner": "typescript",
++	"code": "2552",
++	"severity": 8,
++	"message": "Cannot find name 'mockedAchievementUtils'. Did you mean 'achievementUtils'?",
++	"source": "ts",
++	"startLineNumber": 29,
++	"startColumn": 29,
++	"endLineNumber": 29,
++	"endColumn": 51
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/__tests__/activitySwitching.test.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'achievementUtils' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 5,
++	"startColumn": 1,
++	"endLineNumber": 5,
++	"endColumn": 63,
++	"tags": [
++		1
++	]
++}]```
+
+# 2024-09-19 13:04:16.751615
++/ask Ok, the tests seem to work now, but I the test is failing. ```(node:1059137) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
++(Use `node --trace-warnings ...` to show where the warning was created)
++ FAIL  src/__tests__/activitySwitching.test.tsx
++  ● Console
++
++    console.log
++      Jest setup complete
++
++      at jest.setup.ts:7:9
++
++  ● Activity Switching › should switch to GAME mode when tutorial is completed
++
++    expect(received).toBe(expected) // Object.is equality
++
++    Expected: "2"
++    Received: "1"
++
++      63 |
++      64 |         const { getByTestId } = render(<TestComponent />);
++    > 65 |         expect(getByTestId('current-activity').textContent).toBe(ActivityType.GAME.toString());
++         |                                                             ^
++      66 |     });
++      67 |
++      68 |     it('should switch back to TUTORIAL mode when game level is completed', () => {
++
++      at Object.<anonymous> (src/__tests__/activitySwitching.test.tsx:65:61)```. Can you describe how the test is supposed to work and what I should expect with being able to test the state change in React, in this case?
+
+# 2024-09-19 14:13:28.511010
++/ask I modified your code suggestion to look like the other functions in the file: ```    it('should switch to GAME mode when tutorial is completed', async () => {
++        mockGetNextTutorialAchievement.mockReturnValue(null);
++
++        let getByTestId: any;
++        act(() => {
++            ({ getByTestId } = render(<TestComponent />));
++        });
++
++        await waitFor(() => {
++            expect(getByTestId('current-activity').textContent).toBe(ActivityType.GAME.toString());
++        });
++    });```. I don't know why you wanted to flip it back to the old `(getNextTutorialAchievement as jest.Mock)`, which hasn't worked the many times we tried it. I also updated the `useActivvityMediator.ts` so that it actually transitioned to `GAME` after it reaches the end of achievements, but I don't see where the achievement level is getting set. How do we know it reached the last one?
+
+# 2024-09-19 17:04:58.340615
++/ask Is there a way to mark a test to be skipped? The last test is testing something that isn't and shouldn't be happening, but something similar should. I would like to keep the test, so that I can improve it, but I don't want it to run and I kind of want to to show as skipped, so that I come back and fix it.
+
+# 2024-09-20 09:23:46.333113
++/exit

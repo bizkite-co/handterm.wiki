@@ -1,0 +1,1026 @@
+
+# 2024-09-20 09:31:24.693980
++I have upgraded my Yarn and I want to ask you about these results. This is what I get when I run `yarn`: ```$ yarn
++➤ YN0000: · Yarn 4.5.0
++➤ YN0000: ┌ Resolution step
++➤ YN0000: └ Completed in 0s 237ms
++➤ YN0000: ┌ Post-resolution validation
++➤ YN0060: │ @testing-library/dom is listed by your project with version 9.3.4 (p93c2e), which doesn't satisfy what @testing-library/react requests (^10.0.0).
++➤ YN0060: │ typescript is listed by your project with version 5.5.4 (pbdb58), which doesn't satisfy what typedoc and other dependencies request (~4.6.0 || ~4.7.0 || ~4.8.0 || ~4.9.0 || ~5.0.0 || ~5.1.0 || ~5.2.0 || ~5.3.0 || ~5.4.0).
++➤ YN0002: │ handterm@workspace:. doesn't provide monaco-editor (pe921d), requested by @monaco-editor/react and other dependencies.
++➤ YN0002: │ handterm@workspace:. doesn't provide prettier (pffe1c), requested by prettier-plugin-tailwind.
++➤ YN0002: │ handterm@workspace:. doesn't provide tailwindcss (p3f962), requested by prettier-plugin-tailwind.
++➤ YN0086: │ Some peer dependencies are incorrectly met by your project; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
++➤ YN0086: │ Some peer dependencies are incorrectly met by dependencies; run yarn explain peer-requirements for details.
++➤ YN0000: └ Completed
++➤ YN0000: ┌ Fetch step
++➤ YN0000: └ Completed in 0s 855ms
++➤ YN0000: ┌ Link step
++➤ YN0000: └ Completed in 0s 302ms
++➤ YN0000: · Done with warnings in 1s 605ms```, and when I try to deploy to GitHub and the GitHub Action runs, I get this: ```Run yarn
++  yarn
++  shell: /usr/bin/bash -e {0}
++error This project's package.json defines "packageManager": "yarn@4.5.0". However the current global version of Yarn is 1.22.22.
++
++Presence of the "packageManager" field indicates that the project is meant to be used with Corepack, a tool included by default with all official Node.js distributions starting from 16.9 and 14.19.
++Corepack must currently be enabled by running corepack enable in your terminal. For more information, check out https://yarnpkg.com/corepack.
++Error: Process completed with exit code 1.```
+
+# 2024-09-20 09:39:20.081561
++Why move TypeScript back from `^5.5.2` to `~5.4.0`? Is there a problem with `5.5.2`? Or is `5.4.0` the latest LTS?
+
+# 2024-09-20 09:55:07.239305
++/add .github/workflows/deploy.yml
+
+# 2024-09-21 09:27:30.435984
++/ls
+
+# 2024-09-21 09:35:13.068280
++/ask I am seeing two versions of my files when I run `yarn dev` and hit F5 in VS Code. I set the browser to open in Incognito, even, but it still errors on a very old version of `XtermAdapter.tsx`, and I can see two version of the file with the same path to the file. I want to prevent that, if possible.
+
+# 2024-09-21 10:19:38.437730
++/ask cleang the `dist/*` and restarting the terminal sesssion seemed to have resolved the problem. The issue seems to be some compiled version of the code. I have a small component `Chord.tsx` that looks like this: ```export interface ChordProps {
++    displayChar: string;
++}
++
++import React from 'react';
++import { allChords } from "../allChords";
++
++export const Chord: React.FC<ChordProps> = ({ displayChar }) => {
++    let foundChord = Array.from(allChords).find(x => {
++        return x.key.replace('&#x2581;', ' ') === displayChar;
++    });
++
++    if (!foundChord) {
++        foundChord = Array.from(allChords).find(x => x.key === displayChar);
++    }
++
++    const foundChar = foundChord?.alias || foundChord?.key;
++
++    return (
++        <div className="chord-image-holder" id="chord-image-holder" data-source="ErrorDisplay.tsx">
++            <div className="col-sm-2 row generated next" id="chord2">
++                <span id="char15" className="char">{foundChar}</span>
++                <img loading="lazy" alt="2" src={`${import.meta.env.BASE_URL}images/svgs/${foundChord?.chordCode}.svg`} width="75" className="hand"></img>
++            </div>
++        </div>
++    );
++};
++```, and it generates another file of the same name in the browser that looks like this: ```import {createHotContext as __vite__createHotContext} from "/@vite/client";
++import.meta.hot = __vite__createHotContext("/src/components/Chord.tsx");
++import.meta.env = {
++    "BASE_URL": "/",
++    "DEV": true,
++    "MODE": "development",
++    "PROD": false,
++    "SSR": false,
++    "VITE_API_URL": "https://qpjaecl1c1.execute-api.us-east-1.amazonaws.com"
++};
++import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=4dd5ccda";
++const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
++import RefreshRuntime from "/@react-refresh";
++const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
++let prevRefreshReg;
++let prevRefreshSig;
++if (import.meta.hot && !inWebWorker) {
++    if (!window.__vite_plugin_react_preamble_installed__) {
++        throw new Error("@vitejs/plugin-react can't detect preamble. Something is wrong. See https://github.com/vitejs/vite-plugin-react/pull/11#discussion_r430879201");
++    }
++    prevRefreshReg = window.$RefreshReg$;
++    prevRefreshSig = window.$RefreshSig$;
++    window.$RefreshReg$ = (type, id) => {
++        RefreshRuntime.register(type, "/home/mstouffer/repos/handterm-proj/handterm/src/components/Chord.tsx " + id);
++    }
++    ;
++    window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
++}
++import {allChords} from "/src/allChords.ts";
++export const Chord = ({displayChar}) => {
++    let foundChord = Array.from(allChords).find( (x) => {
++        return x.key.replace("&#x2581;", " ") === displayChar;
++    }
++    );
++    if (!foundChord) {
++        foundChord = Array.from(allChords).find( (x) => x.key === displayChar);
++    }
++    const foundChar = foundChord?.alias || foundChord?.key;
++    return /* @__PURE__ */
++    jsxDEV("div", {
++        className: "chord-image-holder",
++        id: "chord-image-holder",
++        "data-source": "ErrorDisplay.tsx",
++        children: /* @__PURE__ */
++        jsxDEV("div", {
++            className: "col-sm-2 row generated next",
++            id: "chord2",
++            children: [/* @__PURE__ */
++            jsxDEV("span", {
++                id: "char15",
++                className: "char",
++                children: foundChar
++            }, void 0, false, {
++                fileName: "/home/mstouffer/repos/handterm-proj/handterm/src/components/Chord.tsx",
++                lineNumber: 22,
++                columnNumber: 17
++            }, this), /* @__PURE__ */
++            jsxDEV("img", {
++                loading: "lazy",
++                alt: "2",
++                src: `${import.meta.env.BASE_URL}images/svgs/${foundChord?.chordCode}.svg`,
++                width: "75",
++                className: "hand"
++            }, void 0, false, {
++                fileName: "/home/mstouffer/repos/handterm-proj/handterm/src/components/Chord.tsx",
++                lineNumber: 23,
++                columnNumber: 17
++            }, this)]
++        }, void 0, true, {
++            fileName: "/home/mstouffer/repos/handterm-proj/handterm/src/components/Chord.tsx",
++            lineNumber: 21,
++            columnNumber: 13
++        }, this)
++    }, void 0, false, {
++        fileName: "/home/mstouffer/repos/handterm-proj/handterm/src/components/Chord.tsx",
++        lineNumber: 20,
++        columnNumber: 5
++    }, this);
++}
++;
++_c = Chord;
++var _c;
++$RefreshReg$(_c, "Chord");
++if (import.meta.hot && !inWebWorker) {
++    window.$RefreshReg$ = prevRefreshReg;
++    window.$RefreshSig$ = prevRefreshSig;
++}
++if (import.meta.hot && !inWebWorker) {
++    RefreshRuntime.__hmr_import(import.meta.url).then( (currentExports) => {
++        RefreshRuntime.registerExportsForReactRefresh("/home/mstouffer/repos/handterm-proj/handterm/src/components/Chord.tsx", currentExports);
++        import.meta.hot.accept( (nextExports) => {
++            if (!nextExports)
++                return;
++            const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate(currentExports, nextExports);
++            if (invalidateMessage)
++                import.meta.hot.invalidate(invalidateMessage);
++        }
++        );
++    }
++    );
++}
++
++//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJtYXBw...```
+
+# 2024-09-21 10:23:24.012921
++/add src/hooks/useActivityMediator.ts
+
+# 2024-09-21 13:30:59.633147
++/ask I am using `useActivityMediator.ts` to manage the several activity types that a user might be in in the `HandTerm` TUI app. I have implemented the `GAME` and `TUTORIAL` activities, but not the `EDIT` and `NORMAL` activities. I would like to provide a way to switch to the `NORMAL` activity. Should I just create a function called `switchToNomal` and publish that, or are there other considerations I should take into account regarding the proper way to implement such a mediator in React?
+
+# 2024-09-21 14:00:48.157829
++/add src/App.tsx 
+
+# 2024-09-21 14:04:19.266035
++/ls
+
+# 2024-09-21 14:05:07.816906
++/exit
+
+# 2024-09-21 14:36:33.135844
++I'm not sure I understand how the `useActivityMediator` declaration in `App.tsx` is supposed to be working, currently. The way I want it to work is that a new user with no achievements would be kicked into `TUTORIAL` mode, until they have unlocked all the tutorial achievements. The `localStorage.getItem('achievements')` returns a `string[]` of tutorial achievement keys. If there are achievements in the `Achievements:AchievementType[]` with `key` properties that are not listed in the `localStorage.getItem('achievements')`, then the user will be put into `TUTORIAL` mode and presented with the next unlocked achievement. Most of that is already working. We recently made some changes, in order to get the `activityMediator` to flip back and forth properly from `GAME` to `TUTORIAL` and back. Those changes have broken the initiation of `TUTORIAL` mode whenever there are unlocked achievements. I think that probably has to be checked and compared in the `App.tsx`. I think we have to use `achievementUtils` to check for any unlocked achievement, and I think we have to do it somewhere in the `App.tsx`.
+
+# 2024-09-21 17:30:50.124437
++I think I mis-described what I wanted. I don't need the comparison between the `Achievements` complete list and the unlocked achievements to be in the `App.tsx`. In fact, the `getNextTutorialAchievment` seems to already do a satisfactory comparison: ```export const getNextTutorialAchievement = ():Achievement | null => {
++    const unlockedAchievements = loadTutorialAchievements() || [];
++    const nextAchievement = Achievements
++        .find(a => !unlockedAchievements.some(ua => ua === a.phrase.join('')));
++    return nextAchievement || null;
++}```. I think that if that returns `null`, then there are no remaining not-unlocked achievements to be achieved. 
+
+# 2024-09-21 17:53:22.035363
++Ok, did that but like this: ```  // Set the initial activity type based on the initial achievement                          
++  useEffect(() => {
++    activityMediator.setCurrentActivity(initialActivityType);
++    console.log("CurrentActivity:", ActivityType[activityMediator.currentActivity]);
++  }, [activityMediator, initialActivityType]);```, which seems to work, but now it keeps saying `CurrentActivity: TUTORIAL` but the `HandTerm` does not render the `TutorialManager`.
+
+# 2024-09-21 17:59:21.793832
++Ok, I think the problem might be in this extra layer, which we added so that we could use a hook with the `HandTerm` class component: ```const HandTermWrapper = React.forwardRef<IHandTermMethods, IHandTermProps>((props, ref) => {
++  const commandHistoryHook = useCommandHistory(loadCommandHistory());
++  const activityMediator = useActivityMediator(getNextTutorialAchievement() || { phrase: [], prompt: '', unlocked: false });
++
++  const handleCommandExecuted = useCallback((command: string, args: string[], switches: Record<string, boolean | string>) => {
++    activityMediator.handleCommand(command, args, switches);
++  }, [activityMediator]);
++
++  const handleActivityChange = useCallback((newActivityType: ActivityType) => {
++    if (newActivityType === ActivityType.GAME) {
++      const nextPhrase = Phrases.getNthPhraseNotAchieved(0); // Get the first unachieved phrase
++      activityMediator.setNextAchievement({
++        phrase: [nextPhrase.value],
++        prompt: nextPhrase.key,
++        unlocked: false
++      });
++    }
++  }, [activityMediator]);
++
++  useEffect(() => {
++    // Only call handleActivityChange if the activity has actually changed
++    if (activityMediator.currentActivity !== prevActivity.current) {
++      handleActivityChange(activityMediator.currentActivity);
++      prevActivity.current = activityMediator.currentActivity;
++    }
++  }, [activityMediator.currentActivity, handleActivityChange]);
++
++  // Add this line near the top of the component, with other useRef declarations
++  const prevActivity = useRef(activityMediator.currentActivity);
++
++  return (
++    <HandTerm
++      ref={ref as React.Ref<HandTerm>}
++      {...props}
++      commandHistoryHook={commandHistoryHook}
++      onCommandExecuted={handleCommandExecuted}
++      onActivityChange={handleActivityChange}
++      activityMediator={activityMediator}
++    />
++  );
++});```. If I return the `HandTerm` like this: ```    <HandTerm
++      ref={ref as React.Ref<HandTerm>}
++      {...props}
++      commandHistoryHook={commandHistoryHook}
++      onCommandExecuted={handleCommandExecuted}
++      onActivityChange={handleActivityChange}
++    />```, without the separate `activityMediator` prop override, then it works. We seem to be handling activity changes in a couple different places, the `App.tsx` and the `HandTermWrapper`. Maybe I should have suggested that we handle `TUTORIAL` initialization in the `HandTermWrapper`?
+
+# 2024-09-21 18:04:33.880403
++I don't understand. Are you saying we should move `HandleActivityChange` up to `App.tsx`? What about `handleCommandExecuted`? Can you implement the /code
+
+# 2024-09-21 18:21:57.879199
++/code go ahead and apply those changes.
+
+# 2024-09-21 18:44:25.200332
++You created a new file `src/HandTermWrapper.tsx`, but it has a lot of errors ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2305",
++	"severity": 8,
++	"message": "Module '\"./game/types/ActionTypes\"' has no exported member 'ActivityType'.",
++	"source": "ts",
++	"startLineNumber": 6,
++	"startColumn": 10,
++	"endLineNumber": 6,
++	"endColumn": 22
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2345",
++	"severity": 8,
++	"message": "Argument of type '{ commandHistory: string[]; commandHistoryIndex: number; commandHistoryFilter: string | null; setCommandHistoryIndex: React.Dispatch<React.SetStateAction<number>>; setCommandHistoryFilter: React.Dispatch<...>; addToCommandHistory: (command: string) => void; getCommandResponseHistory: () => string[]; }' is not assignable to parameter of type 'string[]'.\n  Type '{ commandHistory: string[]; commandHistoryIndex: number; commandHistoryFilter: string | null; setCommandHistoryIndex: Dispatch<SetStateAction<number>>; setCommandHistoryFilter: Dispatch<...>; addToCommandHistory: (command: string) => void; getCommandResponseHistory: () => string[]; }' is missing the following properties from type 'string[]': length, pop, push, concat, and 29 more.",
++	"source": "ts",
++	"startLineNumber": 9,
++	"startColumn": 48,
++	"endLineNumber": 9,
++	"endColumn": 72
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2345",
++	"severity": 8,
++	"message": "Argument of type '{ currentActivity: ActivityType; setCurrentActivity: React.Dispatch<React.SetStateAction<ActivityType>>; isInGameMode: boolean; isInTutorial: boolean; ... 12 more ...; switchToNormal: () => void; }' is not assignable to parameter of type 'Achievement'.\n  Type '{ currentActivity: ActivityType; setCurrentActivity: Dispatch<SetStateAction<ActivityType>>; isInGameMode: boolean; isInTutorial: boolean; ... 12 more ...; switchToNormal: () => void; }' is missing the following properties from type 'Achievement': phrase, prompt, unlocked",
++	"source": "ts",
++	"startLineNumber": 10,
++	"startColumn": 48,
++	"endLineNumber": 10,
++	"endColumn": 70
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2749",
++	"severity": 8,
++	"message": "'HandTerm' refers to a value, but is being used as a type here. Did you mean 'typeof HandTerm'?",
++	"source": "ts",
++	"startLineNumber": 28,
++	"startColumn": 29,
++	"endLineNumber": 28,
++	"endColumn": 37
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'useRef' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 1,
++	"startColumn": 41,
++	"endLineNumber": 1,
++	"endColumn": 47,
++	"tags": [
++		1
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'getNextTutorialAchievement' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 5,
++	"startColumn": 1,
++	"endLineNumber": 5,
++	"endColumn": 71,
++	"tags": [
++		1
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'handleCommandExecuted' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 12,
++	"startColumn": 9,
++	"endLineNumber": 12,
++	"endColumn": 30,
++	"tags": [
++		1
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'newActivityType' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 16,
++	"startColumn": 45,
++	"endLineNumber": 16,
++	"endColumn": 60,
++	"tags": [
++		1
++	]
++}]```, and there is still a `HandTermWrapper` in `HandTerm.tsx`
+
+# 2024-09-21 18:45:40.054199
++/code
+
+# 2024-09-21 18:46:00.596190
++/code please implement those changes and corrections.
+
+# 2024-09-21 18:51:03.144443
++/lint
+
+# 2024-09-21 19:13:19.181356
++/exit
+
+# 2024-09-21 20:25:16.634654
++/ls
+
+# 2024-09-21 20:25:31.423558
++/lint
+
+# 2024-09-21 20:32:52.538931
++/lint src/App.tsx
+
+# 2024-09-21 20:34:28.891542
++I'm getting these lint errors: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2552",
++	"severity": 8,
++	"message": "Cannot find name 'loadCommandHistory'. Did you mean 'useCommandHistory'?",
++	"source": "ts",
++	"startLineNumber": 21,
++	"startColumn": 48,
++	"endLineNumber": 21,
++	"endColumn": 66
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2451",
++	"severity": 8,
++	"message": "Cannot redeclare block-scoped variable 'initialAchievement'.",
++	"source": "ts",
++	"startLineNumber": 23,
++	"startColumn": 9,
++	"endLineNumber": 23,
++	"endColumn": 27
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2451",
++	"severity": 8,
++	"message": "Cannot redeclare block-scoped variable 'initialActivityType'.",
++	"source": "ts",
++	"startLineNumber": 24,
++	"startColumn": 9,
++	"endLineNumber": 24,
++	"endColumn": 28
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2451",
++	"severity": 8,
++	"message": "Cannot redeclare block-scoped variable 'activityMediator'.",
++	"source": "ts",
++	"startLineNumber": 28,
++	"startColumn": 9,
++	"endLineNumber": 28,
++	"endColumn": 25
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2451",
++	"severity": 8,
++	"message": "Cannot redeclare block-scoped variable 'initialAchievement'.",
++	"source": "ts",
++	"startLineNumber": 32,
++	"startColumn": 9,
++	"endLineNumber": 32,
++	"endColumn": 27
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2451",
++	"severity": 8,
++	"message": "Cannot redeclare block-scoped variable 'initialActivityType'.",
++	"source": "ts",
++	"startLineNumber": 33,
++	"startColumn": 9,
++	"endLineNumber": 33,
++	"endColumn": 28
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2451",
++	"severity": 8,
++	"message": "Cannot redeclare block-scoped variable 'activityMediator'.",
++	"source": "ts",
++	"startLineNumber": 36,
++	"startColumn": 9,
++	"endLineNumber": 36,
++	"endColumn": 25
++}]```
+
+# 2024-09-21 21:08:37.918199
++I am getting these errors: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2305",
++	"severity": 8,
++	"message": "Module '\"./utils/achievementUtils\"' has no exported member 'loadCommandHistory'.",
++	"source": "ts",
++	"startLineNumber": 10,
++	"startColumn": 64,
++	"endLineNumber": 10,
++	"endColumn": 82
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 0.",
++	"source": "ts",
++	"startLineNumber": 21,
++	"startColumn": 30,
++	"endLineNumber": 21,
++	"endColumn": 47,
++	"relatedInformation": [
++		{
++			"startLineNumber": 4,
++			"startColumn": 35,
++			"endLineNumber": 4,
++			"endColumn": 59,
++			"message": "An argument for 'initialHistory' was not provided.",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/hooks/useCommandHistory.ts"
++		}
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'loadCommandHistory' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 10,
++	"startColumn": 64,
++	"endLineNumber": 10,
++	"endColumn": 82,
++	"tags": [
++		1
++	]
++}]
+
+# 2024-09-21 21:14:56.478434
++I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 0.",
++	"source": "ts",
++	"startLineNumber": 9,
++	"startColumn": 30,
++	"endLineNumber": 9,
++	"endColumn": 47,
++	"relatedInformation": [
++		{
++			"startLineNumber": 4,
++			"startColumn": 35,
++			"endLineNumber": 4,
++			"endColumn": 59,
++			"message": "An argument for 'initialHistory' was not provided.",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/hooks/useCommandHistory.ts"
++		}
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'initialAchievement' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 10,
++	"startColumn": 54,
++	"endLineNumber": 10,
++	"endColumn": 72
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "1258",
++	"severity": 8,
++	"message": "A default export must be at the top level of a file or module declaration.",
++	"source": "ts",
++	"startLineNumber": 27,
++	"startColumn": 1,
++	"endLineNumber": 27,
++	"endColumn": 7
++}]
+
+# 2024-09-21 21:26:50.955788
++/add src/HandTermWrapper.tsx
+
+# 2024-09-21 21:29:25.109400
++/run rm HandTermWrapper.tsx
+
+# 2024-09-21 21:31:38.293524
++You seem to have confused `HandTermWrapper.tsx`, which we don't want, with the already existing `src/HandTermWrapper.tsx`. Please resolve these errors without creating a new erroneous file: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 0.",
++	"source": "ts",
++	"startLineNumber": 9,
++	"startColumn": 30,
++	"endLineNumber": 9,
++	"endColumn": 47,
++	"relatedInformation": [
++		{
++			"startLineNumber": 4,
++			"startColumn": 35,
++			"endLineNumber": 4,
++			"endColumn": 59,
++			"message": "An argument for 'initialHistory' was not provided.",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/hooks/useCommandHistory.ts"
++		}
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2339",
++	"severity": 8,
++	"message": "Property 'initialAchievement' does not exist on type 'IHandTermProps'.",
++	"source": "ts",
++	"startLineNumber": 10,
++	"startColumn": 54,
++	"endLineNumber": 10,
++	"endColumn": 72
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "1258",
++	"severity": 8,
++	"message": "A default export must be at the top level of a file or module declaration.",
++	"source": "ts",
++	"startLineNumber": 27,
++	"startColumn": 1,
++	"endLineNumber": 27,
++	"endColumn": 7
++}]
+
+# 2024-09-22 06:55:11.976150
++/ask You put this comment in `HandTermWrapper.tsx`: ```  // ... rest of the component logic```, but when you implemented the code, there is no component logic in the file. Was that intended?
+
+# 2024-09-22 06:57:13.580808
++/ask You put the comment in the file when you were suggesting how to rearrange decission logic in the conversation we had above. Do you not remember what you were doing?
+
+# 2024-09-22 06:58:55.378711
++/add src/HandTermWrapper.tsx
+
+# 2024-09-22 08:58:44.101772
++You already have access to the `HandTermWrapper.tsx` at `src/HandTermWrapper.tsx`. You were in the process of moving some code from `HandTermWrapper` to `App`, in the conversation above, but you dropped the ball and now don't seem to remember what you were doing. This is probably becase your changes caused linting errors, which created many subsequent changes. The original intent probably fell out of your context window. You were in the process of moving the `HandTermWrapper` code out of the bottom of the `HandTerm.tsx` file and into its own `HandTermWrapper.tsx` at `src/HandTermWrapper.tsx` and removing the `HandTermWrapper` code from the `HandTerm.tsx` file and updating the `App.tsx` to reflect that change.
+
+# 2024-09-22 09:05:51.108146
++I mispoke. The path the the `HandTerm.tsx` is here: `src/components/HandTerm.tsx`.
+
+# 2024-09-22 09:26:17.078386
++I would like to ignore the `tsconfig.json` linting error for now. You have made at least 80 attempts to fix it and you have not fixed it. I'd like to add some temporary ignore flag to that error, if possible, because it doesn't seem to prevent building or testing. I would rather focus on this: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type 'MutableRefObject<IHandTermMethods | undefined>' is not assignable to type 'RefObject<IHandTermMethods>'.\n  Types of property 'current' are incompatible.\n    Type 'IHandTermMethods | undefined' is not assignable to type 'IHandTermMethods | null'.\n      Type 'undefined' is not assignable to type 'IHandTermMethods | null'.",
++	"source": "ts",
++	"startLineNumber": 106,
++	"startColumn": 22,
++	"endLineNumber": 106,
++	"endColumn": 33,
++	"relatedInformation": [
++		{
++			"startLineNumber": 9,
++			"startColumn": 3,
++			"endLineNumber": 9,
++			"endColumn": 14,
++			"message": "The expected type comes from property 'handTermRef' which is declared here on type 'IntrinsicAttributes & CommandProviderProps'",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/commands/CommandProvider.tsx"
++		}
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2322",
++	"severity": 8,
++	"message": "Type 'MutableRefObject<IHandTermMethods | undefined>' is not assignable to type 'RefObject<IHandTermMethods> | ((instance: IHandTermMethods | null) => void) | null | undefined'.\n  Type 'MutableRefObject<IHandTermMethods | undefined>' is not assignable to type 'RefObject<IHandTermMethods>'.\n    Types of property 'current' are incompatible.\n      Type 'IHandTermMethods | undefined' is not assignable to type 'IHandTermMethods | null'.\n        Type 'undefined' is not assignable to type 'IHandTermMethods | null'.",
++	"source": "ts",
++	"startLineNumber": 114,
++	"startColumn": 11,
++	"endLineNumber": 114,
++	"endColumn": 14,
++	"relatedInformation": [
++		{
++			"startLineNumber": 1625,
++			"startColumn": 61,
++			"endLineNumber": 1625,
++			"endColumn": 64,
++			"message": "The expected type comes from property 'ref' which is declared here on type 'IntrinsicAttributes & Omit<IHandTermProps & RefAttributes<IHandTermMethods>, \"ref\"> & { ...; }'",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/node_modules/@types/react/index.d.ts"
++		}
++	]
++}]```
+
+# 2024-09-22 10:34:46.510179
++/ask With the new configuration that you've applied, when I ececute the `play` command, the `gameHandleRef.current` is null in this code block: ```    switch (command) {
++      case 'play':
++        setCurrentActivity(ActivityType.GAME);
++        if (gameHandleRef.current) {
++          gameHandleRef.current.startGame();
++        }
++        return true;
++      case 'tut':
++        if ('r' in switches) resetTutorial();
++        setCurrentActivity(ActivityType.TUTORIAL);
++        return true;
++      case 'edit':
++        setCurrentActivity(ActivityType.EDIT);
++        return true;
++
++      default:
++        // Don't default to NORMAL. 
++        return false;
++    }``` in `useActivityMediator.ts`. I think the command workflow is not fully connected, and I am not sure what you intended for how this should work between the `App`, the `HandTermWrapper`, and the `useActivityMediator`.
+
+# 2024-09-22 11:14:05.481233
++The `activityMediator` is instantiated in the `App` and then passed as a prop to `HandTermWrapper`, which then passes it down to `HandTerm`. I have removed the conditional rendering of the `Game` component. It always renders now and I think the visibility is handled within the `Game`.
+
+# 2024-09-22 11:18:23.972981
++I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "2554",
++	"severity": 8,
++	"message": "Expected 1 arguments, but got 2.",
++	"source": "ts",
++	"startLineNumber": 13,
++	"startColumn": 125,
++	"endLineNumber": 13,
++	"endColumn": 128
++}]```
+
+# 2024-09-22 11:19:59.241531
++I'm getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx",
++	"owner": "typescript",
++	"code": "2740",
++	"severity": 8,
++	"message": "Type '{ ref: RefObject<IGameHandle>; }' is missing the following properties from type 'IGameProps': canvasHeight, canvasWidth, isInGameMode, heroActionType, and 7 more.",
++	"source": "ts",
++	"startLineNumber": 1132,
++	"startColumn": 16,
++	"endLineNumber": 1132,
++	"endColumn": 20
++}]
+
+# 2024-09-22 11:22:18.074280
++I am getting this error: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/App.tsx",
++	"owner": "typescript",
++	"code": "2741",
++	"severity": 8,
++	"message": "Property 'gameHandleRef' is missing in type '{ ref: RefObject<IHandTermMethods>; auth: { isLoggedIn: boolean; setIsLoggedIn: Dispatch<SetStateAction<boolean>>; login: (username: string, password: string) => Promise<...>; ... 16 more ...; verify: (username: string, code: string) => Promise<...>; }; ... 5 more ...; onActivityChange: (newActivityType: ActivityTyp...' but required in type 'Omit<IHandTermProps & RefAttributes<IHandTermMethods>, \"ref\">'.",
++	"source": "ts",
++	"startLineNumber": 113,
++	"startColumn": 10,
++	"endLineNumber": 113,
++	"endColumn": 25,
++	"relatedInformation": [
++		{
++			"startLineNumber": 89,
++			"startColumn": 3,
++			"endLineNumber": 89,
++			"endColumn": 16,
++			"message": "'gameHandleRef' is declared here.",
++			"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/components/HandTerm.tsx"
++		}
++	]
++}]
+
+# 2024-09-22 11:27:59.569063
++You've created a totally mismatched code block in `App.tsx`. Do you know what you inteded to do there?
+
+# 2024-09-22 11:30:07.696122
++You created _two_ `const App = () => {` blocks in `App.tsx`. Do you read the file before editing it? I need you to read the file before editing it. Are you able to fix this or should I do it?
+
+# 2024-09-22 12:24:43.658894
++/ask You previous edits left a lot out, such as the entire `return` block in `App.tsx`, so I had to restore some previous code. I'm not sure what you intended, but I think we have to create a `gameHandleRef` in `App.tsx` and pass it to `HandTermWrapper`. Is that true? We want the `Game` component to be visible and gameplay to be started after the user enters the `play` command.
+
+# 2024-09-22 12:45:40.886323
++/ask What is the result of declaring by passing `null` in here: `const gameHandleRef = useRef<IGameHandle>(null);`? Shouldn't we be passing some values into the constructor? What are we doing when we pass null in? Also, do I have to pass this `gameHandleRef={props.gameHandleRef}` to the `<HandTerm>` when we are already passing this: `{...props}`?
+
+# 2024-09-22 13:11:15.691325
++/ask The `HandTermWrapper` is giving me these errors: ```[{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'useCommandHistory' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 4,
++	"startColumn": 1,
++	"endLineNumber": 4,
++	"endColumn": 63,
++	"tags": [
++		1
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'loadCommandHistory' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 9,
++	"startColumn": 1,
++	"endLineNumber": 9,
++	"endColumn": 59,
++	"tags": [
++		1
++	]
++},{
++	"resource": "/home/mstouffer/repos/handterm-proj/handterm/src/HandTermWrapper.tsx",
++	"owner": "typescript",
++	"code": "6133",
++	"severity": 4,
++	"message": "'handleCommandExecuted' is declared but its value is never read.",
++	"source": "ts",
++	"startLineNumber": 14,
++	"startColumn": 9,
++	"endLineNumber": 14,
++	"endColumn": 30,
++	"tags": [
++		1
++	]
++}]```. The `handleCommandExecuted` in `HandTermWrapper` is unused. I am also noticing this when I try to flip to `TUTORIAL`: ```CurrentActivity: NORMAL
++App.tsx:39 CurrentActivity: TUTORIAL
++2App.tsx:39 CurrentActivity: NORMAL```
+
+# 2024-09-22 19:17:24.479751
++/ask The `App.tsx` creates an `activityMediator` and passes it down to `HandTermWrapper`, but `HandTermWrapper` also creates an `activityMediator`. Is that something you forgot to cleanup? How should it be cleaned up. It seems like it might cause conflicts.
+
+# 2024-09-23 08:48:21.625575
++I am having some trouble tracing the cause of a change of state in the `activityMediator` in `src/App.tsx`. If I put a breakpoint in the `useEffect` that captures the change, the first item in the call stack is a line in the `ensureRootIsSheduled()` in `react-dom_client.js`, but I can't trace the cause back past that. How can I trace code back in React? 
+
+# 2024-09-23 10:56:21.694705
++My `launch.json` launches Edge in `InPrivate` mode. ```        {
++            "type": "msedge",
++            "request": "launch",
++            "name": "Launch Edge (WSL)",
++            "url": "http://localhost:5173",
++            "webRoot": "${workspaceFolder}",
++            "sourceMaps": true,
++            "resolveSourceMapLocations": [
++                "${workspaceFolder}/**",
++                "!**/node_modules/**"
++            ],
++            "sourceMapPathOverrides": {
++                "webpack:///./*": "${webRoot}/*",
++                "webpack:///*": "*",
++                "webpack:///src/*": "${webRoot}/src/*"
++            },
++            "runtimeArgs": [
++                "--preserve-symlinks",
++                "--inprivate"
++            ],
++            "env": {
++                "WSLENV": "REMOTE_DEBUGGING_PORT/w:${workspaceFolder}/w"
++            }
++        },```. Is there any way to have it install the React DevTools you recommended in the `InPrivate` edge when it launches it?
+
+# 2024-09-23 11:03:00.776023
++I am using your last suggestion, a regular browser with React DevTools. Now I would like to track down the above problem we were talking about where it resets the `activityMediator` back to `TUTORIAL` mode. How can I do that with React DevTools? Would I use the Profiler? Or the Components? Or something else?
+
+# 2024-09-23 14:41:54.174931
++I have been able to track it down a bit. I've added a `customSetCurrenActivity` to wrap the `setCurrentActivity` of the `useActivityMediator` and call it here: ```  // Set the initial activity type based on the initial achievement
++  useEffect(() => {
++    activityMediator.customSetCurrentActivity(initialActivityType);
++    console.log("App useEffect CurrentActivity:", ActivityType[activityMediator.currentActivity]);
++  }, [activityMediator, initialActivityType]);```. I can see that that `useEffect` sets it to `GAME` and then immediately sets it back to `TUTORIAL`, but I can't figure out why. How can I trace it back further?
+
+# 2024-09-23 15:51:42.329480
++Ok, I think I see the problem. In the `useActivityMediator.handleCommand` I have a switch statement that conditionally sets the `activityMediator.currentActivity` based on the command that the user enters, but in the `App.tsx` I set the `currentActivity` based on the `achievementUtils.getNextTutorialAchievement` which checks for any `Achievements` that are not listed as unlocked in `localStorage.getItem('achievements')`. I want a new user to be put into `TUTORIAL` mode until they unlock all the achievements, but I also want them to play a couple levels of the game after certain tutorial phrases that I have marked with a `tutorialGroup` property. Do you have any ideas about how I could balance those two requirements? Maybe `useActivityMediator.handleCommand` should call another function that can also be called from `App.tsx` and that function should compare the command state and the `localStorage.getItems('achievements')` state? 
+
+# 2024-09-23 16:16:56.741056
++Ok, but this `useEffect` in `App.tsx` is firing every time I type a character. I only want `activityMediator` to fire once on page load and on full commands entered, not every character. What am I doing wrong?
+
+# 2024-09-24 07:20:35.911844
++I would like to convert my `HandTerm.tsx` class component to a functional component, but it is too large to do the conversion in a single step. I have wrapped it with a `HandTermWrapper.tsx` so that it can work with hooks, but I think I have migrated the hook usage up to the parent `App.tsx`. The `HandTermWrapper.tsx` is very empty at this point. Would it be useful to move much of the code in `HandTerm.tsx` up to the `HandTermWrapper.tsx`? Would that even be possible, and what would that look like? Would that be a good way to reduce the size of `HandTerm.tsx` and make it more easily convertable?
+
+# 2024-09-24 10:04:00.286292
++In this block ```    const tutorialGroupPhrase = tutorialGroupPhrases.find(p => p.key === successPhrase.key);
++    if(tutorialGroupPhrase){
++      setTutorialGroupPhrases((prevValue) => {
++
++      })
++    }``` in `useActivityMediator`, if a `tutorialGroupPhrase` is found, I want to set it's `isCompleted` property to true. I don't know how to do that. It would be one item in a `PhraseType[]` called `tutorialGroupPhrases` in `useActivityMediator` state.
+
+# 2024-09-24 12:37:03.587445
++How do I determine if a variable is an array and I should get the first item, or if it's just a string?
+
+# 2024-09-24 12:37:29.575428
++I am in TypeScript.
+
+# 2024-09-24 13:37:19.440038
++In the `HandTerm.tsx`, I make a call to `useActivityMediator.handleCommandExecuted()` on this line: `const commandResponse = this.props.onCommandExecuted(parsedCommand, args, switches);`. This is what is being called: ```  const handleCommandExecuted = useCallback((command: string, _args: string[], switches: Record<string, boolean | string>): boolean => {
++    switch (command) {
++      case 'play':
++        determineActivityState(ActivityType.GAME);
++        return true;
++      case 'tut':
++        if ('r' in switches) {
++          resetTutorial();
++          // TODO: refresh HandTerm.
++        }
++        console.log('useActivityMediator.handleCommand switch: TUTORIAL')
++        determineActivityState(ActivityType.TUTORIAL);
++        return true;
++      case 'edit':
++        determineActivityState(ActivityType.EDIT);
++        return true;
++
++      default:
++        // Don't default to NORMAL. 
++        return false;
++    }
++  }, [setCurrentActivity, gameHandleRef]);```. If that code executes `resetTutorial()`, I need some way to refresh or reload `HandTerm`. I don't know if I need to do that from `App.tsx` or from `HandTermWrapper.tsx`, or if there is a way to do it from `HandTerm`.
+
+# 2024-09-24 13:51:48.331113
++How do I pass the `refreshHandTerm` through to be accepted by `IHandTermProps` and then be passed down to `useActivityMediator`? I am using the `HandTermWrapper` location for the refresh, rather than `App.tsx`.
+
+# 2024-09-25 08:19:18.992980
++I am getting this error in Edge browser: ```react.development.js:1622 
++ Uncaught TypeError: Cannot read properties of null (reading 'useState')
++    at useState (react.development.js:1622:21)
++    at useAuth (useAuth.ts:11:39)
++    at App (App.tsx:19:16)
++    at renderWithHooks (react-dom.development.js:15486:18)
++    at mountIndeterminateComponent (react-dom.development.js:20103:13)
++    at beginWork (react-dom.development.js:21626:16)
++    at HTMLUnknownElement.callCallback2 (react-dom.development.js:4164:14)
++    at Object.invokeGuardedCallbackDev (react-dom.development.js:4213:16)
++    at invokeGuardedCallback (react-dom.development.js:4277:31)
++    at beginWork$1 (react-dom.development.js:27490:7)```. I'm not sure what problem is causing that in `useAuth.ts`.
+
+# 2024-09-25 08:19:21.442254
++y
+
+# 2024-09-25 08:25:09.253686
++This is a Yarn project but `yarn list` says "Couldn't find script named 'list'". NPM returns this: ```$ npm ls react
++handterm@0.0.0 /home/mstouffer/repos/handterm-proj/handterm
++├─┬ @fortawesome/react-fontawesome@0.2.2
++│ └── react@18.3.1 deduped
++├─┬ @monaco-editor/react@4.6.0
++│ └── react@18.3.1 deduped
++├─┬ @testing-library/react@16.0.1
++│ └── react@18.3.1 deduped
++├─┬ react-dom@18.3.1
++│ └── react@18.3.1 deduped
++└── react@18.3.1```
++What does deduped mean?
+
+# 2024-09-25 08:26:31.808990
++/run yarn why react
+
+# 2024-09-25 08:26:34.189123
++y
+
+# 2024-09-25 11:28:47.623124
++In the `IHandTermProps`, a lot of it is taken up by the properties used in `useAuth` hook: ```export interface IHandTermProps {
++  // Define the interface for your HandexTerm logic
++  terminalWidth: number;
++  auth: {
++    login: (username: string, password: string) => Promise<MyResponse<unknown>>;
++    logout: () => void;
++    isLoggedIn: boolean;
++    setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
++    signUp: (
++      username: string,
++      password: string,
++      email: string,
++      callback: (error: unknown, result: unknown) => void
++    ) => void;
++    verify: (username: string, code: string, callback: (error: unknown, result: unknown) => void) => void;
++    getUser: () => Promise<MyResponse<unknown>>;
++    setUser: (profile: string) => void;
++    saveLog: (key: string, content: string, extension: string) => Promise<MyResponse<unknown>>;
++    getLog: (key: string, limit?: number) => Promise<MyResponse<unknown>>;
++    changePassword: (
++      oldPassword: string,
++      newPassword: string,
++      callback: (error: unknown, result: unknown) => void
++    ) => void;
++    getFile: (key: string, extension: string) => Promise<MyResponse<unknown>>;
++    putFile: (key: string, content: string, extension: string) => Promise<MyResponse<unknown>>;
++    listLog: () => Promise<MyResponse<unknown>>;
++    getExpiresAt: () => string | null;
++    refreshTokenIfNeeded: () => Promise<MyResponse<unknown>>;
++    initiateGitHubAuth: () => void;
++    listRecentRepos: () => Promise<MyResponse<unknown>>;
++    getRepoTree: (repo: string, path?: string) => Promise<MyResponse<unknown>>;
++    // Add other properties returned by useAuth here
++  };
++  commandHistoryHook: ReturnType<typeof useCommandHistory>;
++  onOutputUpdate: (output: React.ReactNode) => void;
++  onCommandExecuted: (command: string, args: string[], switches: Record<string, boolean | string>) => void;
++  onActivityChange: (newActivityType: ActivityType) => void;
++  refreshHandTerm: () => void;
++  activityMediator: ReturnType<typeof useActivityMediator>;
++  gameHandleRef: React.RefObject<IGameHandle>;
++}```. How can I abstract that out to an interface?
+
+# 2024-09-25 11:31:20.144687
++Yes, but how do I use the `IAuthProps` in the `useAuth.ts`?
+
+# 2024-09-25 13:46:54.114165
++Is there a way to clear `localStorage` from the `launch.json` when launching Chrome?
+
+# 2024-09-25 14:01:56.207466
++I put a script here in the project `scripts/clearLocalStorage.js`, but I get an error. Can I use `--load-extension=` to load React Dev Tools if I start the browser with `--incognito` and `--new-window`?
+
+# 2024-09-26 20:14:04.871198
++/exit
+
+# 2024-09-26 20:28:28.777655
++I have a VS Code worspace with these files: ``` { "folders": [ { "path": "handterm" }, { "path": "handterm-cdk" }, { "path": "handterm-wiki" }, { "path": "../aider" } ], "settings": { "yaml.schemas": { "file:///c%3A/Users/xgenx/.vscode/extensions/atlassian.atlascode-2.9.1/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml", "https://json.schemastore.org/github-workflow.json": "file:///c%3A/Users/xgenx/source/repos/handex-react/.github/workflows/deploy.yml" } } }```. I have a debug `launch.json` in `handterm/.vscode/launch.json`, but VS Code debugger doesn't recognize it. Should I move the file to `.vscode/lauch.json`, or would that even work? Is there a way to tell VS Code about the existing `launch.json`? Also, what do the `yaml.schemas` do? I think they paths are stale because I'm in WSL now.
+
+# 2024-09-26 20:28:32.438990
++n
+
+# 2024-09-26 21:03:31.060386
++/exit
+
+# 2024-09-26 21:18:29.684357
++You have helped me move some code from React class component `HandTerm.tsx` to a functional component `HandTermWrapper.tsx`. In the `HandTerm.tsx` I am still doing stuff like this: ```  private handleAchievement = (prevProps: Readonly<IHandTermProps>) => {
++    const { activityMediator } = this.props;
++    // If Game mode changed OR achievement changed
++    if (
++      (activityMediator.isInGameMode && !prevProps.activityMediator.isInGameMode) ||
++      (activityMediator.isInGameMode && activityMediator.achievement !== prevProps.activityMediator.achievement)
++    ) {
++      if (activityMediator.achievement.phrase.length > 0) {
++        const _phrase = activityMediator.achievement.phrase;
++        this.setState({
++          phraseValue: Array.isArray(_phrase) ? _phrase.join('') : _phrase,
++          phraseName: activityMediator.achievement.prompt
++        });
++      }
++    }
++  }```, which I call from `componentDidUpdate`. I am wondering if it might be a good idea to move the whole phrase-handler code up to a hook that could be called from the `HandTermWrapper` and then passed in the props to the `HandTerm`? I don't know if that would complicate things or simplify things. There is a `Phrase.ts` and a `Phrases.ts` that could probably be combined and might work better with a hook.
+
+# 2024-09-26 21:18:35.561203
++y
+
+# 2024-09-26 21:51:33.057924
++Will that allow me to move phrase-handling code incrementally up the the `HandTermWrapper`? What if I need to handle some effect of the game or commands being typed in and I need to call something that affects the `currentPhrase` from the `HandTerm`? Right now I have implemented your code and I am getting this error: ```Parameter 'activityMediator' implicitly has an 'any' type.ts(7006)```.
+
+# 2024-09-26 21:52:13.325377
++y
