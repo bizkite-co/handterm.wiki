@@ -1,0 +1,75 @@
+Commit,Test Name,Result,Duration
+c55fc50,setupBrowserWindow › should expose a simple function,passed,1.961
+c55fc50,Complete Command › should mark tutorials as completed and navigate home,passed,27.924
+c55fc50,Edit Command › should navigate to edit activity with default file,failed,20.251
+c55fc50,Edit Command › should navigate to edit activity with specific file,failed,20.817
+c55fc50,Edit Command › should show error for invalid command,failed,25.836
+c55fc50,GitHub Command Navigation › should initialize with correct activity state,failed,16.379
+c55fc50,GitHub Command Navigation › should handle GitHub command execution,failed,24.769
+c55fc50,GitHub Command Navigation › should handle credential errors gracefully,failed,23.923
+c55fc50,Monaco Editor Tree View › should load tree view from localStorage,failed,19.495
+c55fc50,Monaco Editor Tree View › should update tree view when localStorage changes,failed,15.28
+c55fc50,Monaco Editor Tree View › should support keyboard navigation,failed,14.184
+c55fc50,EditorPage › initializes with correct state,failed,30.203
+c55fc50,EditorPage › can set and get content,failed,30.176
+c55fc50,EditorPage › cursor movement works,failed,30.789
+c55fc50,EditorPage › vim mode transitions work,failed,28.081
+c55fc50,EditorPage › handles :q! command,failed,28.312
+c55fc50,TerminalPage › should be able to type and execute commands,passed,23.057
+c55fc50,TerminalPage › should be able to get terminal output,passed,24.771
+c55fc50,TerminalPage › should be able to wait for prompt,passed,22.418
+c55fc50,TerminalPage › should have prompt only,passed,15.311
+c55fc50,TerminalPage › should handle activity transitions,passed,18.943
+c55fc50,TerminalPage › should handle localStorage operations,passed,28.225
+c55fc50,TerminalPage › should execute commands and verify UI updates,passed,22.876
+c55fc50,TerminalPage › should have correct terminal content after completing tutorials,passed,21.767
+c55fc50,TerminalPage › should maintain single prompt after page refresh,failed,34.599
+c55fc50,should expose wrapper functions,failed,1.323
+c55fc50,Login persistence › should maintain login state across page refresh,failed,31.986
+c55fc50,Signal Initialization › should correctly initialize and use tutorialSignal,failed,1.996
+c55fc50,Activity State Signal › can create activity state signal,passed,12.114
+c55fc50,Activity State Signal › can update activity state,passed,24.257
+c55fc50,edit command with AWS integration › should create new _index.md when it does not exist,failed,31.517
+c55fc50,edit command with AWS integration › should edit existing _index.md,failed,30.874
+c55fc50,edit command with AWS integration › should handle server error,failed,30.971
+c55fc50,Edit Content Display › setActivity function updates activity state,failed,15.334
+c55fc50,Edit Content Display › transitions to edit mode and displays content,failed,31.569
+c55fc50,Edit Content Display › shows error for non-existent file,failed,11.897
+c55fc50,Legacy Edit Content Storage › can store and retrieve edit content in localStorage,skipped,0.0
+c55fc50,Legacy Edit Content Storage › edit content persists between evaluate calls,skipped,0.0
+c55fc50,Legacy Edit Content Storage › can update existing edit content,skipped,0.0
+c55fc50,Edit Content Vim Navigation › initializes Vim mode correctly,failed,11.748
+c55fc50,Edit Content Vim Navigation › moves cursor left with h key,failed,13.227
+c55fc50,LocalStorage Presence › can write and read localStorage in one step,passed,6.713
+c55fc50,LocalStorage Presence › localStorage persists between evaluate calls,passed,10.246
+c55fc50,Setup Validation › Basic Page Loading and Element Presence › Page loads successfully,passed,0.016
+c55fc50,Setup Validation › Basic Page Loading and Element Presence › #handterm-wrapper element is present,failed,0.372
+c55fc50,Setup Validation › Window Extensions › window.completedTutorialsSignal is defined,failed,0.896
+c55fc50,Setup Validation › LocalStorage Consistency › localStorage is consistent between test and app context,passed,0.237
+c55fc50,Signal Initialization › should initialize activity signal,failed,18.532
+c55fc50,Signal Initialization › should handle multiple signal initializations,passed,20.413
+c55fc50,Signal Presence › can add and call a function on window in one step,passed,15.315
+c55fc50,Signal Presence › can create and use a simple signal,passed,14.882
+c55fc50,Signal Setup › can create a simple signal,passed,15.959
+c55fc50,Signal Setup › can read from localStorage,passed,13.186
+c55fc50,Signal Setup › can notify subscribers,passed,12.996
+c55fc50,Signal Storage Interaction › signal can read from localStorage,passed,12.811
+c55fc50,Signal Storage Interaction › signal can read pre-existing localStorage value,passed,7.876
+c55fc50,Signal Storage Interaction › can check for existence in a Set-based signal,passed,15.647
+c55fc50,Signal Value › completedTutorialsSignal.value is a Set,failed,15.747
+c55fc50,Signal Value › completedTutorialsSignal.value is empty on initialization,failed,16.357
+c55fc50,Terminal Visibility › terminal element should be visible,passed,20.478
+c55fc50,Terminal Visibility › terminal element should have children,passed,15.333
+c55fc50,should complete fdsa tutorial,failed,31.399
+c55fc50,should complete jkl; tutorial,failed,31.407
+c55fc50,Tutorial Signal › Tutorial Progression › starts with empty tutorial state,passed,9.908
+c55fc50,Tutorial Signal › Tutorial Progression › completes enter tutorial,passed,13.503
+c55fc50,Tutorial Signal › Tutorial Progression › completes fdsa tutorial after enter,passed,12.689
+c55fc50,Tutorial Signal › Tutorial Progression › completes jkl; tutorial after fdsa,failed,12.049
+c55fc50,Tutorial Mode › tutorial progression › should start with `\r` tutorial,failed,15.611
+c55fc50,Tutorial Mode › tutorial progression › should complete fdsa tutorial,failed,19.639
+c55fc50,Tutorial Mode › tutorial progression › should complete jkl; tutorial,failed,18.667
+c55fc50,Tutorial Mode › tutorial progression › should transition to game mode,failed,16.515
+c55fc50,Tutorial Mode › tutorial progression › should complete game phrase and return to tutorial,failed,16.319
+c55fc50,Tutorial Mode › tutorial progression › test isTutorialCompleted,failed,10.569
+c55fc50,Tutorial Mode › test page.evaluate,passed,1.009

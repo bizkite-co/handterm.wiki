@@ -1,0 +1,44 @@
+Commit,Test Name,Result,Duration
+38ebbd3,Activity Switching > should have a placeholder test,passed,0.003
+38ebbd3,Basic test > should work,passed,0.002
+38ebbd3,createPersistentSignal > should initialize with the provided initial value,passed,0.009
+38ebbd3,createPersistentSignal > should update localStorage when the signal value changes,passed,0.009
+38ebbd3,createPersistentSignal > should load initial value from localStorage if it exists,passed,0.002
+38ebbd3,createPersistentSignal > should handle invalid JSON in localStorage gracefully,passed,0.002
+38ebbd3,createPersistentSignal > should call subscribers when the signal value changes,passed,0.004
+38ebbd3,useActivityMediator > should have initial state,passed,0.071
+38ebbd3,useActivityMediator > should handle command execution,passed,0.022
+38ebbd3,HandTermWrapper > should initialize activity state only once,failed,1.249
+38ebbd3,HandTermWrapper > should handle page load with stored activity,failed,1.087
+38ebbd3,HandTermWrapper > should render prompt in normal mode,failed,1.044
+38ebbd3,HandTermWrapper > should maintain single prompt after activity changes,failed,1.025
+38ebbd3,HandTermWrapper > should maintain single prompt after terminal reset,failed,1.023
+38ebbd3,Prompt > renders single prompt,failed,0.145
+38ebbd3,Prompt > maintains single prompt on prop updates,failed,0.047
+38ebbd3,useTerminal > should write prompt exactly once during initialization,passed,0.185
+38ebbd3,useTerminal > should handle Enter key press correctly,passed,0.089
+38ebbd3,useTerminal > should handle command execution sequence,passed,0.036
+38ebbd3,useTerminal > should maintain single XTerm prompt line,passed,0.021
+38ebbd3,useTerminal > should track all prompt writes during initialization and usage,passed,0.029
+38ebbd3,useTerminal > should maintain single prompt through complete lifecycle,failed,0.056
+38ebbd3,Edit Command > should handle edit command with default filename,failed,0.043
+38ebbd3,Edit Command > should handle edit command with specific filename,failed,0.006
+38ebbd3,Edit Command > should handle file not found,passed,0.003
+38ebbd3,Edit Command > should handle API errors,passed,0.002
+38ebbd3,Edit Command > should handle invalid command,passed,0.007
+38ebbd3,EditCommand Activity Switching > should set activity to EDIT when file is found and tutorials are complete,failed,0.054
+38ebbd3,useAWSAPI Hook > getFileContent > should successfully get file content,passed,0.081
+38ebbd3,useAWSAPI Hook > getFileContent > should handle errors,passed,0.008
+38ebbd3,useAWSAPI Hook > saveFileContent > should successfully save file content,passed,0.009
+38ebbd3,useAWSAPI Hook > saveFileContent > should handle errors,passed,0.005
+38ebbd3,useActivityMediator Hook > should initialize with default state,passed,0.116
+38ebbd3,useActivityMediator Hook > should skip tutorial when completed-tutorials exists in localStorage,passed,0.147
+38ebbd3,src/__tests__/utils/awsApiClient.test.ts,failed,0.0
+38ebbd3,LoginCommand > should initiate login process with username,passed,0.017
+38ebbd3,LoginCommand > should complete login process successfully,passed,0.006
+38ebbd3,LoginCommand > should handle login failure,passed,0.003
+38ebbd3,LoginCommand > should reject invalid command format,passed,0.002
+38ebbd3,Game Component > renders without canvas context errors,passed,0.373
+38ebbd3,Game Component > initializes canvas with correct dimensions,passed,0.067
+38ebbd3,Activity State Signal > should initialize with correct default state,passed,0.004
+38ebbd3,Activity State Signal > should update state correctly,passed,0.001

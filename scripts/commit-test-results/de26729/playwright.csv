@@ -1,0 +1,75 @@
+Commit,Test Name,Result,Duration
+de26729,setupBrowserWindow › should expose a simple function,passed,5.405
+de26729,Complete Command › should mark tutorials as completed and navigate home,failed,51.307
+de26729,Edit Command › should navigate to edit activity with default file,failed,45.639
+de26729,Edit Command › should navigate to edit activity with specific file,failed,43.944
+de26729,Edit Command › should show error for invalid command,failed,45.691
+de26729,GitHub Command Navigation › should initialize with correct activity state,failed,18.992
+de26729,GitHub Command Navigation › should handle GitHub command execution,failed,24.966
+de26729,GitHub Command Navigation › should handle credential errors gracefully,failed,46.586
+de26729,Monaco Editor Tree View › should load tree view from localStorage,failed,42.828
+de26729,Monaco Editor Tree View › should update tree view when localStorage changes,failed,29.04
+de26729,Monaco Editor Tree View › should support keyboard navigation,failed,24.773
+de26729,EditorPage › initializes with correct state,passed,31.664
+de26729,EditorPage › can set and get content,failed,33.225
+de26729,EditorPage › cursor movement works,passed,31.868
+de26729,EditorPage › vim mode transitions work,passed,31.452
+de26729,EditorPage › handles :q! command,failed,31.069
+de26729,TerminalPage › should be able to type and execute commands,passed,20.641
+de26729,TerminalPage › should be able to get terminal output,passed,17.226
+de26729,TerminalPage › should be able to wait for prompt,passed,17.48
+de26729,TerminalPage › should have prompt only,passed,17.211
+de26729,TerminalPage › should handle activity transitions,passed,17.34
+de26729,TerminalPage › should handle localStorage operations,passed,15.623
+de26729,TerminalPage › should execute commands and verify UI updates,passed,17.044
+de26729,TerminalPage › should have correct terminal content after completing tutorials,passed,20.06
+de26729,TerminalPage › should maintain single prompt after page refresh,failed,30.97
+de26729,should expose wrapper functions,failed,1.365
+de26729,Login persistence › should maintain login state across page refresh,failed,31.12
+de26729,Signal Initialization › should correctly initialize and use tutorialSignal,failed,2.313
+de26729,Activity State Signal › can create activity state signal,passed,8.457
+de26729,Activity State Signal › can update activity state,passed,8.071
+de26729,edit command with AWS integration › should create new _index.md when it does not exist,failed,14.32
+de26729,edit command with AWS integration › should edit existing _index.md,failed,14.288
+de26729,edit command with AWS integration › should handle server error,failed,13.678
+de26729,Edit Content Display › setActivity function updates activity state,failed,11.65
+de26729,Edit Content Display › transitions to edit mode and displays content,failed,31.455
+de26729,Edit Content Display › shows error for non-existent file,failed,17.81
+de26729,Legacy Edit Content Storage › can store and retrieve edit content in localStorage,skipped,0.0
+de26729,Legacy Edit Content Storage › edit content persists between evaluate calls,skipped,0.0
+de26729,Legacy Edit Content Storage › can update existing edit content,skipped,0.0
+de26729,Edit Content Vim Navigation › initializes Vim mode correctly,failed,11.683
+de26729,Edit Content Vim Navigation › moves cursor left with h key,failed,11.461
+de26729,LocalStorage Presence › can write and read localStorage in one step,passed,8.88
+de26729,LocalStorage Presence › localStorage persists between evaluate calls,passed,8.39
+de26729,Setup Validation › Basic Page Loading and Element Presence › Page loads successfully,passed,0.044
+de26729,Setup Validation › Basic Page Loading and Element Presence › #handterm-wrapper element is present,failed,0.357
+de26729,Setup Validation › Window Extensions › window.completedTutorialsSignal is defined,failed,1.11
+de26729,Setup Validation › LocalStorage Consistency › localStorage is consistent between test and app context,passed,0.239
+de26729,Signal Initialization › should initialize activity signal,passed,22.03
+de26729,Signal Initialization › should handle multiple signal initializations,passed,19.8
+de26729,Signal Presence › can add and call a function on window in one step,passed,13.657
+de26729,Signal Presence › can create and use a simple signal,passed,12.883
+de26729,Signal Setup › can create a simple signal,passed,8.275
+de26729,Signal Setup › can read from localStorage,passed,11.709
+de26729,Signal Setup › can notify subscribers,passed,11.96
+de26729,Signal Storage Interaction › signal can read from localStorage,passed,13.236
+de26729,Signal Storage Interaction › signal can read pre-existing localStorage value,passed,8.435
+de26729,Signal Storage Interaction › can check for existence in a Set-based signal,passed,9.429
+de26729,Signal Value › completedTutorialsSignal.value is a Set,failed,9.155
+de26729,Signal Value › completedTutorialsSignal.value is empty on initialization,failed,15.059
+de26729,Terminal Visibility › terminal element should be visible,failed,13.788
+de26729,Terminal Visibility › terminal element should have children,passed,15.308
+de26729,should complete fdsa tutorial,failed,31.966
+de26729,should complete jkl; tutorial,failed,31.782
+de26729,Tutorial Signal › Tutorial Progression › starts with empty tutorial state,passed,11.834
+de26729,Tutorial Signal › Tutorial Progression › completes enter tutorial,passed,8.93
+de26729,Tutorial Signal › Tutorial Progression › completes fdsa tutorial after enter,passed,9.492
+de26729,Tutorial Signal › Tutorial Progression › completes jkl; tutorial after fdsa,failed,9.915
+de26729,Tutorial Mode › tutorial progression › should start with `\r` tutorial,failed,23.252
+de26729,Tutorial Mode › tutorial progression › should complete fdsa tutorial,failed,18.581
+de26729,Tutorial Mode › tutorial progression › should complete jkl; tutorial,failed,19.563
+de26729,Tutorial Mode › tutorial progression › should transition to game mode,failed,26.584
+de26729,Tutorial Mode › tutorial progression › should complete game phrase and return to tutorial,failed,18.697
+de26729,Tutorial Mode › tutorial progression › test isTutorialCompleted,failed,17.698
+de26729,Tutorial Mode › test page.evaluate,passed,6.716

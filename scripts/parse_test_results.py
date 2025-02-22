@@ -22,7 +22,7 @@ class TestSuites(BaseModel):
 
 def parse_test_results():
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    results_dir = os.path.join(script_dir, '..', '..', 'handterm-wiki', 'scripts', 'commit-test-results')
+    results_dir = os.path.join(script_dir, 'commit-test-results')  # Adjusted path
     output_file = os.path.join(script_dir, 'test_results_summary.csv')
 
     with open(output_file, 'w', newline='') as csvfile:
@@ -43,7 +43,7 @@ def parse_test_results():
     print(f'Test results summary written to {output_file}')
 
 
-def process_xml_file(xml_path: str, commit: str, csv_writer: csv.writer):
+def process_xml_file(xml_path: str, commit: str, central_csv_writer: csv.writer):
     if not os.path.exists(xml_path):
         return
 
@@ -51,30 +51,41 @@ def process_xml_file(xml_path: str, commit: str, csv_writer: csv.writer):
         tree = ET.parse(xml_path)
         root = tree.getroot()
 
-        # Handle both top-level 'testsuites' and 'testsuite'
-        if root.tag == 'testsuites':
-            test_suites = root.findall('./testsuite')
-        elif root.tag == 'testsuite':
-            test_suites = [root]
-        else:
-            return # Skip if the root tag is unexpected
+        # Determine output CSV path based on XML path
+        csv_output_path = os.path.splitext(xml_path)[0] + '.csv'
 
-        for test_suite in test_suites:
-          for test_case in test_suite.findall('./testcase'):
-            name = test_case.get('name')
-            time = float(test_case.get('time'))
+        with open(csv_output_path, 'w', newline='') as individual_csvfile:
+          csv_writer = csv.writer(individual_csvfile)
+          csv_writer.writerow(['Commit', 'Test Name', 'Result', 'Duration'])
 
-            failures = len(test_case.findall('./failure'))
-            errors = len(test_case.findall('./error'))
-            skipped = len(test_case.findall('./skipped'))
+          # Handle both top-level 'testsuites' and 'testsuite'
+          if root.tag == 'testsuites':
+              test_suites = root.findall('./testsuite')
+          elif root.tag == 'testsuite':
+              test_suites = [root]
+          else:
+              return # Skip if the root tag is unexpected
 
-            if failures > 0 or errors > 0:
-                result = 'failed'
-            elif skipped > 0:
-                result = 'skipped'
-            else:
-                result = 'passed'
-            csv_writer.writerow([commit, name, result, time])
+          for test_suite in test_suites:
+            for test_case in test_suite.findall('./testcase'):
+              name = test_case.get('name')
+              time = float(test_case.get('time'))
+
+              failures = len(test_case.findall('./failure'))
+              errors = len(test_case.findall('./error'))
+              skipped = len(test_case.findall('./skipped'))
+
+              if failures > 0 or errors > 0:
+                  result = 'failed'
+              elif skipped > 0:
+                  result = 'skipped'
+              else:
+                  result = 'passed'
+
+              # Write to both central CSV and individual CSV
+              central_csv_writer.writerow([commit, name, result, time])
+              csv_writer.writerow([commit, name, result, time])
+
 
     except ET.ParseError as e:
         print(f'Error parsing XML file {xml_path}: {e}')
