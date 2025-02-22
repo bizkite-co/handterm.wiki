@@ -27,7 +27,7 @@ def parse_test_results():
 
     with open(output_file, 'w', newline='') as csvfile:
         csv_writer = csv.writer(csvfile)
-        csv_writer.writerow(['Commit', 'Test Name', 'Result', 'Duration'])
+        csv_writer.writerow(['Commit', 'Test Type', 'Test Name', 'Result', 'Duration'])
 
         for commit_dir in os.listdir(results_dir):
             commit_dir_path = os.path.join(results_dir, commit_dir)
@@ -37,13 +37,13 @@ def parse_test_results():
             vitest_xml_path = os.path.join(commit_dir_path, 'vitest.xml')
             playwright_xml_path = os.path.join(commit_dir_path, 'playwright.xml')
 
-            process_xml_file(vitest_xml_path, commit_dir, csv_writer)
-            process_xml_file(playwright_xml_path, commit_dir, csv_writer)
+            process_xml_file(vitest_xml_path, commit_dir, 'vitest', csv_writer)
+            process_xml_file(playwright_xml_path, commit_dir, 'playwright', csv_writer)
 
     print(f'Test results summary written to {output_file}')
 
 
-def process_xml_file(xml_path: str, commit: str, central_csv_writer: csv.writer):
+def process_xml_file(xml_path: str, commit: str, test_type: str, central_csv_writer: csv.writer):
     if not os.path.exists(xml_path):
         return
 
@@ -56,7 +56,7 @@ def process_xml_file(xml_path: str, commit: str, central_csv_writer: csv.writer)
 
         with open(csv_output_path, 'w', newline='') as individual_csvfile:
           csv_writer = csv.writer(individual_csvfile)
-          csv_writer.writerow(['Commit', 'Test Name', 'Result', 'Duration'])
+          csv_writer.writerow(['Commit', 'Test Type', 'Test Name', 'Result', 'Duration'])
 
           # Handle both top-level 'testsuites' and 'testsuite'
           if root.tag == 'testsuites':
@@ -83,8 +83,8 @@ def process_xml_file(xml_path: str, commit: str, central_csv_writer: csv.writer)
                   result = 'passed'
 
               # Write to both central CSV and individual CSV
-              central_csv_writer.writerow([commit, name, result, time])
-              csv_writer.writerow([commit, name, result, time])
+              central_csv_writer.writerow([commit, test_type, name, result, time])
+              csv_writer.writerow([commit, test_type, name, result, time])
 
 
     except ET.ParseError as e:

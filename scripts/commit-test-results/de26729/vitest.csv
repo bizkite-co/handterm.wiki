@@ -1,49 +1,49 @@
-Commit,Test Name,Result,Duration
-de26729,Activity Switching > should have a placeholder test,passed,0.005
-de26729,Basic test > should work,passed,0.004
-de26729,createPersistentSignal > should initialize with the provided initial value,passed,0.008
-de26729,createPersistentSignal > should update localStorage when the signal value changes,passed,0.004
-de26729,createPersistentSignal > should load initial value from localStorage if it exists,passed,0.003
-de26729,createPersistentSignal > should handle invalid JSON in localStorage gracefully,passed,0.002
-de26729,createPersistentSignal > should call subscribers when the signal value changes,passed,0.002
-de26729,useActivityMediator > should have initial state,passed,0.073
-de26729,useActivityMediator > should handle command execution,passed,0.011
-de26729,HandTermWrapper > should initialize activity state only once,failed,1.27
-de26729,HandTermWrapper > should handle page load with stored activity,failed,1.073
-de26729,HandTermWrapper > should render prompt in normal mode,failed,1.068
-de26729,HandTermWrapper > should maintain single prompt after activity changes,failed,1.083
-de26729,HandTermWrapper > should maintain single prompt after terminal reset,failed,1.076
-de26729,MonacoCore > focuses the editor after initialization,passed,0.105
-de26729,MonacoCore - defineVimCommands > defines the :q! command,failed,0.05
-de26729,MonacoCore > renders without crashing,passed,0.144
-de26729,MonacoCore > initializes the Monaco editor,passed,0.028
-de26729,MonacoCore > initializes Vim mode,passed,0.05
-de26729,Prompt > renders single prompt,failed,0.117
-de26729,Prompt > maintains single prompt on prop updates,failed,0.023
-de26729,useTerminal > should write prompt exactly once during initialization,passed,0.196
-de26729,useTerminal > should handle Enter key press correctly,passed,0.072
-de26729,useTerminal > should handle command execution sequence,passed,0.055
-de26729,useTerminal > should maintain single XTerm prompt line,passed,0.024
-de26729,useTerminal > should track all prompt writes during initialization and usage,passed,0.017
-de26729,useTerminal > should maintain single prompt through complete lifecycle,failed,0.067
-de26729,Edit Command > should handle edit command with default filename,failed,0.038
-de26729,Edit Command > should handle edit command with specific filename,failed,0.006
-de26729,Edit Command > should handle file not found,passed,0.003
-de26729,Edit Command > should handle API errors,passed,0.005
-de26729,Edit Command > should handle invalid command,passed,0.004
-de26729,EditCommand Activity Switching > should set activity to EDIT when file is found and tutorials are complete,failed,0.025
-de26729,useAWSAPI Hook > getFileContent > should successfully get file content,passed,0.08
-de26729,useAWSAPI Hook > getFileContent > should handle errors,passed,0.007
-de26729,useAWSAPI Hook > saveFileContent > should successfully save file content,passed,0.016
-de26729,useAWSAPI Hook > saveFileContent > should handle errors,passed,0.012
-de26729,useActivityMediator Hook > should initialize with default state,passed,0.164
-de26729,useActivityMediator Hook > should skip tutorial when completed-tutorials exists in localStorage,passed,0.183
-de26729,src/__tests__/utils/awsApiClient.test.ts,failed,0.0
-de26729,LoginCommand > should initiate login process with username,passed,0.019
-de26729,LoginCommand > should complete login process successfully,passed,0.006
-de26729,LoginCommand > should handle login failure,passed,0.003
-de26729,LoginCommand > should reject invalid command format,passed,0.001
-de26729,Game Component > renders without canvas context errors,passed,0.489
-de26729,Game Component > initializes canvas with correct dimensions,passed,0.101
-de26729,Activity State Signal > should initialize with correct default state,passed,0.005
-de26729,Activity State Signal > should update state correctly,passed,0.005
+Commit,Test Type,Test Name,Result,Duration
+de26729,vitest,Activity Switching > should have a placeholder test,passed,0.005
+de26729,vitest,Basic test > should work,passed,0.004
+de26729,vitest,createPersistentSignal > should initialize with the provided initial value,passed,0.008
+de26729,vitest,createPersistentSignal > should update localStorage when the signal value changes,passed,0.004
+de26729,vitest,createPersistentSignal > should load initial value from localStorage if it exists,passed,0.003
+de26729,vitest,createPersistentSignal > should handle invalid JSON in localStorage gracefully,passed,0.002
+de26729,vitest,createPersistentSignal > should call subscribers when the signal value changes,passed,0.002
+de26729,vitest,useActivityMediator > should have initial state,passed,0.073
+de26729,vitest,useActivityMediator > should handle command execution,passed,0.011
+de26729,vitest,HandTermWrapper > should initialize activity state only once,failed,1.27
+de26729,vitest,HandTermWrapper > should handle page load with stored activity,failed,1.073
+de26729,vitest,HandTermWrapper > should render prompt in normal mode,failed,1.068
+de26729,vitest,HandTermWrapper > should maintain single prompt after activity changes,failed,1.083
+de26729,vitest,HandTermWrapper > should maintain single prompt after terminal reset,failed,1.076
+de26729,vitest,MonacoCore > focuses the editor after initialization,passed,0.105
+de26729,vitest,MonacoCore - defineVimCommands > defines the :q! command,failed,0.05
+de26729,vitest,MonacoCore > renders without crashing,passed,0.144
+de26729,vitest,MonacoCore > initializes the Monaco editor,passed,0.028
+de26729,vitest,MonacoCore > initializes Vim mode,passed,0.05
+de26729,vitest,Prompt > renders single prompt,failed,0.117
+de26729,vitest,Prompt > maintains single prompt on prop updates,failed,0.023
+de26729,vitest,useTerminal > should write prompt exactly once during initialization,passed,0.196
+de26729,vitest,useTerminal > should handle Enter key press correctly,passed,0.072
+de26729,vitest,useTerminal > should handle command execution sequence,passed,0.055
+de26729,vitest,useTerminal > should maintain single XTerm prompt line,passed,0.024
+de26729,vitest,useTerminal > should track all prompt writes during initialization and usage,passed,0.017
+de26729,vitest,useTerminal > should maintain single prompt through complete lifecycle,failed,0.067
+de26729,vitest,Edit Command > should handle edit command with default filename,failed,0.038
+de26729,vitest,Edit Command > should handle edit command with specific filename,failed,0.006
+de26729,vitest,Edit Command > should handle file not found,passed,0.003
+de26729,vitest,Edit Command > should handle API errors,passed,0.005
+de26729,vitest,Edit Command > should handle invalid command,passed,0.004
+de26729,vitest,EditCommand Activity Switching > should set activity to EDIT when file is found and tutorials are complete,failed,0.025
+de26729,vitest,useAWSAPI Hook > getFileContent > should successfully get file content,passed,0.08
+de26729,vitest,useAWSAPI Hook > getFileContent > should handle errors,passed,0.007
+de26729,vitest,useAWSAPI Hook > saveFileContent > should successfully save file content,passed,0.016
+de26729,vitest,useAWSAPI Hook > saveFileContent > should handle errors,passed,0.012
+de26729,vitest,useActivityMediator Hook > should initialize with default state,passed,0.164
+de26729,vitest,useActivityMediator Hook > should skip tutorial when completed-tutorials exists in localStorage,passed,0.183
+de26729,vitest,src/__tests__/utils/awsApiClient.test.ts,failed,0.0
+de26729,vitest,LoginCommand > should initiate login process with username,passed,0.019
+de26729,vitest,LoginCommand > should complete login process successfully,passed,0.006
+de26729,vitest,LoginCommand > should handle login failure,passed,0.003
+de26729,vitest,LoginCommand > should reject invalid command format,passed,0.001
+de26729,vitest,Game Component > renders without canvas context errors,passed,0.489
+de26729,vitest,Game Component > initializes canvas with correct dimensions,passed,0.101
+de26729,vitest,Activity State Signal > should initialize with correct default state,passed,0.005
+de26729,vitest,Activity State Signal > should update state correctly,passed,0.005
