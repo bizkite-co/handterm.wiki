@@ -1,0 +1,1910 @@
+<testsuites id="" name="" tests="74" failures="38" skipped="3" errors="0" time="322.014678">
+<testsuite name="browser-setup/setupWindow.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.402" errors="0">
+<testcase name="setupBrowserWindow › should expose a simple function" classname="browser-setup/setupWindow.spec.ts" time="1.402">
+</testcase>
+</testsuite>
+<testsuite name="complete-command.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="1" failures="0" skipped="0" time="21.257" errors="0">
+<testcase name="Complete Command › should mark tutorials as completed and navigate home" classname="complete-command.spec.ts" time="21.257">
+</testcase>
+</testsuite>
+<testsuite name="edit-command.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="3" failures="3" skipped="0" time="55.558" errors="0">
+<testcase name="Edit Command › should navigate to edit activity with default file" classname="edit-command.spec.ts" time="14.804">
+<failure message="edit-command.spec.ts:43:3 should navigate to edit activity with default file" type="FAILURE">
+<![CDATA[  [chromium] › edit-command.spec.ts:43:3 › Edit Command › should navigate to edit activity with default file 
+
+    Error: Window setup failed: {"hasSetCompletedTutorial":false,"hasSetActivity":true,"hasGetNextTutorial":false,"hasSetNextTutorial":false}
+
+       at browser-setup/setupWindow.ts:39
+
+      37 |
+      38 | 	if (!verification.hasSetCompletedTutorial || !verification.hasSetActivity || !verification.hasGetNextTutorial || !verification.hasSetNextTutorial) {
+    > 39 | 		throw new Error(`Window setup failed: ${JSON.stringify(verification)}`);
+         | 		      ^
+      40 | 	}
+      41 | }
+        at setupBrowserWindow (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/browser-setup/setupWindow.ts:39:9)
+        at TerminalPage.initialize (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:55:5)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/edit-command.spec.ts:33:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Edit Command › should navigate to edit activity with specific file" classname="edit-command.spec.ts" time="19.854">
+<failure message="edit-command.spec.ts:57:3 should navigate to edit activity with specific file" type="FAILURE">
+<![CDATA[  [chromium] › edit-command.spec.ts:57:3 › Edit Command › should navigate to edit activity with specific file 
+
+    Error: Window setup failed: {"hasSetCompletedTutorial":false,"hasSetActivity":true,"hasGetNextTutorial":false,"hasSetNextTutorial":true}
+
+       at browser-setup/setupWindow.ts:39
+
+      37 |
+      38 | 	if (!verification.hasSetCompletedTutorial || !verification.hasSetActivity || !verification.hasGetNextTutorial || !verification.hasSetNextTutorial) {
+    > 39 | 		throw new Error(`Window setup failed: ${JSON.stringify(verification)}`);
+         | 		      ^
+      40 | 	}
+      41 | }
+        at setupBrowserWindow (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/browser-setup/setupWindow.ts:39:9)
+        at TerminalPage.initialize (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:55:5)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/edit-command.spec.ts:33:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Edit Command › should show error for invalid command" classname="edit-command.spec.ts" time="20.9">
+<failure message="edit-command.spec.ts:84:3 should show error for invalid command" type="FAILURE">
+<![CDATA[  [chromium] › edit-command.spec.ts:84:3 › Edit Command › should show error for invalid command ────
+
+    Error: Window setup failed: {"hasSetCompletedTutorial":false,"hasSetActivity":true,"hasGetNextTutorial":false,"hasSetNextTutorial":true}
+
+       at browser-setup/setupWindow.ts:39
+
+      37 |
+      38 | 	if (!verification.hasSetCompletedTutorial || !verification.hasSetActivity || !verification.hasGetNextTutorial || !verification.hasSetNextTutorial) {
+    > 39 | 		throw new Error(`Window setup failed: ${JSON.stringify(verification)}`);
+         | 		      ^
+      40 | 	}
+      41 | }
+        at setupBrowserWindow (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/browser-setup/setupWindow.ts:39:9)
+        at TerminalPage.initialize (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:55:5)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/edit-command.spec.ts:33:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="github-command-navigation.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="3" failures="3" skipped="0" time="46.289" errors="0">
+<testcase name="GitHub Command Navigation › should initialize with correct activity state" classname="github-command-navigation.spec.ts" time="10.37">
+<failure message="github-command-navigation.spec.ts:137:3 should initialize with correct activity state" type="FAILURE">
+<![CDATA[  [chromium] › github-command-navigation.spec.ts:137:3 › GitHub Command Navigation › should initialize with correct activity state 
+
+    Error: page.evaluate: Error: activitySignal is not defined
+        at eval (eval at evaluate (:234:30), <anonymous>:3:15)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:3:15)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/github-command-navigation.spec.ts:138:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="GitHub Command Navigation › should handle GitHub command execution" classname="github-command-navigation.spec.ts" time="16.858">
+<failure message="github-command-navigation.spec.ts:147:3 should handle GitHub command execution" type="FAILURE">
+<![CDATA[  [chromium] › github-command-navigation.spec.ts:147:3 › GitHub Command Navigation › should handle GitHub command execution 
+
+    Error: page.evaluate: Error: Required window properties are not defined
+        at eval (eval at evaluate (:234:30), <anonymous>:3:15)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:3:15)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/github-command-navigation.spec.ts:148:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="GitHub Command Navigation › should handle credential errors gracefully" classname="github-command-navigation.spec.ts" time="19.061">
+<failure message="github-command-navigation.spec.ts:201:3 should handle credential errors gracefully" type="FAILURE">
+<![CDATA[  [chromium] › github-command-navigation.spec.ts:201:3 › GitHub Command Navigation › should handle credential errors gracefully 
+
+    Error: page.evaluate: Error: executeCommand is not properly defined
+        at eval (eval at evaluate (:234:30), <anonymous>:8:15)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:8:15)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/github-command-navigation.spec.ts:259:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="monaco-tree-view.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="3" failures="3" skipped="0" time="52.598" errors="0">
+<testcase name="Monaco Editor Tree View › should load tree view from localStorage" classname="monaco-tree-view.spec.ts" time="21.92">
+<failure message="monaco-tree-view.spec.ts:42:3 should load tree view from localStorage" type="FAILURE">
+<![CDATA[  [chromium] › monaco-tree-view.spec.ts:42:3 › Monaco Editor Tree View › should load tree view from localStorage 
+
+    Error: page.waitForFunction: ReferenceError: isMonacoWindow is not defined
+        at eval (eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at waitForMonacoInit (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:20:16)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:55:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Monaco Editor Tree View › should update tree view when localStorage changes" classname="monaco-tree-view.spec.ts" time="15.535">
+<failure message="monaco-tree-view.spec.ts:74:3 should update tree view when localStorage changes" type="FAILURE">
+<![CDATA[  [chromium] › monaco-tree-view.spec.ts:74:3 › Monaco Editor Tree View › should update tree view when localStorage changes 
+
+    Error: page.waitForFunction: ReferenceError: isMonacoWindow is not defined
+        at eval (eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at waitForMonacoInit (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:20:16)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:76:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Monaco Editor Tree View › should support keyboard navigation" classname="monaco-tree-view.spec.ts" time="15.143">
+<failure message="monaco-tree-view.spec.ts:102:3 should support keyboard navigation" type="FAILURE">
+<![CDATA[  [chromium] › monaco-tree-view.spec.ts:102:3 › Monaco Editor Tree View › should support keyboard navigation 
+
+    Error: page.waitForFunction: ReferenceError: isMonacoWindow is not defined
+        at eval (eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at waitForMonacoInit (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:20:16)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:114:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="page-objects/EditorPage.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="5" failures="2" skipped="0" time="121.609" errors="0">
+<testcase name="EditorPage › initializes with correct state" classname="page-objects/EditorPage.spec.ts" time="21.557">
+</testcase>
+<testcase name="EditorPage › can set and get content" classname="page-objects/EditorPage.spec.ts" time="22.591">
+</testcase>
+<testcase name="EditorPage › cursor movement works" classname="page-objects/EditorPage.spec.ts" time="25.197">
+<failure message="EditorPage.spec.ts:52:2 cursor movement works" type="FAILURE">
+<![CDATA[  [chromium] › page-objects/EditorPage.spec.ts:52:2 › EditorPage › cursor movement works ───────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+      64 | 		const position = await editor.getCursorPosition();
+      65 | 		console.log('Final cursor position:', position);
+    > 66 | 		expect(position.column).toBeGreaterThan(1); // Check if column has increased
+         | 		                        ^
+      67 | 	});
+      68 |
+      69 | 	test('vim mode transitions work', async () => {
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.spec.ts:66:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[Initial cursor position: { lineNumber: [33m1[39m, column: [33m1[39m }
+Final cursor position: { lineNumber: [33m1[39m, column: [33m1[39m }
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="EditorPage › vim mode transitions work" classname="page-objects/EditorPage.spec.ts" time="21.386">
+</testcase>
+<testcase name="EditorPage › handles :q! command" classname="page-objects/EditorPage.spec.ts" time="30.878">
+<failure message="EditorPage.spec.ts:84:2 handles :q! command" type="FAILURE">
+<![CDATA[  [chromium] › page-objects/EditorPage.spec.ts:84:2 › EditorPage › handles :q! command ─────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.waitFor: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('#xtermRef').getByText('> ').last() to be visible
+
+
+       at page-objects/TerminalPage.ts:315
+
+      313 |    */
+      314 |   public async waitForPrompt(): Promise<void> {
+    > 315 |     await this.terminal.getByText(this.prompt).last().waitFor();
+          |                                                       ^
+      316 |   }
+      317 |
+      318 |
+        at TerminalPage.waitForPrompt (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:315:55)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.spec.ts:94:18
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="page-objects/TerminalPage.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="10" failures="2" skipped="0" time="169.408" errors="0">
+<testcase name="TerminalPage › should be able to type and execute commands" classname="page-objects/TerminalPage.spec.ts" time="16.541">
+</testcase>
+<testcase name="TerminalPage › should be able to get terminal output" classname="page-objects/TerminalPage.spec.ts" time="13.548">
+</testcase>
+<testcase name="TerminalPage › should be able to wait for prompt" classname="page-objects/TerminalPage.spec.ts" time="15.474">
+</testcase>
+<testcase name="TerminalPage › should have prompt only" classname="page-objects/TerminalPage.spec.ts" time="14.659">
+</testcase>
+<testcase name="TerminalPage › should handle activity transitions" classname="page-objects/TerminalPage.spec.ts" time="14.994">
+</testcase>
+<testcase name="TerminalPage › should handle localStorage operations" classname="page-objects/TerminalPage.spec.ts" time="20.739">
+</testcase>
+<testcase name="TerminalPage › should execute commands and verify UI updates" classname="page-objects/TerminalPage.spec.ts" time="20.295">
+</testcase>
+<testcase name="TerminalPage › should have correct terminal content after completing tutorials" classname="page-objects/TerminalPage.spec.ts" time="20.695">
+</testcase>
+<testcase name="TerminalPage › should maintain single prompt after page refresh" classname="page-objects/TerminalPage.spec.ts" time="31.164">
+<failure message="TerminalPage.spec.ts:182:3 should maintain single prompt after page refresh" type="FAILURE">
+<![CDATA[  [chromium] › page-objects/TerminalPage.spec.ts:182:3 › TerminalPage › should maintain single prompt after page refresh 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('#xtermRef').getByText('> ').last() to be visible
+
+
+       at page-objects/TerminalPage.ts:315
+
+      313 |    */
+      314 |   public async waitForPrompt(): Promise<void> {
+    > 315 |     await this.terminal.getByText(this.prompt).last().waitFor();
+          |                                                       ^
+      316 |   }
+      317 |
+      318 |
+        at TerminalPage.waitForPrompt (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:315:55)
+        at TerminalPage.completeTutorials (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:358:16)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.spec.ts:198:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-TerminalPage--75a40-e-prompt-after-page-refresh-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-TerminalPage--75a40-e-prompt-after-page-refresh-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-TerminalPage--75a40-e-prompt-after-page-refresh-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-TerminalPage--75a40-e-prompt-after-page-refresh-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[Initial terminal content: "> >  "
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-TerminalPage--75a40-e-prompt-after-page-refresh-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-TerminalPage--75a40-e-prompt-after-page-refresh-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-TerminalPage--75a40-e-prompt-after-page-refresh-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="should expose wrapper functions" classname="page-objects/TerminalPage.spec.ts" time="1.299">
+<failure message="TerminalPage.spec.ts:230:1 should expose wrapper functions" type="FAILURE">
+<![CDATA[  [chromium] › page-objects/TerminalPage.spec.ts:230:1 › should expose wrapper functions ───────────
+
+    Error: Window setup failed: {"hasSetCompletedTutorial":false,"hasSetActivity":false,"hasGetNextTutorial":false,"hasSetNextTutorial":false}
+
+       at browser-setup/setupWindow.ts:39
+
+      37 |
+      38 | 	if (!verification.hasSetCompletedTutorial || !verification.hasSetActivity || !verification.hasGetNextTutorial || !verification.hasSetNextTutorial) {
+    > 39 | 		throw new Error(`Window setup failed: ${JSON.stringify(verification)}`);
+         | 		      ^
+      40 | 	}
+      41 | }
+        at setupBrowserWindow (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/browser-setup/setupWindow.ts:39:9)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.spec.ts:231:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="scenarios/loginPersistence.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="1" failures="1" skipped="0" time="31.816" errors="0">
+<testcase name="Login persistence › should maintain login state across page refresh" classname="scenarios/loginPersistence.spec.ts" time="31.816">
+<failure message="loginPersistence.spec.ts:5:3 should maintain login state across page refresh" type="FAILURE">
+<![CDATA[  [chromium] › scenarios/loginPersistence.spec.ts:5:3 › Login persistence › should maintain login state across page refresh 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Username')
+
+
+       at support/auth.ts:5
+
+      3 | export async function login(page: Page): Promise<void> {
+      4 |   await page.goto('/login');
+    > 5 |   await page.getByLabel('Username').fill('testuser');
+        |                                     ^
+      6 |   await page.getByLabel('Password').fill('testpassword');
+      7 |   await page.getByRole('button', { name: 'Login' }).click();
+      8 |   await page.waitForURL('/dashboard');
+        at login (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/support/auth.ts:5:37)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/scenarios/loginPersistence.spec.ts:7:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/scenarios-loginPersistence-6dfa1-n-state-across-page-refresh-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/scenarios-loginPersistence-6dfa1-n-state-across-page-refresh-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/scenarios-loginPersistence-6dfa1-n-state-across-page-refresh-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/scenarios-loginPersistence-6dfa1-n-state-across-page-refresh-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/scenarios-loginPersistence-6dfa1-n-state-across-page-refresh-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/scenarios-loginPersistence-6dfa1-n-state-across-page-refresh-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/scenarios-loginPersistence-6dfa1-n-state-across-page-refresh-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="signal-test.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="1" failures="1" skipped="0" time="1.905" errors="0">
+<testcase name="Signal Initialization › should correctly initialize and use tutorialSignal" classname="signal-test.spec.ts" time="1.905">
+<failure message="signal-test.spec.ts:11:3 should correctly initialize and use tutorialSignal" type="FAILURE">
+<![CDATA[  [chromium] › signal-test.spec.ts:11:3 › Signal Initialization › should correctly initialize and use tutorialSignal 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      17 |
+      18 |     const hasFunction = await page.evaluate(() => typeof window.callSetCompletedTutorial === 'function');
+    > 19 |     expect(hasFunction).toBe(true);
+         |                         ^
+      20 |   });
+      21 | });
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/signal-test.spec.ts:19:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/activity-state.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="2" failures="0" skipped="0" time="23.494" errors="0">
+<testcase name="Activity State Signal › can create activity state signal" classname="tests/activity-state.spec.ts" time="10.806">
+</testcase>
+<testcase name="Activity State Signal › can update activity state" classname="tests/activity-state.spec.ts" time="12.688">
+</testcase>
+</testsuite>
+<testsuite name="tests/edit-command-aws.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="3" failures="3" skipped="0" time="76.814" errors="0">
+<testcase name="edit command with AWS integration › should create new _index.md when it does not exist" classname="tests/edit-command-aws.spec.ts" time="13.712">
+<failure message="edit-command-aws.spec.ts:13:5 should create new _index.md when it does not exist" type="FAILURE">
+<![CDATA[  [chromium] › tests/edit-command-aws.spec.ts:13:5 › edit command with AWS integration › should create new _index.md when it does not exist 
+
+    TimeoutError: page.waitForSelector: Timeout 2000ms exceeded.
+    Call log:
+      - waiting for locator('#handterm-wrapper')
+
+
+       at page-objects/TerminalPage.ts:97
+
+       95 |   public async waitForTerminal(): Promise<void> {
+       96 |     // Wait for application to load
+    >  97 |     await this.page.waitForSelector('#handterm-wrapper', { state: 'attached', timeout: TEST_CONFIG.timeout.short });
+          |                     ^
+       98 |
+       99 |     // Wait for terminal element
+      100 |     const xtermRef = await this.page.$('#xtermRef');
+        at TerminalPage.waitForTerminal (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:97:21)
+        at TerminalPage.goto (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:215:16)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/edit-command-aws.spec.ts:9:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-edit-command-aws-edi-01953-x-md-when-it-does-not-exist-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-edit-command-aws-edi-01953-x-md-when-it-does-not-exist-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-edit-command-aws-edi-01953-x-md-when-it-does-not-exist-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-edit-command-aws-edi-01953-x-md-when-it-does-not-exist-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-command-aws-edi-01953-x-md-when-it-does-not-exist-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-command-aws-edi-01953-x-md-when-it-does-not-exist-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-command-aws-edi-01953-x-md-when-it-does-not-exist-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="edit command with AWS integration › should edit existing _index.md" classname="tests/edit-command-aws.spec.ts" time="31.724">
+<failure message="edit-command-aws.spec.ts:67:5 should edit existing _index.md" type="FAILURE">
+<![CDATA[  [chromium] › tests/edit-command-aws.spec.ts:67:5 › edit command with AWS integration › should edit existing _index.md 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForSelector: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('.monaco-editor') to be visible
+
+
+      94 |
+      95 |         // Wait for editor to be fully loaded with content
+    > 96 |         await page.waitForSelector('.monaco-editor', { state: 'visible' });
+         |                    ^
+      97 |         await page.waitForSelector('.monaco-editor .view-lines', { state: 'visible' });
+      98 |         await expect(page.locator('.monaco-editor')).toContainText('# Existing Index');
+      99 |
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/edit-command-aws.spec.ts:96:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-edit-command-aws-edi-f3e41-ould-edit-existing-index-md-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-edit-command-aws-edi-f3e41-ould-edit-existing-index-md-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-edit-command-aws-edi-f3e41-ould-edit-existing-index-md-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-edit-command-aws-edi-f3e41-ould-edit-existing-index-md-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-command-aws-edi-f3e41-ould-edit-existing-index-md-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-command-aws-edi-f3e41-ould-edit-existing-index-md-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-command-aws-edi-f3e41-ould-edit-existing-index-md-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="edit command with AWS integration › should handle server error" classname="tests/edit-command-aws.spec.ts" time="31.378">
+<failure message="edit-command-aws.spec.ts:123:5 should handle server error" type="FAILURE">
+<![CDATA[  [chromium] › tests/edit-command-aws.spec.ts:123:5 › edit command with AWS integration › should handle server error 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('#output-container').getByText('Internal server error') to be visible
+
+
+       at page-objects/TerminalPage.ts:295
+
+      293 |    */
+      294 |   public async waitForOutput(text: string): Promise<void> {
+    > 295 |     await this.output.getByText(text, { exact: false }).waitFor();
+          |                                                         ^
+      296 |   }
+      297 |
+      298 |   /**
+        at TerminalPage.waitForOutput (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:295:57)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/edit-command-aws.spec.ts:139:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-edit-command-aws-edi-f6182--should-handle-server-error-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-edit-command-aws-edi-f6182--should-handle-server-error-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-edit-command-aws-edi-f6182--should-handle-server-error-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-edit-command-aws-edi-f6182--should-handle-server-error-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-command-aws-edi-f6182--should-handle-server-error-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-command-aws-edi-f6182--should-handle-server-error-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-command-aws-edi-f6182--should-handle-server-error-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/edit-content-display.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="3" failures="3" skipped="0" time="61.842" errors="0">
+<testcase name="Edit Content Display › setActivity function updates activity state" classname="tests/edit-content-display.spec.ts" time="15.977">
+<failure message="edit-content-display.spec.ts:50:3 setActivity function updates activity state" type="FAILURE">
+<![CDATA[  [chromium] › tests/edit-content-display.spec.ts:50:3 › Edit Content Display › setActivity function updates activity state 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "edit"
+    Received: "tutorial"
+
+      67 |       (window as any).activityStateSignal?.value?.current
+      68 |     );
+    > 69 |     expect(activityState).toBe('edit');
+         |                           ^
+      70 |   });
+      71 |
+      72 |   test('transitions to edit mode and displays content', async () => {
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/edit-content-display.spec.ts:69:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-edit-content-display-c1511-tion-updates-activity-state-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-edit-content-display-c1511-tion-updates-activity-state-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-edit-content-display-c1511-tion-updates-activity-state-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-display-c1511-tion-updates-activity-state-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-display-c1511-tion-updates-activity-state-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Edit Content Display › transitions to edit mode and displays content" classname="tests/edit-content-display.spec.ts" time="31.475">
+<failure message="edit-content-display.spec.ts:72:3 transitions to edit mode and displays content" type="FAILURE">
+<![CDATA[  [chromium] › tests/edit-content-display.spec.ts:72:3 › Edit Content Display › transitions to edit mode and displays content 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Target page, context or browser has been closed
+
+      78 |
+      79 |     // Wait for activity state to change to 'edit'
+    > 80 |     await page.waitForFunction(
+         |                ^
+      81 |       () => (window as any).activityStateSignal?.value?.current === 'edit',
+      82 |       { timeout: TEST_CONFIG.timeout.short }
+      83 |     );
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/edit-content-display.spec.ts:80:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-edit-content-display-1c160-t-mode-and-displays-content-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-edit-content-display-1c160-t-mode-and-displays-content-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-edit-content-display-1c160-t-mode-and-displays-content-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-display-1c160-t-mode-and-displays-content-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-display-1c160-t-mode-and-displays-content-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Edit Content Display › shows error for non-existent file" classname="tests/edit-content-display.spec.ts" time="14.39">
+<failure message="edit-content-display.spec.ts:116:3 shows error for non-existent file" type="FAILURE">
+<![CDATA[  [chromium] › tests/edit-content-display.spec.ts:116:3 › Edit Content Display › shows error for non-existent file 
+
+    Error: Timed out 2000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('text=File not found')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 2000ms
+      - waiting for locator('text=File not found')
+
+
+      129 |     // Wait for error message
+      130 |     const error = page.locator('text=File not found');
+    > 131 |     await expect(error).toBeVisible({ timeout: TEST_CONFIG.timeout.short });
+          |                         ^
+      132 |   });
+      133 |
+      134 |   test.afterEach(async () => {
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/edit-content-display.spec.ts:131:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-edit-content-display-87ad9-error-for-non-existent-file-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-edit-content-display-87ad9-error-for-non-existent-file-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-edit-content-display-87ad9-error-for-non-existent-file-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-display-87ad9-error-for-non-existent-file-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-display-87ad9-error-for-non-existent-file-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/edit-content-storage.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="3" failures="0" skipped="3" time="0" errors="0">
+<testcase name="Legacy Edit Content Storage › can store and retrieve edit content in localStorage" classname="tests/edit-content-storage.spec.ts" time="0">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Legacy Edit Content Storage › edit content persists between evaluate calls" classname="tests/edit-content-storage.spec.ts" time="0">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Legacy Edit Content Storage › can update existing edit content" classname="tests/edit-content-storage.spec.ts" time="0">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="tests/edit-content-vim.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="2" failures="2" skipped="0" time="23.66" errors="0">
+<testcase name="Edit Content Vim Navigation › initializes Vim mode correctly" classname="tests/edit-content-vim.spec.ts" time="9.682">
+<failure message="edit-content-vim.spec.ts:55:3 initializes Vim mode correctly" type="FAILURE">
+<![CDATA[  [chromium] › tests/edit-content-vim.spec.ts:55:3 › Edit Content Vim Navigation › initializes Vim mode correctly 
+
+    Error: page.evaluate: ReferenceError: StorageKeys is not defined
+        at eval (eval at evaluate (:234:30), <anonymous>:9:28)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:9:28)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/edit-content-vim.spec.ts:25:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-edit-content-vim-Edi-b8b83-tializes-Vim-mode-correctly-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-edit-content-vim-Edi-b8b83-tializes-Vim-mode-correctly-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-edit-content-vim-Edi-b8b83-tializes-Vim-mode-correctly-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-vim-Edi-b8b83-tializes-Vim-mode-correctly-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-vim-Edi-b8b83-tializes-Vim-mode-correctly-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Edit Content Vim Navigation › moves cursor left with h key" classname="tests/edit-content-vim.spec.ts" time="13.978">
+<failure message="edit-content-vim.spec.ts:82:3 moves cursor left with h key" type="FAILURE">
+<![CDATA[  [chromium] › tests/edit-content-vim.spec.ts:82:3 › Edit Content Vim Navigation › moves cursor left with h key 
+
+    Error: page.evaluate: ReferenceError: StorageKeys is not defined
+        at eval (eval at evaluate (:234:30), <anonymous>:9:28)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:9:28)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/edit-content-vim.spec.ts:25:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-edit-content-vim-Edi-0c208-oves-cursor-left-with-h-key-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-edit-content-vim-Edi-0c208-oves-cursor-left-with-h-key-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-edit-content-vim-Edi-0c208-oves-cursor-left-with-h-key-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-vim-Edi-0c208-oves-cursor-left-with-h-key-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-edit-content-vim-Edi-0c208-oves-cursor-left-with-h-key-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/localStorage-presence.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="2" failures="0" skipped="0" time="27.289" errors="0">
+<testcase name="LocalStorage Presence › can write and read localStorage in one step" classname="tests/localStorage-presence.spec.ts" time="11.099">
+</testcase>
+<testcase name="LocalStorage Presence › localStorage persists between evaluate calls" classname="tests/localStorage-presence.spec.ts" time="16.19">
+</testcase>
+</testsuite>
+<testsuite name="tests/setup-validation.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="4" failures="1" skipped="0" time="1.774" errors="0">
+<testcase name="Setup Validation › Basic Page Loading and Element Presence › Page loads successfully" classname="tests/setup-validation.spec.ts" time="0.013">
+</testcase>
+<testcase name="Setup Validation › Basic Page Loading and Element Presence › #handterm-wrapper element is present" classname="tests/setup-validation.spec.ts" time="0.319">
+</testcase>
+<testcase name="Setup Validation › Window Extensions › window.completedTutorialsSignal is defined" classname="tests/setup-validation.spec.ts" time="1.354">
+<failure message="setup-validation.spec.ts:24:5 window.completedTutorialsSignal is defined" type="FAILURE">
+<![CDATA[  [chromium] › tests/setup-validation.spec.ts:24:5 › Setup Validation › Window Extensions › window.completedTutorialsSignal is defined 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      24 |     test('window.completedTutorialsSignal is defined', async ({ page }) => {
+      25 |       const isDefined = await page.evaluate(() => typeof window.completedTutorialsSignal !== 'undefined');
+    > 26 |       expect(isDefined).toBe(true);
+         |                         ^
+      27 |     });
+      28 |   });
+      29 |
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/setup-validation.spec.ts:26:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-setup-validation-Set-863da-dTutorialsSignal-is-defined-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-setup-validation-Set-863da-dTutorialsSignal-is-defined-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-setup-validation-Set-863da-dTutorialsSignal-is-defined-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-setup-validation-Set-863da-dTutorialsSignal-is-defined-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-setup-validation-Set-863da-dTutorialsSignal-is-defined-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-setup-validation-Set-863da-dTutorialsSignal-is-defined-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-setup-validation-Set-863da-dTutorialsSignal-is-defined-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Setup Validation › LocalStorage Consistency › localStorage is consistent between test and app context" classname="tests/setup-validation.spec.ts" time="0.088">
+</testcase>
+</testsuite>
+<testsuite name="tests/signal-initialization.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="2" failures="2" skipped="0" time="29.978" errors="0">
+<testcase name="Signal Initialization › should initialize activity signal" classname="tests/signal-initialization.spec.ts" time="13.683">
+<failure message="signal-initialization.spec.ts:6:3 should initialize activity signal" type="FAILURE">
+<![CDATA[  [chromium] › tests/signal-initialization.spec.ts:6:3 › Signal Initialization › should initialize activity signal 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tutorial"
+    Received: "normal"
+
+      16 |
+      17 |     expect(signalState.hasSignal).toBe(true);
+    > 18 |     expect(signalState.current).toBe(ActivityType.TUTORIAL);
+         |                                 ^
+      19 |   });
+      20 |
+      21 |   test('should handle multiple signal initializations', async ({ page }) => {
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/signal-initialization.spec.ts:18:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-signal-initializatio-872e1--initialize-activity-signal-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-signal-initializatio-872e1--initialize-activity-signal-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-signal-initializatio-872e1--initialize-activity-signal-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-signal-initializatio-872e1--initialize-activity-signal-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-initializatio-872e1--initialize-activity-signal-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-initializatio-872e1--initialize-activity-signal-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-initializatio-872e1--initialize-activity-signal-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Signal Initialization › should handle multiple signal initializations" classname="tests/signal-initialization.spec.ts" time="16.295">
+<failure message="signal-initialization.spec.ts:21:3 should handle multiple signal initializations" type="FAILURE">
+<![CDATA[  [chromium] › tests/signal-initialization.spec.ts:21:3 › Signal Initialization › should handle multiple signal initializations 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tutorial"
+    Received: "normal"
+
+      33 |
+      34 |     expect(signalState.hasSignal).toBe(true);
+    > 35 |     expect(signalState.current).toBe(ActivityType.TUTORIAL);
+         |                                 ^
+      36 |   });
+      37 | });
+      38 |
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/signal-initialization.spec.ts:35:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-signal-initializatio-542bd-iple-signal-initializations-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-signal-initializatio-542bd-iple-signal-initializations-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-signal-initializatio-542bd-iple-signal-initializations-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-signal-initializatio-542bd-iple-signal-initializations-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-signal-initializatio-542bd-iple-signal-initializations-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-initializatio-542bd-iple-signal-initializations-chromium/test-failed-2.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-initializatio-542bd-iple-signal-initializations-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-initializatio-542bd-iple-signal-initializations-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-initializatio-542bd-iple-signal-initializations-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/signal-presence.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="2" failures="0" skipped="0" time="29.401" errors="0">
+<testcase name="Signal Presence › can add and call a function on window in one step" classname="tests/signal-presence.spec.ts" time="15.871">
+</testcase>
+<testcase name="Signal Presence › can create and use a simple signal" classname="tests/signal-presence.spec.ts" time="13.53">
+</testcase>
+</testsuite>
+<testsuite name="tests/signal-setup.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="3" failures="0" skipped="0" time="37.64" errors="0">
+<testcase name="Signal Setup › can create a simple signal" classname="tests/signal-setup.spec.ts" time="9.877">
+</testcase>
+<testcase name="Signal Setup › can read from localStorage" classname="tests/signal-setup.spec.ts" time="14.535">
+</testcase>
+<testcase name="Signal Setup › can notify subscribers" classname="tests/signal-setup.spec.ts" time="13.228">
+</testcase>
+</testsuite>
+<testsuite name="tests/signal-storage-interaction.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="3" failures="0" skipped="0" time="37.258" errors="0">
+<testcase name="Signal Storage Interaction › signal can read from localStorage" classname="tests/signal-storage-interaction.spec.ts" time="11.967">
+</testcase>
+<testcase name="Signal Storage Interaction › signal can read pre-existing localStorage value" classname="tests/signal-storage-interaction.spec.ts" time="11.096">
+</testcase>
+<testcase name="Signal Storage Interaction › can check for existence in a Set-based signal" classname="tests/signal-storage-interaction.spec.ts" time="14.195">
+</testcase>
+</testsuite>
+<testsuite name="tests/signal-value.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="2" failures="2" skipped="0" time="28.265" errors="0">
+<testcase name="Signal Value › completedTutorialsSignal.value is a Set" classname="tests/signal-value.spec.ts" time="13.794">
+<failure message="signal-value.spec.ts:12:3 completedTutorialsSignal.value is a Set" type="FAILURE">
+<![CDATA[  [chromium] › tests/signal-value.spec.ts:12:3 › Signal Value › completedTutorialsSignal.value is a Set 
+
+    Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'value')
+        at eval (eval at evaluate (:234:30), <anonymous>:2:46)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:2:46)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/signal-value.spec.ts:13:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-signal-value-Signal--7f757-orialsSignal-value-is-a-Set-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-signal-value-Signal--7f757-orialsSignal-value-is-a-Set-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-signal-value-Signal--7f757-orialsSignal-value-is-a-Set-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-signal-value-Signal--7f757-orialsSignal-value-is-a-Set-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-value-Signal--7f757-orialsSignal-value-is-a-Set-chromium/test-failed-2.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-value-Signal--7f757-orialsSignal-value-is-a-Set-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-value-Signal--7f757-orialsSignal-value-is-a-Set-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Signal Value › completedTutorialsSignal.value is empty on initialization" classname="tests/signal-value.spec.ts" time="14.471">
+<failure message="signal-value.spec.ts:19:3 completedTutorialsSignal.value is empty on initialization" type="FAILURE">
+<![CDATA[  [chromium] › tests/signal-value.spec.ts:19:3 › Signal Value › completedTutorialsSignal.value is empty on initialization 
+
+    Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'value')
+        at eval (eval at evaluate (:234:30), <anonymous>:2:46)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:2:46)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/signal-value.spec.ts:20:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-signal-value-Signal--7d580--is-empty-on-initialization-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-signal-value-Signal--7d580--is-empty-on-initialization-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-signal-value-Signal--7d580--is-empty-on-initialization-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-value-Signal--7d580--is-empty-on-initialization-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-signal-value-Signal--7d580--is-empty-on-initialization-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/terminal-visibility.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="2" failures="1" skipped="0" time="36.203" errors="0">
+<testcase name="Terminal Visibility › terminal element should be visible" classname="tests/terminal-visibility.spec.ts" time="17.193">
+</testcase>
+<testcase name="Terminal Visibility › terminal element should have children" classname="tests/terminal-visibility.spec.ts" time="19.01">
+<failure message="terminal-visibility.spec.ts:18:3 terminal element should have children" type="FAILURE">
+<![CDATA[  [chromium] › tests/terminal-visibility.spec.ts:18:3 › Terminal Visibility › terminal element should have children 
+
+    TimeoutError: page.waitForSelector: Timeout 2000ms exceeded.
+    Call log:
+      - waiting for locator('#handterm-wrapper')
+
+
+       at page-objects/TerminalPage.ts:97
+
+       95 |   public async waitForTerminal(): Promise<void> {
+       96 |     // Wait for application to load
+    >  97 |     await this.page.waitForSelector('#handterm-wrapper', { state: 'attached', timeout: TEST_CONFIG.timeout.short });
+          |                     ^
+       98 |
+       99 |     // Wait for terminal element
+      100 |     const xtermRef = await this.page.$('#xtermRef');
+        at TerminalPage.waitForTerminal (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:97:21)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/terminal-visibility.spec.ts:21:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-terminal-visibility--74998-lement-should-have-children-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-terminal-visibility--74998-lement-should-have-children-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-terminal-visibility--74998-lement-should-have-children-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-terminal-visibility--74998-lement-should-have-children-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-terminal-visibility--74998-lement-should-have-children-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-terminal-visibility--74998-lement-should-have-children-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-terminal-visibility--74998-lement-should-have-children-chromium/test-failed-2.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-terminal-visibility--74998-lement-should-have-children-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-terminal-visibility--74998-lement-should-have-children-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/tutorial-fdsa.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="1" failures="1" skipped="0" time="30.797" errors="0">
+<testcase name="should complete fdsa tutorial" classname="tests/tutorial-fdsa.spec.ts" time="30.797">
+<failure message="tutorial-fdsa.spec.ts:12:1 should complete fdsa tutorial" type="FAILURE">
+<![CDATA[  [chromium] › tests/tutorial-fdsa.spec.ts:12:1 › should complete fdsa tutorial ────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.content: Target page, context or browser has been closed
+
+       at page-objects/TerminalPage.ts:173
+
+      171 |     } catch (error) {
+      172 |       // Enhanced error logging: Log specific DOM elements and full page content on failure
+    > 173 |       const html = await this.page.content();
+          |                                    ^
+      174 |       const tutorialComponent = await this.tutorialMode.evaluate(el => el?.outerHTML);
+      175 |       const tutorialPrompt = await this.page.locator('.tutorial-prompt').evaluate(el => el?.outerHTML);
+      176 |       console.log('[waitForTutorialMode] Error:', (error instanceof Error) ? error.message : 'Unknown error'); // Check if error is an instance of Error
+        at TerminalPage.waitForTutorialMode (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:173:36)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial-fdsa.spec.ts:31:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-tutorial-fdsa-should-complete-fdsa-tutorial-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-tutorial-fdsa-should-complete-fdsa-tutorial-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-tutorial-fdsa-should-complete-fdsa-tutorial-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-tutorial-fdsa-should-complete-fdsa-tutorial-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-fdsa-should-complete-fdsa-tutorial-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-fdsa-should-complete-fdsa-tutorial-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-fdsa-should-complete-fdsa-tutorial-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/tutorial-jkl.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="1" failures="1" skipped="0" time="31.006" errors="0">
+<testcase name="should complete jkl; tutorial" classname="tests/tutorial-jkl.spec.ts" time="31.006">
+<failure message="tutorial-jkl.spec.ts:12:1 should complete jkl; tutorial" type="FAILURE">
+<![CDATA[  [chromium] › tests/tutorial-jkl.spec.ts:12:1 › should complete jkl; tutorial ─────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.content: Target page, context or browser has been closed
+
+       at page-objects/TerminalPage.ts:173
+
+      171 |     } catch (error) {
+      172 |       // Enhanced error logging: Log specific DOM elements and full page content on failure
+    > 173 |       const html = await this.page.content();
+          |                                    ^
+      174 |       const tutorialComponent = await this.tutorialMode.evaluate(el => el?.outerHTML);
+      175 |       const tutorialPrompt = await this.page.locator('.tutorial-prompt').evaluate(el => el?.outerHTML);
+      176 |       console.log('[waitForTutorialMode] Error:', (error instanceof Error) ? error.message : 'Unknown error'); // Check if error is an instance of Error
+        at TerminalPage.waitForTutorialMode (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:173:36)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial-jkl.spec.ts:31:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-tutorial-jkl-should-complete-jkl-tutorial-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-tutorial-jkl-should-complete-jkl-tutorial-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-tutorial-jkl-should-complete-jkl-tutorial-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-tutorial-jkl-should-complete-jkl-tutorial-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-jkl-should-complete-jkl-tutorial-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-jkl-should-complete-jkl-tutorial-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-jkl-should-complete-jkl-tutorial-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/tutorial-signal.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="4" failures="1" skipped="0" time="39.049" errors="0">
+<testcase name="Tutorial Signal › Tutorial Progression › starts with empty tutorial state" classname="tests/tutorial-signal.spec.ts" time="11.686">
+</testcase>
+<testcase name="Tutorial Signal › Tutorial Progression › completes enter tutorial" classname="tests/tutorial-signal.spec.ts" time="9.645">
+</testcase>
+<testcase name="Tutorial Signal › Tutorial Progression › completes fdsa tutorial after enter" classname="tests/tutorial-signal.spec.ts" time="8.257">
+</testcase>
+<testcase name="Tutorial Signal › Tutorial Progression › completes jkl; tutorial after fdsa" classname="tests/tutorial-signal.spec.ts" time="9.461">
+<failure message="tutorial-signal.spec.ts:134:5 completes jkl; tutorial after fdsa" type="FAILURE">
+<![CDATA[  [chromium] › tests/tutorial-signal.spec.ts:134:5 › Tutorial Signal › Tutorial Progression › completes jkl; tutorial after fdsa 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "\\r",
+    +   "    ",
+        "fdsa",
+        "jkl;",
+      ]
+
+      148 |       });
+      149 |
+    > 150 |       expect(tutorials).toEqual(['\\r', 'fdsa', 'jkl;']);
+          |                         ^
+      151 |     });
+      152 |   });
+      153 |
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial-signal.spec.ts:150:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-tutorial-signal-Tuto-318f9-tes-jkl-tutorial-after-fdsa-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-tutorial-signal-Tuto-318f9-tes-jkl-tutorial-after-fdsa-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-tutorial-signal-Tuto-318f9-tes-jkl-tutorial-after-fdsa-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-signal-Tuto-318f9-tes-jkl-tutorial-after-fdsa-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-signal-Tuto-318f9-tes-jkl-tutorial-after-fdsa-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/tutorial.spec.ts" timestamp="2025-02-22T21:40:43.209Z" hostname="chromium" tests="7" failures="6" skipped="0" time="93.917" errors="0">
+<testcase name="Tutorial Mode › tutorial progression › should start with `\r` tutorial" classname="tests/tutorial.spec.ts" time="11.88">
+<failure message="tutorial.spec.ts:248:5 should start with `\r` tutorial" type="FAILURE">
+<![CDATA[  [chromium] › tests/tutorial.spec.ts:248:5 › Tutorial Mode › tutorial progression › should start with `\r` tutorial 
+
+    Test timeout of 8000ms exceeded while running "beforeEach" hook.
+
+      179 | test.describe('Tutorial Mode', () => {
+      180 |   test.describe('tutorial progression', () => { // Changed to test.describe (parallel execution)
+    > 181 |     test.beforeEach(async ({ page }, _testInfo) => {
+          |          ^
+      182 |       test.setTimeout(TIMEOUTS.long);
+      183 |
+      184 |       // Mock localStorage
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:181:10
+
+    Error: page.goto: Test timeout of 8000ms exceeded.
+    Call log:
+      - navigating to "http://localhost:5173/", waiting until "load"
+
+
+       at page-objects/TerminalPage.ts:214
+
+      212 |
+      213 |   public async goto(): Promise<void> {
+    > 214 |     await this.page.goto(TEST_CONFIG.baseUrl);
+          |                     ^
+      215 |     await this.waitForTerminal();
+      216 |     await this.waitForPrompt();
+      217 |   }
+        at TerminalPage.goto (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:214:21)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:245:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-12a83-hould-start-with-r-tutorial-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-12a83-hould-start-with-r-tutorial-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-12a83-hould-start-with-r-tutorial-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-tutorial-Tutorial-Mo-12a83-hould-start-with-r-tutorial-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-12a83-hould-start-with-r-tutorial-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-12a83-hould-start-with-r-tutorial-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-12a83-hould-start-with-r-tutorial-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Tutorial Mode › tutorial progression › should complete fdsa tutorial" classname="tests/tutorial.spec.ts" time="15.834">
+<failure message="tutorial.spec.ts:300:5 should complete fdsa tutorial" type="FAILURE">
+<![CDATA[  [chromium] › tests/tutorial.spec.ts:300:5 › Tutorial Mode › tutorial progression › should complete fdsa tutorial 
+
+    Test timeout of 8000ms exceeded while running "beforeEach" hook.
+
+      179 | test.describe('Tutorial Mode', () => {
+      180 |   test.describe('tutorial progression', () => { // Changed to test.describe (parallel execution)
+    > 181 |     test.beforeEach(async ({ page }, _testInfo) => {
+          |          ^
+      182 |       test.setTimeout(TIMEOUTS.long);
+      183 |
+      184 |       // Mock localStorage
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:181:10
+
+    Error: page.goto: Test timeout of 8000ms exceeded.
+    Call log:
+      - navigating to "http://localhost:5173/", waiting until "load"
+
+
+       at page-objects/TerminalPage.ts:214
+
+      212 |
+      213 |   public async goto(): Promise<void> {
+    > 214 |     await this.page.goto(TEST_CONFIG.baseUrl);
+          |                     ^
+      215 |     await this.waitForTerminal();
+      216 |     await this.waitForPrompt();
+      217 |   }
+        at TerminalPage.goto (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:214:21)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:245:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-8a6fc-ould-complete-fdsa-tutorial-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-8a6fc-ould-complete-fdsa-tutorial-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-8a6fc-ould-complete-fdsa-tutorial-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-tutorial-Tutorial-Mo-8a6fc-ould-complete-fdsa-tutorial-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-8a6fc-ould-complete-fdsa-tutorial-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-8a6fc-ould-complete-fdsa-tutorial-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-8a6fc-ould-complete-fdsa-tutorial-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Tutorial Mode › tutorial progression › should complete jkl; tutorial" classname="tests/tutorial.spec.ts" time="19.369">
+<failure message="tutorial.spec.ts:321:5 should complete jkl; tutorial" type="FAILURE">
+<![CDATA[  [chromium] › tests/tutorial.spec.ts:321:5 › Tutorial Mode › tutorial progression › should complete jkl; tutorial 
+
+    Test timeout of 8000ms exceeded while running "beforeEach" hook.
+
+      179 | test.describe('Tutorial Mode', () => {
+      180 |   test.describe('tutorial progression', () => { // Changed to test.describe (parallel execution)
+    > 181 |     test.beforeEach(async ({ page }, _testInfo) => {
+          |          ^
+      182 |       test.setTimeout(TIMEOUTS.long);
+      183 |
+      184 |       // Mock localStorage
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:181:10
+
+    Error: page.waitForSelector: Test timeout of 8000ms exceeded.
+    Call log:
+      - waiting for locator('#handterm-wrapper')
+
+
+      238 |       // Initialize page and wait for application
+      239 |       await page.goto(TEST_CONFIG.baseUrl);
+    > 240 |       await page.waitForSelector('#handterm-wrapper', { state: 'attached', timeout: TIMEOUTS.medium });
+          |                  ^
+      241 |
+      242 |       // Initialize TerminalPage
+      243 |       terminalPage = new TerminalPage(page);
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:240:18
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-001ce-hould-complete-jkl-tutorial-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-001ce-hould-complete-jkl-tutorial-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-tutorial-Tutorial-Mo-001ce-hould-complete-jkl-tutorial-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-001ce-hould-complete-jkl-tutorial-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-001ce-hould-complete-jkl-tutorial-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Tutorial Mode › tutorial progression › should transition to game mode" classname="tests/tutorial.spec.ts" time="18.879">
+<failure message="tutorial.spec.ts:340:5 should transition to game mode" type="FAILURE">
+<![CDATA[  [chromium] › tests/tutorial.spec.ts:340:5 › Tutorial Mode › tutorial progression › should transition to game mode 
+
+    Test timeout of 8000ms exceeded while running "beforeEach" hook.
+
+      179 | test.describe('Tutorial Mode', () => {
+      180 |   test.describe('tutorial progression', () => { // Changed to test.describe (parallel execution)
+    > 181 |     test.beforeEach(async ({ page }, _testInfo) => {
+          |          ^
+      182 |       test.setTimeout(TIMEOUTS.long);
+      183 |
+      184 |       // Mock localStorage
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:181:10
+
+    Error: page.goto: Test timeout of 8000ms exceeded.
+    Call log:
+      - navigating to "http://localhost:5173/", waiting until "load"
+
+
+       at page-objects/TerminalPage.ts:214
+
+      212 |
+      213 |   public async goto(): Promise<void> {
+    > 214 |     await this.page.goto(TEST_CONFIG.baseUrl);
+          |                     ^
+      215 |     await this.waitForTerminal();
+      216 |     await this.waitForPrompt();
+      217 |   }
+        at TerminalPage.goto (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:214:21)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:245:26
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-bb05e-uld-transition-to-game-mode-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-bb05e-uld-transition-to-game-mode-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-tutorial-Tutorial-Mo-bb05e-uld-transition-to-game-mode-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-bb05e-uld-transition-to-game-mode-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-bb05e-uld-transition-to-game-mode-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Tutorial Mode › tutorial progression › should complete game phrase and return to tutorial" classname="tests/tutorial.spec.ts" time="16.781">
+<failure message="tutorial.spec.ts:362:5 should complete game phrase and return to tutorial" type="FAILURE">
+<![CDATA[  [chromium] › tests/tutorial.spec.ts:362:5 › Tutorial Mode › tutorial progression › should complete game phrase and return to tutorial 
+
+    Test timeout of 8000ms exceeded while running "beforeEach" hook.
+
+      179 | test.describe('Tutorial Mode', () => {
+      180 |   test.describe('tutorial progression', () => { // Changed to test.describe (parallel execution)
+    > 181 |     test.beforeEach(async ({ page }, _testInfo) => {
+          |          ^
+      182 |       test.setTimeout(TIMEOUTS.long);
+      183 |
+      184 |       // Mock localStorage
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:181:10
+
+    Error: page.goto: Test timeout of 8000ms exceeded.
+    Call log:
+      - navigating to "http://localhost:5173/", waiting until "load"
+
+
+       at page-objects/TerminalPage.ts:214
+
+      212 |
+      213 |   public async goto(): Promise<void> {
+    > 214 |     await this.page.goto(TEST_CONFIG.baseUrl);
+          |                     ^
+      215 |     await this.waitForTerminal();
+      216 |     await this.waitForPrompt();
+      217 |   }
+        at TerminalPage.goto (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:214:21)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:245:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-0848b-rase-and-return-to-tutorial-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-0848b-rase-and-return-to-tutorial-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-0848b-rase-and-return-to-tutorial-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-tutorial-Tutorial-Mo-0848b-rase-and-return-to-tutorial-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-0848b-rase-and-return-to-tutorial-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-0848b-rase-and-return-to-tutorial-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-0848b-rase-and-return-to-tutorial-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Tutorial Mode › tutorial progression › test isTutorialCompleted" classname="tests/tutorial.spec.ts" time="10.255">
+<failure message="tutorial.spec.ts:392:5 test isTutorialCompleted" type="FAILURE">
+<![CDATA[  [chromium] › tests/tutorial.spec.ts:392:5 › Tutorial Mode › tutorial progression › test isTutorialCompleted 
+
+    Test timeout of 8000ms exceeded while running "beforeEach" hook.
+
+      179 | test.describe('Tutorial Mode', () => {
+      180 |   test.describe('tutorial progression', () => { // Changed to test.describe (parallel execution)
+    > 181 |     test.beforeEach(async ({ page }, _testInfo) => {
+          |          ^
+      182 |       test.setTimeout(TIMEOUTS.long);
+      183 |
+      184 |       // Mock localStorage
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:181:10
+
+    Error: page.goto: Test timeout of 8000ms exceeded.
+    Call log:
+      - navigating to "http://localhost:5173/", waiting until "load"
+
+
+       at page-objects/TerminalPage.ts:214
+
+      212 |
+      213 |   public async goto(): Promise<void> {
+    > 214 |     await this.page.goto(TEST_CONFIG.baseUrl);
+          |                     ^
+      215 |     await this.waitForTerminal();
+      216 |     await this.waitForPrompt();
+      217 |   }
+        at TerminalPage.goto (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:214:21)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/tests/tutorial.spec.ts:245:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-5bbec-on-test-isTutorialCompleted-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-5bbec-on-test-isTutorialCompleted-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tests-tutorial-Tutorial-Mo-5bbec-on-test-isTutorialCompleted-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tests-tutorial-Tutorial-Mo-5bbec-on-test-isTutorialCompleted-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-5bbec-on-test-isTutorialCompleted-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-5bbec-on-test-isTutorialCompleted-chromium/video.webm]]
+
+[[ATTACHMENT|../../../../handterm/test-results/tests-tutorial-Tutorial-Mo-5bbec-on-test-isTutorialCompleted-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Tutorial Mode › test page.evaluate" classname="tests/tutorial.spec.ts" time="0.919">
+</testcase>
+</testsuite>
+</testsuites>

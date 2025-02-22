@@ -1,0 +1,588 @@
+
+Running 74 tests using 4 workers
+
+  ✓  1 [chromium] › src/e2e/browser-setup/setupWindow.spec.ts:5:3 › setupBrowserWindow › should expose a simple function (1.5s)
+  ✘  4 [chromium] › src/e2e/edit-command.spec.ts:43:3 › Edit Command › should navigate to edit activity with default file (23.3s)
+  ✘  2 [chromium] › src/e2e/edit-command.spec.ts:57:3 › Edit Command › should navigate to edit activity with specific file (23.6s)
+  ✓  3 [chromium] › src/e2e/complete-command.spec.ts:23:3 › Complete Command › should mark tutorials as completed and navigate home (24.8s)
+  ✘  5 [chromium] › src/e2e/edit-command.spec.ts:84:3 › Edit Command › should show error for invalid command (22.9s)
+  ✘  6 [chromium] › src/e2e/github-command-navigation.spec.ts:201:3 › GitHub Command Navigation › should handle credential errors gracefully (10.8s)
+  ✘  8 [chromium] › src/e2e/github-command-navigation.spec.ts:147:3 › GitHub Command Navigation › should handle GitHub command execution (17.4s)
+  ✘  7 [chromium] › src/e2e/github-command-navigation.spec.ts:137:3 › GitHub Command Navigation › should initialize with correct activity state (19.5s)
+  ✘  9 [chromium] › src/e2e/monaco-tree-view.spec.ts:42:3 › Monaco Editor Tree View › should load tree view from localStorage (19.2s)
+  ✘  10 [chromium] › src/e2e/monaco-tree-view.spec.ts:74:3 › Monaco Editor Tree View › should update tree view when localStorage changes (15.6s)
+  ✘  11 [chromium] › src/e2e/monaco-tree-view.spec.ts:102:3 › Monaco Editor Tree View › should support keyboard navigation (15.8s)
+  ✘  13 [chromium] › src/e2e/page-objects/EditorPage.spec.ts:44:2 › EditorPage › can set and get content (30.0s)
+  ✘  12 [chromium] › src/e2e/page-objects/EditorPage.spec.ts:34:2 › EditorPage › initializes with correct state (32.4s)
+  ✘  14 [chromium] › src/e2e/page-objects/EditorPage.spec.ts:52:2 › EditorPage › cursor movement works (32.2s)
+  ✘  15 [chromium] › src/e2e/page-objects/EditorPage.spec.ts:70:2 › EditorPage › vim mode transitions work (30.9s)
+  ✓  17 [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:33:3 › TerminalPage › should be able to type and execute commands (24.7s)
+  ✘  16 [chromium] › src/e2e/page-objects/EditorPage.spec.ts:85:2 › EditorPage › handles :q! command (32.5s)
+  ✓  18 [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:45:3 › TerminalPage › should be able to get terminal output (28.8s)
+  ✓  19 [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:58:3 › TerminalPage › should be able to wait for prompt (24.2s)
+  ✓  20 [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:72:3 › TerminalPage › should have prompt only (16.9s)
+  ✓  21 [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:135:3 › TerminalPage › should handle localStorage operations (20.3s)
+  ✓  22 [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:99:3 › TerminalPage › should handle activity transitions (26.6s)
+  ✓  23 [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:151:3 › TerminalPage › should execute commands and verify UI updates (27.4s)
+  ✘  26 [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:230:1 › should expose wrapper functions (1.5s)
+  ✓  24 [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:168:3 › TerminalPage › should have correct terminal content after completing tutorials (24.0s)
+  ✘  29 [chromium] › src/e2e/signal-test.spec.ts:11:3 › Signal Initialization › should correctly initialize and use tutorialSignal (1.7s)
+Initial terminal content: "> >  "
+
+
+  1) [chromium] › src/e2e/edit-command.spec.ts:43:3 › Edit Command › should navigate to edit activity with default file 
+
+    Error: Window setup failed: {"hasSetCompletedTutorial":false,"hasSetActivity":true,"hasGetNextTutorial":false,"hasSetNextTutorial":true}
+
+       at browser-setup/setupWindow.ts:39
+
+      37 |
+      38 | 	if (!verification.hasSetCompletedTutorial || !verification.hasSetActivity || !verification.hasGetNextTutorial || !verification.hasSetNextTutorial) {
+    > 39 | 		throw new Error(`Window setup failed: ${JSON.stringify(verification)}`);
+         | 		      ^
+      40 | 	}
+      41 | }
+        at setupBrowserWindow (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/browser-setup/setupWindow.ts:39:9)
+        at TerminalPage.initialize (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:55:5)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/edit-command.spec.ts:33:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/edit-command-Edit-Command--d11bb--activity-with-default-file-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › src/e2e/edit-command.spec.ts:57:3 › Edit Command › should navigate to edit activity with specific file 
+
+    Error: Window setup failed: {"hasSetCompletedTutorial":false,"hasSetActivity":true,"hasGetNextTutorial":false,"hasSetNextTutorial":true}
+
+       at browser-setup/setupWindow.ts:39
+
+      37 |
+      38 | 	if (!verification.hasSetCompletedTutorial || !verification.hasSetActivity || !verification.hasGetNextTutorial || !verification.hasSetNextTutorial) {
+    > 39 | 		throw new Error(`Window setup failed: ${JSON.stringify(verification)}`);
+         | 		      ^
+      40 | 	}
+      41 | }
+        at setupBrowserWindow (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/browser-setup/setupWindow.ts:39:9)
+        at TerminalPage.initialize (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:55:5)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/edit-command.spec.ts:33:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/edit-command-Edit-Command--d1cad-activity-with-specific-file-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › src/e2e/edit-command.spec.ts:84:3 › Edit Command › should show error for invalid command 
+
+    Error: Window setup failed: {"hasSetCompletedTutorial":false,"hasSetActivity":true,"hasGetNextTutorial":false,"hasSetNextTutorial":true}
+
+       at browser-setup/setupWindow.ts:39
+
+      37 |
+      38 | 	if (!verification.hasSetCompletedTutorial || !verification.hasSetActivity || !verification.hasGetNextTutorial || !verification.hasSetNextTutorial) {
+    > 39 | 		throw new Error(`Window setup failed: ${JSON.stringify(verification)}`);
+         | 		      ^
+      40 | 	}
+      41 | }
+        at setupBrowserWindow (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/browser-setup/setupWindow.ts:39:9)
+        at TerminalPage.initialize (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.ts:55:5)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/edit-command.spec.ts:33:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/edit-command-Edit-Command--3eb2c-w-error-for-invalid-command-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › src/e2e/github-command-navigation.spec.ts:137:3 › GitHub Command Navigation › should initialize with correct activity state 
+
+    Error: page.evaluate: Error: activitySignal is not defined
+        at eval (eval at evaluate (:234:30), <anonymous>:3:15)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:3:15)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/github-command-navigation.spec.ts:138:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/github-command-navigation--105e5-with-correct-activity-state-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › src/e2e/github-command-navigation.spec.ts:147:3 › GitHub Command Navigation › should handle GitHub command execution 
+
+    Error: page.evaluate: Error: Required window properties are not defined
+        at eval (eval at evaluate (:234:30), <anonymous>:3:15)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:3:15)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/github-command-navigation.spec.ts:148:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/github-command-navigation--9af83-le-GitHub-command-execution-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › src/e2e/github-command-navigation.spec.ts:201:3 › GitHub Command Navigation › should handle credential errors gracefully 
+
+    Error: page.evaluate: Error: executeCommand is not properly defined
+        at eval (eval at evaluate (:234:30), <anonymous>:8:15)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:8:15)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/github-command-navigation.spec.ts:259:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/github-command-navigation--93a05-redential-errors-gracefully-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › src/e2e/monaco-tree-view.spec.ts:42:3 › Monaco Editor Tree View › should load tree view from localStorage 
+
+    Error: page.waitForFunction: ReferenceError: isMonacoWindow is not defined
+        at eval (eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at waitForMonacoInit (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:20:16)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:55:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/monaco-tree-view-Monaco-Ed-6ab82-tree-view-from-localStorage-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium] › src/e2e/monaco-tree-view.spec.ts:74:3 › Monaco Editor Tree View › should update tree view when localStorage changes 
+
+    Error: page.waitForFunction: ReferenceError: isMonacoWindow is not defined
+        at eval (eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at waitForMonacoInit (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:20:16)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:76:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/monaco-tree-view-Monaco-Ed-583bb-w-when-localStorage-changes-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › src/e2e/monaco-tree-view.spec.ts:102:3 › Monaco Editor Tree View › should support keyboard navigation 
+
+    Error: page.waitForFunction: ReferenceError: isMonacoWindow is not defined
+        at eval (eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (<anonymous>:236:17)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at predicate (eval at evaluate (:234:30)), <anonymous>:2:7)
+        at predicate (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:13:24)
+        at next (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:32:31)
+        at eval (/home/mstouffer/repos/handterm-proj/handterm/eval at evaluate (:234:30), <anonymous>:42:11)
+        at UtilityScript.evaluate (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:236:17)
+        at UtilityScript.<anonymous> (/home/mstouffer/repos/handterm-proj/handterm/<anonymous>:1:44)
+        at waitForMonacoInit (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:20:16)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/monaco-tree-view.spec.ts:114:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/monaco-tree-view-Monaco-Ed-3fafb-support-keyboard-navigation-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium] › src/e2e/page-objects/EditorPage.spec.ts:34:2 › EditorPage › initializes with correct state 
+
+    TimeoutError: locator.waitFor: Timeout 8000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('.monaco-editor-container') to be visible[22m
+
+
+       at page-objects/EditorPage.ts:63
+
+      61 | 	async waitForEditor(): Promise<void> {
+      62 | 		// Wait for editor container
+    > 63 | 		await this.container.waitFor({
+         | 		                     ^
+      64 | 			state: 'visible',
+      65 | 			timeout: TEST_CONFIG.timeout.long
+      66 | 		});
+        at EditorPage.waitForEditor (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.ts:63:24)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.spec.ts:31:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-Ed-770b7-tializes-with-correct-state-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-Ed-770b7-tializes-with-correct-state-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-Ed-770b7-tializes-with-correct-state-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-EditorPage-Ed-770b7-tializes-with-correct-state-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium] › src/e2e/page-objects/EditorPage.spec.ts:44:2 › EditorPage › can set and get content 
+
+    TimeoutError: locator.waitFor: Timeout 8000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('.monaco-editor-container') to be visible[22m
+
+
+       at page-objects/EditorPage.ts:63
+
+      61 | 	async waitForEditor(): Promise<void> {
+      62 | 		// Wait for editor container
+    > 63 | 		await this.container.waitFor({
+         | 		                     ^
+      64 | 			state: 'visible',
+      65 | 			timeout: TEST_CONFIG.timeout.long
+      66 | 		});
+        at EditorPage.waitForEditor (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.ts:63:24)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.spec.ts:31:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-can-set-and-get-content-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-can-set-and-get-content-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-can-set-and-get-content-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-EditorPage-EditorPage-can-set-and-get-content-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [chromium] › src/e2e/page-objects/EditorPage.spec.ts:52:2 › EditorPage › cursor movement works 
+
+    [31mTest timeout of 30000ms exceeded while running "beforeEach" hook.[39m
+
+       8 | 	let editor: EditorPage;
+       9 |
+    > 10 | 	test.beforeEach(async ({ page }) => {
+         | 	     ^
+      11 | 		// First navigate to the page
+      12 | 		await page.goto(TEST_CONFIG.baseUrl);
+      13 | 		await page.waitForLoadState('domcontentloaded');
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.spec.ts:10:7
+
+    Error: locator.waitFor: Target page, context or browser has been closed
+    Call log:
+    [2m  - waiting for locator('.vim-status-bar') to be visible[22m
+    [2m    6 × locator resolved to hidden <div class="vim-status-bar"></div>[22m
+
+
+       at page-objects/EditorPage.ts:74
+
+      72 |
+      73 | 		// Wait for Vim mode initialization
+    > 74 | 		await this.statusBar.waitFor({
+         | 		                     ^
+      75 | 			state: 'visible',
+      76 | 			timeout: TEST_CONFIG.timeout.medium
+      77 | 		});
+        at EditorPage.waitForEditor (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.ts:74:24)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.spec.ts:31:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-EditorPage-EditorPage-cursor-movement-works-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [chromium] › src/e2e/page-objects/EditorPage.spec.ts:70:2 › EditorPage › vim mode transitions work 
+
+    TimeoutError: locator.waitFor: Timeout 4000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('.vim-status-bar') to be visible[22m
+    [2m    13 × locator resolved to hidden <div class="vim-status-bar"></div>[22m
+
+
+       at page-objects/EditorPage.ts:74
+
+      72 |
+      73 | 		// Wait for Vim mode initialization
+    > 74 | 		await this.statusBar.waitFor({
+         | 		                     ^
+      75 | 			state: 'visible',
+      76 | 			timeout: TEST_CONFIG.timeout.medium
+      77 | 		});
+        at EditorPage.waitForEditor (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.ts:74:24)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.spec.ts:31:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-vim-mode-transitions-work-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-vim-mode-transitions-work-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-vim-mode-transitions-work-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-EditorPage-EditorPage-vim-mode-transitions-work-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [chromium] › src/e2e/page-objects/EditorPage.spec.ts:85:2 › EditorPage › handles :q! command ─
+
+    TimeoutError: locator.waitFor: Timeout 4000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('.vim-status-bar') to be visible[22m
+    [2m    13 × locator resolved to hidden <div class="vim-status-bar"></div>[22m
+
+
+       at page-objects/EditorPage.ts:74
+
+      72 |
+      73 | 		// Wait for Vim mode initialization
+    > 74 | 		await this.statusBar.waitFor({
+         | 		                     ^
+      75 | 			state: 'visible',
+      76 | 			timeout: TEST_CONFIG.timeout.medium
+      77 | 		});
+        at EditorPage.waitForEditor (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.ts:74:24)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/EditorPage.spec.ts:31:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-EditorPage-EditorPage-handles-q-command-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:230:1 › should expose wrapper functions 
+
+    Error: Window setup failed: {"hasSetCompletedTutorial":false,"hasSetActivity":false,"hasGetNextTutorial":false,"hasSetNextTutorial":false}
+
+       at browser-setup/setupWindow.ts:39
+
+      37 |
+      38 | 	if (!verification.hasSetCompletedTutorial || !verification.hasSetActivity || !verification.hasGetNextTutorial || !verification.hasSetNextTutorial) {
+    > 39 | 		throw new Error(`Window setup failed: ${JSON.stringify(verification)}`);
+         | 		      ^
+      40 | 	}
+      41 | }
+        at setupBrowserWindow (/home/mstouffer/repos/handterm-proj/handterm/src/e2e/browser-setup/setupWindow.ts:39:9)
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/page-objects/TerminalPage.spec.ts:231:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/page-objects-TerminalPage-should-expose-wrapper-functions-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [chromium] › src/e2e/signal-test.spec.ts:11:3 › Signal Initialization › should correctly initialize and use tutorialSignal 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      17 |
+      18 |     const hasFunction = await page.evaluate(() => typeof window.callSetCompletedTutorial === 'function');
+    > 19 |     expect(hasFunction).toBe(true);
+         |                         ^
+      20 |   });
+      21 | });
+        at /home/mstouffer/repos/handterm-proj/handterm/src/e2e/signal-test.spec.ts:19:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/signal-test-Signal-Initial-bdca5-lize-and-use-tutorialSignal-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [chromium] › src/e2e/complete-command.spec.ts (24.8s)
+  Consider running tests from slow files in parallel, see https://playwright.dev/docs/test-parallel.
+  16 failed
+    [chromium] › src/e2e/edit-command.spec.ts:43:3 › Edit Command › should navigate to edit activity with default file 
+    [chromium] › src/e2e/edit-command.spec.ts:57:3 › Edit Command › should navigate to edit activity with specific file 
+    [chromium] › src/e2e/edit-command.spec.ts:84:3 › Edit Command › should show error for invalid command 
+    [chromium] › src/e2e/github-command-navigation.spec.ts:137:3 › GitHub Command Navigation › should initialize with correct activity state 
+    [chromium] › src/e2e/github-command-navigation.spec.ts:147:3 › GitHub Command Navigation › should handle GitHub command execution 
+    [chromium] › src/e2e/github-command-navigation.spec.ts:201:3 › GitHub Command Navigation › should handle credential errors gracefully 
+    [chromium] › src/e2e/monaco-tree-view.spec.ts:42:3 › Monaco Editor Tree View › should load tree view from localStorage 
+    [chromium] › src/e2e/monaco-tree-view.spec.ts:74:3 › Monaco Editor Tree View › should update tree view when localStorage changes 
+    [chromium] › src/e2e/monaco-tree-view.spec.ts:102:3 › Monaco Editor Tree View › should support keyboard navigation 
+    [chromium] › src/e2e/page-objects/EditorPage.spec.ts:34:2 › EditorPage › initializes with correct state 
+    [chromium] › src/e2e/page-objects/EditorPage.spec.ts:44:2 › EditorPage › can set and get content 
+    [chromium] › src/e2e/page-objects/EditorPage.spec.ts:52:2 › EditorPage › cursor movement works ─
+    [chromium] › src/e2e/page-objects/EditorPage.spec.ts:70:2 › EditorPage › vim mode transitions work 
+    [chromium] › src/e2e/page-objects/EditorPage.spec.ts:85:2 › EditorPage › handles :q! command ───
+    [chromium] › src/e2e/page-objects/TerminalPage.spec.ts:230:1 › should expose wrapper functions ─
+    [chromium] › src/e2e/signal-test.spec.ts:11:3 › Signal Initialization › should correctly initialize and use tutorialSignal 
+  48 did not run
+  10 passed (2.7m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

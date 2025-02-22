@@ -1,0 +1,2180 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="43" failures="12" errors="0" time="12.215">
+    <testsuite name="src/__tests__/activitySwitching.test.tsx" timestamp="2025-02-22T21:46:19.268Z" hostname="DESKTOP-NU23FHO" tests="1" failures="0" errors="0" skipped="0" time="0.006">
+        <testcase classname="src/__tests__/activitySwitching.test.tsx" name="Activity Switching &gt; should have a placeholder test" time="0.003">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/basic.test.ts" timestamp="2025-02-22T21:46:19.270Z" hostname="DESKTOP-NU23FHO" tests="1" failures="0" errors="0" skipped="0" time="0.004">
+        <testcase classname="src/__tests__/basic.test.ts" name="Basic test &gt; should work" time="0.002">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/signals.test.ts" timestamp="2025-02-22T21:46:19.271Z" hostname="DESKTOP-NU23FHO" tests="5" failures="0" errors="0" skipped="0" time="0.018">
+        <testcase classname="src/__tests__/signals.test.ts" name="createPersistentSignal &gt; should initialize with the provided initial value" time="0.005">
+        </testcase>
+        <testcase classname="src/__tests__/signals.test.ts" name="createPersistentSignal &gt; should update localStorage when the signal value changes" time="0.005">
+        </testcase>
+        <testcase classname="src/__tests__/signals.test.ts" name="createPersistentSignal &gt; should load initial value from localStorage if it exists" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/signals.test.ts" name="createPersistentSignal &gt; should handle invalid JSON in localStorage gracefully" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/signals.test.ts" name="createPersistentSignal &gt; should call subscribers when the signal value changes" time="0.003">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/useActivityMediator.test.tsx" timestamp="2025-02-22T21:46:19.275Z" hostname="DESKTOP-NU23FHO" tests="2" failures="0" errors="0" skipped="0" time="0.059">
+        <testcase classname="src/__tests__/useActivityMediator.test.tsx" name="useActivityMediator &gt; should have initial state" time="0.047">
+        </testcase>
+        <testcase classname="src/__tests__/useActivityMediator.test.tsx" name="useActivityMediator &gt; should handle command execution" time="0.007">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/HandTermWrapper.test.tsx" timestamp="2025-02-22T21:46:19.277Z" hostname="DESKTOP-NU23FHO" tests="5" failures="5" errors="0" skipped="0" time="5.353">
+        <testcase classname="src/components/HandTermWrapper.test.tsx" name="HandTermWrapper &gt; should initialize activity state only once" time="1.193">
+            <failure message="Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:13[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:13[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:13
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:13
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ Function.waitForTerminal src/test-utils/TerminalTestUtils.ts:6:19
+ ❯ Function.waitForPrompt src/test-utils/TerminalTestUtils.ts:20:33
+ ❯ src/components/HandTermWrapper.test.tsx:161:29
+            </failure>
+        </testcase>
+        <testcase classname="src/components/HandTermWrapper.test.tsx" name="HandTermWrapper &gt; should handle page load with stored activity" time="1.057">
+            <failure message="Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:15[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:15[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:15
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:15
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ Function.waitForTerminal src/test-utils/TerminalTestUtils.ts:6:19
+ ❯ Function.waitForPrompt src/test-utils/TerminalTestUtils.ts:20:33
+ ❯ src/components/HandTermWrapper.test.tsx:185:29
+            </failure>
+        </testcase>
+        <testcase classname="src/components/HandTermWrapper.test.tsx" name="HandTermWrapper &gt; should render prompt in normal mode" time="1.045">
+            <failure message="Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:16[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:16[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:16
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:16
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ Function.waitForTerminal src/test-utils/TerminalTestUtils.ts:6:19
+ ❯ Function.waitForPrompt src/test-utils/TerminalTestUtils.ts:20:33
+ ❯ src/components/HandTermWrapper.test.tsx:199:29
+            </failure>
+        </testcase>
+        <testcase classname="src/components/HandTermWrapper.test.tsx" name="HandTermWrapper &gt; should maintain single prompt after activity changes" time="1.025">
+            <failure message="Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:17[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:17[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:17
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:17
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ Function.waitForTerminal src/test-utils/TerminalTestUtils.ts:6:19
+ ❯ Function.waitForPrompt src/test-utils/TerminalTestUtils.ts:20:33
+ ❯ src/components/HandTermWrapper.test.tsx:207:29
+            </failure>
+        </testcase>
+        <testcase classname="src/components/HandTermWrapper.test.tsx" name="HandTermWrapper &gt; should maintain single prompt after terminal reset" time="1.029">
+            <failure message="Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:18[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mid[39m=[32m&quot;handterm-wrapper&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mdata-testid[39m=[32m&quot;tutorial-component&quot;[39m
+        [33mid[39m=[32m&quot;tutorial-component&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mclass[39m=[32m&quot;tutorial-prompt&quot;[39m
+        [36m&gt;[39m
+          [0mThe most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.[0m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;chord-display-container&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;chord-image-holder&quot;[39m
+            [33mdata-source[39m=[32m&quot;ErrorDisplay.tsx&quot;[39m
+            [33mid[39m=[32m&quot;chord-image-holder&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;col-sm-2 row generated next&quot;[39m
+              [33mid[39m=[32m&quot;chord2&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;char&quot;[39m
+                [33mid[39m=[32m&quot;char15&quot;[39m
+              [36m&gt;[39m
+                [0mEnter[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;img[39m
+                [33malt[39m=[32m&quot;2&quot;[39m
+                [33mclass[39m=[32m&quot;hand&quot;[39m
+                [33mheight[39m=[32m&quot;59.516&quot;[39m
+                [33mloading[39m=[32m&quot;lazy&quot;[39m
+                [33msrc[39m=[32m&quot;/images/svgs/0.svg&quot;[39m
+                [33mwidth[39m=[32m&quot;75&quot;[39m
+              [36m/&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;div[39m
+        [33mid[39m=[32m&quot;prompt-and-terminal&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;pre[39m
+          [33mid[39m=[32m&quot;prompt-header&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;timestamp&quot;[39m
+          [36m&gt;[39m
+            [0m13:46:18[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;user&quot;[39m
+          [36m&gt;[39m
+            [0mguest[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span[39m
+            [33mclass[39m=[32m&quot;domain&quot;[39m
+          [36m&gt;[39m
+            [0m@[0m
+            [0mhandterm.com[0m
+          [36m&lt;/span&gt;[39m
+          [36m&lt;span /&gt;[39m
+        [36m&lt;/pre&gt;[39m
+        [36m&lt;div[39m
+          [33mid[39m=[32m&quot;xtermRef&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/div&gt;[39m
+      [36m&lt;video[39m
+        [33mautoplay[39m=[32m&quot;&quot;[39m
+        [33mhidden[39m=[32m&quot;&quot;[39m
+        [33mid[39m=[32m&quot;terminal-video&quot;[39m
+        [33mplaysinline[39m=[32m&quot;&quot;[39m
+        [33mstyle[39m=[32m&quot;width: 100%; height: auto;&quot;[39m
+        [33mwebkit-playsinline[39m=[32m&quot;&quot;[39m
+        [33mx5-playsinline[39m=[32m&quot;&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;track[39m
+          [33mkind[39m=[32m&quot;captions&quot;[39m
+          [33mlabel[39m=[32m&quot;No captions available&quot;[39m
+          [33msrc[39m=[32m&quot;&quot;[39m
+        [36m/&gt;[39m
+      [36m&lt;/video&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element by: [data-testid=&quot;xtermRef&quot;]
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:18
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      id=&quot;handterm-wrapper&quot;
+    &gt;
+      &lt;div
+        class=&quot;tutorial-component&quot;
+        data-testid=&quot;tutorial-component&quot;
+        id=&quot;tutorial-component&quot;
+      &gt;
+        &lt;pre
+          class=&quot;tutorial-prompt&quot;
+        &gt;
+          The most important key is the Return (ENTER) key. Press the thumb tip and release. You&apos;ll use this key to enter every command.
+
+NOTE: Press enter to reset and redo any tutorial steps.
+        &lt;/pre&gt;
+        &lt;div
+          class=&quot;chord-display-container&quot;
+        &gt;
+          &lt;div
+            class=&quot;chord-image-holder&quot;
+            data-source=&quot;ErrorDisplay.tsx&quot;
+            id=&quot;chord-image-holder&quot;
+          &gt;
+            &lt;div
+              class=&quot;col-sm-2 row generated next&quot;
+              id=&quot;chord2&quot;
+            &gt;
+              &lt;span
+                class=&quot;char&quot;
+                id=&quot;char15&quot;
+              &gt;
+                Enter
+              &lt;/span&gt;
+              &lt;img
+                alt=&quot;2&quot;
+                class=&quot;hand&quot;
+                height=&quot;59.516&quot;
+                loading=&quot;lazy&quot;
+                src=&quot;/images/svgs/0.svg&quot;
+                width=&quot;75&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div
+        id=&quot;prompt-and-terminal&quot;
+      &gt;
+        &lt;pre
+          id=&quot;prompt-header&quot;
+        &gt;
+          &lt;span
+            class=&quot;timestamp&quot;
+          &gt;
+            13:46:18
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;user&quot;
+          &gt;
+            guest
+          &lt;/span&gt;
+          &lt;span
+            class=&quot;domain&quot;
+          &gt;
+            @
+            handterm.com
+          &lt;/span&gt;
+          &lt;span /&gt;
+        &lt;/pre&gt;
+        &lt;div
+          id=&quot;xtermRef&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;video
+        autoplay=&quot;&quot;
+        hidden=&quot;&quot;
+        id=&quot;terminal-video&quot;
+        playsinline=&quot;&quot;
+        style=&quot;width: 100%; height: auto;&quot;
+        webkit-playsinline=&quot;&quot;
+        x5-playsinline=&quot;&quot;
+      &gt;
+        &lt;track
+          kind=&quot;captions&quot;
+          label=&quot;No captions available&quot;
+          src=&quot;&quot;
+        /&gt;
+      &lt;/video&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ Function.waitForTerminal src/test-utils/TerminalTestUtils.ts:6:19
+ ❯ Function.waitForPrompt src/test-utils/TerminalTestUtils.ts:20:33
+ ❯ src/components/HandTermWrapper.test.tsx:226:29
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/PromptHeader.test.tsx" timestamp="2025-02-22T21:46:19.292Z" hostname="DESKTOP-NU23FHO" tests="2" failures="2" errors="0" skipped="0" time="0.113">
+        <testcase classname="src/components/PromptHeader.test.tsx" name="Prompt &gt; renders single prompt" time="0.086">
+            <failure message="expected +0 to be 1 // Object.is equality" type="AssertionError">
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/components/PromptHeader.test.tsx:16:35
+            </failure>
+        </testcase>
+        <testcase classname="src/components/PromptHeader.test.tsx" name="Prompt &gt; maintains single prompt on prop updates" time="0.023">
+            <failure message="expected +0 to be 1 // Object.is equality" type="AssertionError">
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/components/PromptHeader.test.tsx:26:35
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/hooks/useTerminal.test.ts" timestamp="2025-02-22T21:46:19.297Z" hostname="DESKTOP-NU23FHO" tests="6" failures="1" errors="0" skipped="0" time="0.251">
+        <testcase classname="src/hooks/useTerminal.test.ts" name="useTerminal &gt; should write prompt exactly once during initialization" time="0.11">
+        </testcase>
+        <testcase classname="src/hooks/useTerminal.test.ts" name="useTerminal &gt; should handle Enter key press correctly" time="0.039">
+            <system-out>
+Writes after Enter: [ &apos;&quot;\\r\\n&quot;&apos;, &apos;&quot;&gt; &quot;&apos; ]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/hooks/useTerminal.test.ts" name="useTerminal &gt; should handle command execution sequence" time="0.024">
+            <system-out>
+Command execution sequence: [ &apos;&quot;t&quot;&apos;, &apos;&quot;e&quot;&apos;, &apos;&quot;s&quot;&apos;, &apos;&quot;t&quot;&apos;, &apos;&quot;\\r\\n&quot;&apos;, &apos;&quot;&gt; &quot;&apos; ]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/hooks/useTerminal.test.ts" name="useTerminal &gt; should maintain single XTerm prompt line" time="0.013">
+            <system-out>
+Initial terminal writes: []
+Writes after reset: [ &apos;&gt; &apos; ]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/hooks/useTerminal.test.ts" name="useTerminal &gt; should track all prompt writes during initialization and usage" time="0.016">
+            <system-out>
+Initial writes: []
+After initialization: []
+After reset: [ &apos;&quot;&gt; &quot;&apos; ]
+Total prompt writes: 1
+Write call sequence: [ &apos;0: &quot;&gt; &quot;&apos; ]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/hooks/useTerminal.test.ts" name="useTerminal &gt; should maintain single prompt through complete lifecycle" time="0.043">
+            <system-out>
+1. Initial state writes: []
+2. After initialization: []
+3. After command execution: [ &apos;&quot;t&quot;&apos;, &apos;&quot;e&quot;&apos;, &apos;&quot;s&quot;&apos;, &apos;&quot;t&quot;&apos;, &apos;&quot;\\r\\n&quot;&apos;, &apos;&quot;&gt; &quot;&apos; ]
+4. After reset: [ &apos;&quot;t&quot;&apos;, &apos;&quot;e&quot;&apos;, &apos;&quot;s&quot;&apos;, &apos;&quot;t&quot;&apos;, &apos;&quot;\\r\\n&quot;&apos;, &apos;&quot;&gt; &quot;&apos;, &apos;&quot;&gt; &quot;&apos; ]
+
+            </system-out>
+            <failure message="Expected single prompt but found 2. Full sequence: &quot;t&quot;, &quot;e&quot;, &quot;s&quot;, &quot;t&quot;, &quot;\r\n&quot;, &quot;&gt; &quot;, &quot;&gt; &quot;: expected 2 to be 1 // Object.is equality" type="AssertionError">
+AssertionError: Expected single prompt but found 2. Full sequence: &quot;t&quot;, &quot;e&quot;, &quot;s&quot;, &quot;t&quot;, &quot;\r\n&quot;, &quot;&gt; &quot;, &quot;&gt; &quot;: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/hooks/useTerminal.test.ts:248:7
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/commands/editCommand.test.ts" timestamp="2025-02-22T21:46:19.309Z" hostname="DESKTOP-NU23FHO" tests="5" failures="2" errors="0" skipped="0" time="0.038">
+        <testcase classname="src/__tests__/commands/editCommand.test.ts" name="Edit Command &gt; should handle edit command with default filename" time="0.024">
+            <failure message="expected &quot;spy&quot; to be called with arguments: [ &apos;edit&apos; ]
+
+Received: 
+
+
+
+Number of calls: 0
+" type="AssertionError">
+AssertionError: expected &quot;spy&quot; to be called with arguments: [ &apos;edit&apos; ]
+
+Received: 
+
+
+
+Number of calls: 0
+
+ ❯ src/__tests__/commands/editCommand.test.ts:68:33
+            </failure>
+        </testcase>
+        <testcase classname="src/__tests__/commands/editCommand.test.ts" name="Edit Command &gt; should handle edit command with specific filename" time="0.005">
+            <failure message="expected &quot;spy&quot; to be called with arguments: [ &apos;edit&apos; ]
+
+Received: 
+
+
+
+Number of calls: 0
+" type="AssertionError">
+AssertionError: expected &quot;spy&quot; to be called with arguments: [ &apos;edit&apos; ]
+
+Received: 
+
+
+
+Number of calls: 0
+
+ ❯ src/__tests__/commands/editCommand.test.ts:97:33
+            </failure>
+        </testcase>
+        <testcase classname="src/__tests__/commands/editCommand.test.ts" name="Edit Command &gt; should handle file not found" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/commands/editCommand.test.ts" name="Edit Command &gt; should handle API errors" time="0.002">
+        </testcase>
+        <testcase classname="src/__tests__/commands/editCommand.test.ts" name="Edit Command &gt; should handle invalid command" time="0.001">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/commands/editCommandActivity.test.ts" timestamp="2025-02-22T21:46:19.316Z" hostname="DESKTOP-NU23FHO" tests="1" failures="1" errors="0" skipped="0" time="0.019">
+        <testcase classname="src/__tests__/commands/editCommandActivity.test.ts" name="EditCommand Activity Switching &gt; should set activity to EDIT when file is found and tutorials are complete" time="0.015">
+            <failure message="expected &quot;spy&quot; to be called with arguments: [ &apos;edit&apos; ]
+
+Received: 
+
+
+
+Number of calls: 0
+" type="AssertionError">
+AssertionError: expected &quot;spy&quot; to be called with arguments: [ &apos;edit&apos; ]
+
+Received: 
+
+
+
+Number of calls: 0
+
+ ❯ src/__tests__/commands/editCommandActivity.test.ts:31:29
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/hooks/useAWSAPI.test.ts" timestamp="2025-02-22T21:46:19.319Z" hostname="DESKTOP-NU23FHO" tests="4" failures="0" errors="0" skipped="0" time="0.072">
+        <testcase classname="src/__tests__/hooks/useAWSAPI.test.ts" name="useAWSAPI Hook &gt; getFileContent &gt; should successfully get file content" time="0.047">
+        </testcase>
+        <testcase classname="src/__tests__/hooks/useAWSAPI.test.ts" name="useAWSAPI Hook &gt; getFileContent &gt; should handle errors" time="0.004">
+        </testcase>
+        <testcase classname="src/__tests__/hooks/useAWSAPI.test.ts" name="useAWSAPI Hook &gt; saveFileContent &gt; should successfully save file content" time="0.007">
+        </testcase>
+        <testcase classname="src/__tests__/hooks/useAWSAPI.test.ts" name="useAWSAPI Hook &gt; saveFileContent &gt; should handle errors" time="0.008">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/hooks/useActivityMediator.test.ts" timestamp="2025-02-22T21:46:19.323Z" hostname="DESKTOP-NU23FHO" tests="2" failures="0" errors="0" skipped="0" time="0.29">
+        <testcase classname="src/__tests__/hooks/useActivityMediator.test.ts" name="useActivityMediator Hook &gt; should initialize with default state" time="0.154">
+        </testcase>
+        <testcase classname="src/__tests__/hooks/useActivityMediator.test.ts" name="useActivityMediator Hook &gt; should skip tutorial when completed-tutorials exists in localStorage" time="0.132">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/utils/awsApiClient.test.ts" timestamp="2025-02-22T21:46:19.324Z" hostname="DESKTOP-NU23FHO" tests="1" failures="1" errors="0" skipped="0" time="0">
+        <testcase classname="src/__tests__/utils/awsApiClient.test.ts" name="src/__tests__/utils/awsApiClient.test.ts" time="0">
+            <failure message="mockRequest is not defined" type="ReferenceError">
+ReferenceError: mockRequest is not defined
+ ❯ Object.create src/__tests__/utils/awsApiClient.test.ts:5:20
+ ❯ src/utils/awsApiClient.ts:32:34
+ ❯ src/__tests__/utils/awsApiClient.test.ts:14:25
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/commands/__tests__/LoginCommand.test.tsx" timestamp="2025-02-22T21:46:19.326Z" hostname="DESKTOP-NU23FHO" tests="4" failures="0" errors="0" skipped="0" time="0.019">
+        <testcase classname="src/commands/__tests__/LoginCommand.test.tsx" name="LoginCommand &gt; should initiate login process with username" time="0.007">
+        </testcase>
+        <testcase classname="src/commands/__tests__/LoginCommand.test.tsx" name="LoginCommand &gt; should complete login process successfully" time="0.003">
+        </testcase>
+        <testcase classname="src/commands/__tests__/LoginCommand.test.tsx" name="LoginCommand &gt; should handle login failure" time="0.002">
+        </testcase>
+        <testcase classname="src/commands/__tests__/LoginCommand.test.tsx" name="LoginCommand &gt; should reject invalid command format" time="0.002">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/game/__tests__/Game.test.tsx" timestamp="2025-02-22T21:46:19.328Z" hostname="DESKTOP-NU23FHO" tests="2" failures="0" errors="0" skipped="0" time="0.284">
+        <testcase classname="src/game/__tests__/Game.test.tsx" name="Game Component &gt; renders without canvas context errors" time="0.251">
+        </testcase>
+        <testcase classname="src/game/__tests__/Game.test.tsx" name="Game Component &gt; initializes canvas with correct dimensions" time="0.031">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/signals/__tests__/activityState.test.ts" timestamp="2025-02-22T21:46:19.330Z" hostname="DESKTOP-NU23FHO" tests="2" failures="0" errors="0" skipped="0" time="0.012">
+        <testcase classname="src/signals/__tests__/activityState.test.ts" name="Activity State Signal &gt; should initialize with correct default state" time="0.005">
+        </testcase>
+        <testcase classname="src/signals/__tests__/activityState.test.ts" name="Activity State Signal &gt; should update state correctly" time="0.001">
+        </testcase>
+    </testsuite>
+</testsuites>
