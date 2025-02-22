@@ -1004,3 +1004,297 @@
 
 # 2024-12-07 21:15:57.179215
 +/exit
+
+# 2024-12-09 12:13:44.530616
++/model anthropic.claude-3-5-sonnet-20241022-v2:0
+
+# 2024-12-09 12:15:05.573698
++/ask
+
+# 2024-12-09 12:15:17.486493
++/chat-mode ask
+
+# 2024-12-09 12:15:55.660643
++/add /home/mstouffer/repos/handterm-proj/handterm/src/game/useBaseCharacter.tsx
+
+# 2024-12-09 12:19:55.814694
++In my `useBaseCharacter`, I have a `setCurrentActionType` that updates the animated character's `sprite`, but there is also a `useEffect` that does something similar, and another `useEffect` that runs `setCurrentActionType`. The character's action type and sprite should be unified. They should both change at the same time always. The sprite shows the action. How can I make that happen?
+
+# 2024-12-09 12:20:16.406886
++/exit
+
+# 2025-01-05 09:24:20.361941
++y
+
+# 2025-01-05 09:27:55.693485
++/model
+
+# 2025-01-05 09:28:16.654031
++/exit
+
+# 2025-01-05 09:32:34.489436
++/models
+
+# 2025-01-05 09:32:38.727167
++/model
+
+# 2025-01-05 09:35:55.384870
++/exit
+
+# 2025-01-05 10:04:18.420419
++n
+
+# 2025-01-05 10:07:41.654659
++/exit
+
+# 2025-01-05 10:16:14.900115
++Please describe the meaning of this code in my `useActivityArchitect.ts`: """
+
+# 2025-01-05 10:17:19.026474
++Please describe the meaning of this code in my `useActivityArchitect.ts`: """    useEffect(() => {
++        const resultActivity = decideActivityChange(null);
++        if (resultActivity === ActivityType.TUTORIAL) {
++            checkTutorialProgress(null);
++        }
++    }, [decideActivityChange, checkTutorialProgress]);"""
+
+# 2025-01-05 10:18:45.779033
++n
+
+# 2025-01-05 11:13:16.130625
++Ok, the issue I am having with that code block is that I think it is being called again after the state is transitioned to Game. The initial state is described in this feature file: `src/e2e/scenarios/tutorialProgression.feature`. Currently, after that user is transitioned to Game mode, the above `useEffect` is called again and transitions the user back into Tutorial mode. That is undesired behavior. This is where I need your expertise in React architecture. The `useEffect` would run any time the dependencies change, but I'm not sure that is the most efficient time to call it. It  seems to me like might be better to call it directly, but only if there are inclomplete tutorials. This is something that should only run for new users, so I want it to be a low-overhead process. 
+
+# 2025-01-05 11:19:48.434094
++No. I may have misspoke. I want the tutorial to run from the begining for any user who has not visited the site. I want tothe tutorial to start at the first incomplete tutorial, by using the queries in `src/hooks/useTutorials.ts`, whenever they return to the site.
+
+# 2025-01-05 11:20:01.493513
++no
+
+# 2025-01-05 11:20:07.518489
++I may have misspoke. I want the tutorial
++ to run from the begining for any user who has not visited the site. I want to
++the tutorial to start at the first incomplete tutorial, by using the queries i
++n `src/hooks/useTutorials.ts`, whenever they return to the site.
+
+# 2025-01-05 11:20:10.847266
++y
+
+# 2025-01-05 11:37:06.190135
++/exit
+
+# 2025-01-25 10:34:26.872045
++/models
+
+# 2025-01-25 10:34:30.961102
++n
+
+# 2025-01-25 10:35:35.407270
++/exit
+
+# 2025-01-25 17:24:53.719182
++exit
+
+# 2025-01-25 17:25:03.655906
++/exit
+
+# 2025-01-25 18:41:39.613614
++n
+
+# 2025-01-25 18:41:42.589661
++/exit
+
+# 2025-01-25 18:45:07.010276
++/run npm run type-check
+
+# 2025-01-25 18:45:19.630847
++y
+
+# 2025-01-25 18:45:34.965028
++What's wrong? Fix
+
+# 2025-01-25 18:46:14.435026
++Y
+
+# 2025-01-25 18:47:59.271833
++/exit
+
+# 2025-01-25 18:48:13.616574
++/run npm run type-check
+
+# 2025-01-25 18:48:20.890516
++y
+
+# 2025-01-25 18:48:25.373552
++What's wrong? Fix
+
+# 2025-01-25 18:49:19.148975
++y
+
+# 2025-01-25 18:50:18.614578
++a
+
+# 2025-01-25 19:26:14.081611
++/ask I just reverted the recent changes, which procuded 40 type-check errors. Be reversing the changes we are now back down to 17 type-check errors. Be sure to reread any files before editing them.
+
+# 2025-01-25 19:27:29.875685
++/run npm run type-check
+
+# 2025-01-25 19:27:40.181571
++y
+
+# 2025-01-25 19:28:04.940334
++/docs
+
+# 2025-01-25 19:30:19.187651
++/ls
+
+# 2025-01-25 19:31:41.846256
++/run npm run restart-status
+
+# 2025-01-25 19:32:10.104624
++y
+
+# 2025-01-25 19:32:12.447785
++What's wrong? Fix
+
+# 2025-01-25 19:53:00.759132
++/run npm run restart-status
+
+# 2025-01-25 19:53:29.528468
++y
+
+# 2025-01-25 19:53:31.560988
++What's wrong? Fix
+
+# 2025-01-25 19:53:40.612898
++n
+
+# 2025-01-25 19:53:51.362996
++/exit
+
+# 2025-01-25 19:54:37.061774
++/run npm run type-check
+
+# 2025-01-25 19:54:46.583476
++y
+
+# 2025-01-25 19:54:48.408563
++What's wrong? Fix
+
+# 2025-01-25 19:55:24.552535
++y
+
+# 2025-01-25 19:56:15.983595
++a
+
+# 2025-01-25 19:58:51.660425
++Now we get this """Found 19 errors in 8 files.
++
++Errors  Files
++     9  packages/types/src/monaco.ts:3
++     1  src/components/HandTermWrapper.tsx:328
++     1  src/components/MonacoCore.tsx:14
++     1  src/e2e/complete-command.spec.ts:5
++     1  src/e2e/edit-command.spec.ts:3
++     1  src/e2e/playwright.setup.ts:4
++     1  src/signals/base/SignalBase.ts:3
++     4  src/test-utils/exposeSignals.ts:5
++Error on line 3""". We are trying to get fewer errors in fewer files, not more errors in more files. Can you explain why your edits produced more errors?
+
+# 2025-01-25 20:01:16.819218
++n
+
+# 2025-01-25 20:06:38.142685
++/ask Before we re-edit the files again, I want to make sure you have read the migration documents and that you understand that we are in the middle of a migration plan to move our types to the packaged type declaration as described in the migration documents. We had to rewrite our `MonacoEditor.tsx` to be a `MonacoCore.tsx` because it had references to an earlier `@monaco-editor/react` library implementation. SO the code is moving in a direction. It is in the process of a refactor initiative. `docs/worklog/reconcile-mock-types-with-prod/migrate-from-monaco-editor-react/full-rewrite-checklist.md`. Read that file and observe which checkbox items are not yet checked. We want to do the tasks in order, if possible.
+
+# 2025-01-25 20:06:41.738959
++y
+
+# 2025-01-25 20:22:16.227848
++a
+
+# 2025-01-25 21:21:57.534906
++/ask Now we are getting this: """Found 19 errors in 8 files.
++
++Errors  Files
++     9  packages/types/src/monaco.ts:3
++     1  src/components/HandTermWrapper.tsx:328
++     1  src/components/MonacoCore.tsx:14
++     1  src/e2e/complete-command.spec.ts:5
++     1  src/e2e/edit-command.spec.ts:3
++     1  src/e2e/playwright.setup.ts:4
++     1  src/signals/base/SignalBase.ts:3
++     4  src/test-utils/exposeSignals.ts:5
++Error on line 4""". When I read this plan: `docs/worklog/reconcile-mock-types-with-prod/migrate-from-monaco-editor-react/full-rewrite-checklist.md`, it looked like there might be a clear path to rebuilding the `MonacoEditor.tsx` as the `MonacoCore.tsx` and that that would simplify type reconciliation with the new `@handterm/types`. What is it about that plan that's difficult? Is it a bad plan? Were you not executing the plan? Why is this plan stuck? It has moved nowhere in two days. Why?
+
+# 2025-01-25 21:22:47.107315
++a
+
+# 2025-01-25 21:29:12.928973
++y
+
+# 2025-01-25 21:54:10.976877
++/ask I made part of the change to `SignalBase.ts`. Did I do that right? What are the remaining changes? Do we need to make `notifySubscribers` abstract?
+
+# 2025-01-25 22:02:10.930674
++/ask I have not made all the changes but now we have 28 errors, 10 more than we started with. 
+
+# 2025-01-25 22:02:27.671673
++I am 
+
+# 2025-01-25 22:02:45.225785
++/multiline-mode
+
+# 2025-01-25 22:05:54.046645
++I have made some of the changes, but now the error count has gone up.
++
++When I review the `type-check` results I notice this:
++
++```sh
++[21:15:38] ❯ npm run type-check
++
++> handterm@0.0.0 type-check
++> tsc --noEmit
++
++packages/types/src/monaco.ts:3:34 - error TS2694: Namespace '"monaco-editor"' has no exported member 'IDisposable'.
++
++3 export type IDisposable = Monaco.IDisposable;
++                                   ~~~~~~~~~~~
++```
++
++But, I can see `IDisposable` right here:
++
++```ts
++export interface IDisposable {
++    dispose(): void;
++}
++```
++
++In `node_modules/monaco-editor/esm/vs/editor/editor.api.d.ts`
+
+# 2025-01-26 08:05:01.252854
++n
+
+# 2025-01-26 08:06:50.220795
++/ask I have done a partial edit of the files you advised on.
++
++Now, I'm getting this final result:
++
++```sh
++Found 28 errors in 7 files.
++
++Errors  Files
++     9  packages/types/src/monaco.ts:3
++     1  src/components/HandTermWrapper.tsx:328
++     1  src/components/MonacoCore.tsx:14
++     1  src/e2e/complete-command.spec.ts:5
++     1  src/e2e/edit-command.spec.ts:3
++     1  src/e2e/playwright.setup.ts:4
++    14  src/test-utils/exposeSignals.ts:5
++Error on line 6
++```
++
++The full text of the output is here: `temp/type-check.txt`
+
+# 2025-01-26 08:24:24.246112
++/ask Were you able do discover the best next edit from looking at `temp/type-check.txt`?
