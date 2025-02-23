@@ -17,6 +17,20 @@ def get_original_branch(target_repo):
         print(f"Error getting original branch: {e}", file=sys.stderr)
         return None
 
+def get_current_commit_hash(target_repo):
+    try:
+        result = subprocess.run(
+            ['git', 'rev-parse', '--short', 'HEAD'],
+            cwd=target_repo,
+            capture_output=True,
+            text=True,
+            check=True
+        )
+        return result.stdout.strip()
+    except subprocess.CalledProcessError as e:
+        print(f"Error getting current commit hash: {e}", file=sys.stderr)
+        return None
+
 def run_vitest(target_repo, output_dir):
     vitest_log = os.path.join(output_dir, 'vitest.log')
     vitest_output = os.path.join(output_dir, 'vitest.xml')
@@ -108,14 +122,20 @@ def run_tests(target_repo):
 
     origin_branch = get_original_branch(target_repo)
     if origin_branch is None:
-        return
+        print("Could not determine original branch. Using HEAD~{i} relative to current commit.")
 
     os.makedirs(output_base, exist_ok=True)
 
     for i in range(10):
         try:
+            # Use get_current_commit_hash to get the initial HEAD
+            current_commit = get_current_commit_hash(target_repo)
+            if current_commit is None:
+                print("Failed to get current commit hash. Exiting.")
+                return
+
             commit_hash_result = subprocess.run(
-                ['git', 'rev-parse', '--short', f'HEAD~{i}'],
+                ['git', 'rev-parse', '--short', f'{current_commit}~{i}'],
                 cwd=target_repo,
                 capture_output=True,
                 text=True,
